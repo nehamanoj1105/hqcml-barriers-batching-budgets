@@ -1,0 +1,75 @@
+macro,reported,recomputed,match,evidence
+\NEonePtsPs,432,432.0,True,raw exp1_counts
+\NEonePtsSpsa,432,432.0,True,raw exp1_counts
+\NEoneCobPts,432,432.0,True,raw exp1_counts
+\NEoneDESruns,"52,480","52,480",True,raw exp1_times
+\NEoneMAPEFifty,14.4,14.38885,True,raw exp1_times (a-posteriori)
+\NEoneMAPEHundred,9.5,9.522831,True,raw exp1_times (a-posteriori)
+\NEoneMAPEFiveHundred,3.9,3.932882,True,raw exp1_times (a-posteriori)
+\NEoneUnderAll,all,all,True,raw exp1_times
+\NEoneNoLoadMin,0.5,0.455755,True,raw exp1_ablation
+\NEoneNoLoadMax,2.1,2.13322,True,raw exp1_ablation
+\NEoneNoLoadBias,0.2,0.195354,True,raw exp1_ablation
+\NEtwoBatchPSsixtyfour,52,51.975234,True,raw exp2_des
+\NEtwoBatchQKMsixtyfour,57,56.613556,True,raw exp2_des
+\NEtwoBatchSPSAcap,29.9,29.912527,True,raw exp2_des
+\NEtwoWSPSAmax,1.65,1.652474,True,raw exp2_des
+\NEtwoSessMin,8.0,7.956584,True,raw exp2_des
+\NEtwoSessMax,8.6,8.583651,True,raw exp2_des
+\NEtwoOvhBTenMin,21,21.198241,True,raw exp2_des (latency+queue share)
+\NEtwoOvhBOneMax,97,96.985786,True,raw exp2_des
+\NKeySPSASes,28.1,28.077123,True,raw key comparison
+\NKeySPSAPar,86.5,86.477846,True,raw
+\NKeyQKMPar,3.8,3.792905,True,raw
+\NKeyQKMParSes,3.6,3.627362,True,raw
+\NAccLRFW,0.965,0.965351,True,raw classical
+\NAccSVMFWi,0.997,0.997222,True,raw classical
+\NAccSVMFD,0.988,0.988194,True,raw classical
+\NQKMdiffW,-0.009,-0.009211,True,"raw, independent"
+\NQKMpW,0.045,0.045378,True,"raw, Holm over 12 (primary)"
+\NQKMpRawW,0.045,0.045378,True,"raw, uncorrected"
+\NQKMdiffWi,-0.015,-0.015278,True,"raw, independent"
+\NQKMpWi,0.042,0.042117,True,"raw, Holm over 12 (primary)"
+\NQKMpRawWi,0.021,0.021058,True,"raw, uncorrected"
+\NQKMdiffD,-0.015,-0.015278,True,"raw, independent"
+\NQKMpD,0.005,0.005452,True,"raw, Holm over 12 (primary)"
+\NQKMpRawD,0.002,0.001817,True,"raw, uncorrected"
+\NQKMdzD,-0.91,-0.909384,True,raw
+\NVQCvsSVMpmax,0.004,0.00402,True,"raw, primary family"
+\NVQCvsSVMrmin,0.93,0.926471,True,raw
+\NPrimSig,12,12.0,True,"raw, primary family"
+\NLoneMin,0.54,0.536111,True,raw
+\NQeightMin,0.53,0.533333,True,raw
+\NQeightPSMin,0.88,0.877193,True,raw
+\NNoiseMaxDiff,0.113,0.113158,True,"raw, seeds 0-9"
+\NNoiseMaxDiffNoCob,0.042,0.042105,True,"raw, seeds 0-9"
+\NSymGainMax,+0.093,0.093421,True,raw
+\NSymGainMin,0.000,0.0,True,raw
+\NEvalNoise,0.015,0.015339,True,raw (pilot candidate vs v2 run)
+\NAccPerPredQKMW,120,120.0,True,raw qkm timing
+\NMBpsMin,"337,920","337,920",True,processed cost table
+\NRQCbelow,all,all,True,processed exp5_rqc
+\NRQCrange,5.9,5.890741,True,processed exp5_rqc
+\NRQCvarCost,8.04,8.036853,True,processed exp5_rqc
+\NRQCrankings,120,120.0,True,processed exp5_rqc
+\NRQCtauAcc,-0.09,-0.088889,True,processed exp5_rqc
+\NRQCtauCost,0.78,0.782574,True,processed exp5_rqc
+\NRQCbestDiff,100,100.0,True,processed exp5_rqc
+\NPsiRep,84,84.0,True,processed exp5_psi
+\NPsiRepCI,31,31.0,True,processed
+\NPsiRepSig,48,48.0,True,processed
+\NPsiResolved,12,12.0,True,processed
+\NPsiResCov,28,28.0,True,processed
+\NPsiPaths,27,27.0,True,processed (paths with >=1 defined estimate; SPSA depth paths are all undefined)
+\NPsiSignFlip,14,14.0,True,processed
+\NPsiCovRatio,0.68,0.684962,True,processed
+\NPsiResDepth,7,7.0,True,processed
+\NPsiDefDepth,9,9.0,True,processed
+\NPsiResIter,16,16.0,True,processed
+\NPsiDefIter,39,39.0,True,processed
+\NPsiResShots,5,5.0,True,processed
+\NPsiDefShots,36,36.0,True,processed
+\NPsiResNeg,2,2.0,True,processed
+\NSensTests,252,252.0,True,raw sensitivity (4 key contrasts per cell; session contrast only with queueing)
+\NSensFaster,208,208.0,True,raw sensitivity
+\NSensSPSAWmax,1.76,1.763488,True,raw sensitivity part b

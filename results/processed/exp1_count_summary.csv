@@ -1,0 +1,5 @@
+workflow,points,exact_apriori,exact_post,max_abs_err_apriori,max_rel_err_apriori,mape_apriori_pct
+cobyla,432,351,432,1024,0.8,10.24074074074074
+kernel,16,16,16,0,0.0,0.0
+ps,432,432,432,0,0.0,0.0
+spsa,432,432,432,0,0.0,0.0

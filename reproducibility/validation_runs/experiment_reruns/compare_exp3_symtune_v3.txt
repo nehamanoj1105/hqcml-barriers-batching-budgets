@@ -1,0 +1,2 @@
+EQUIVALENT results/raw/exp3_symtune_v3.jsonl: all 9 deterministic columns identical after row alignment (row order differs); host-measured columns ['host_train_seconds_measured'] differ as expected (median ratio of host_train_seconds_measured: 1.045)
+16/17 compared files byte-identical, 1 equivalent, 0 different (experiments)

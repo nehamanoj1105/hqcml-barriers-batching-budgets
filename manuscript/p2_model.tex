@@ -1,0 +1,144 @@
+%======================================================================
+\section{HQCML workload taxonomy and resource characteristics}\label{sec:taxonomy}
+
+Labels such as ``variational classifier'' or ``quantum kernel'' name a template but not the factors that determine its execution cost. We describe an HQCML system by five design axes (Fig.~\ref{fig:axes}) and, for each, record the property of the execution workload it controls (Table~\ref{tab:axes}).
+\begin{description}
+\item[A1. Role of the quantum subsystem:] trainable model (VQA), fixed feature map (QKM) or embedded subroutine. The role decides whether there is an iterative optimisation loop at all. A QKM has a single synchronisation barrier before a convex classical solve, whereas a VQA has one barrier per optimiser step~\cite{Cerezo2021VQA,Havlicek2019,Schuld2019kernel}.
+\item[A2. Optimisation method:] gradient-based (parameter shift), stochastic gradient approximation (SPSA), derivative-free (COBYLA, Nelder--Mead) or convex classical optimisation over quantum features. The method sets the number of circuits per barrier and whether it grows with the number of parameters $P$~\cite{Mitarai2018,Spall1992,Powell1994}, and gradient-free methods are not immune to barren plateaus~\cite{Arrasmith2021}.
+\item[A3. Data encoding:] angle, amplitude, basis or re-uploading encodings. Encoding sets the function class~\cite{Schuld2021encoding,PerezSalinas2020} and the state-preparation depth, and hence the shot time.
+\item[A4. Circuit architecture:] ansatz family, depth and entangling structure. Architecture sets $P$, the compiled gate count and exposure to barren plateaus~\cite{McClean2018,Holmes2022,Ragone2024}.
+\item[A5. Hardware coupling:] native gates, connectivity, noise and the integration mode (remote queued access, reserved session or co-located). Coupling sets the error per circuit, the shot time and the per-job overhead~\cite{Krantz2019,Bruzewicz2019,Ravi2021,IBMExecModes}.
+\end{description}
+The axes interact. Removing a trainability pathology on one axis often moves cost to another; for example, a kernel avoids gradient pathologies but needs $O(N^2)$ circuits and is exposed to kernel concentration~\cite{Thanasilp2024}. The systems consequence is that two models with similar accuracy can generate workloads with very different shapes, so their execution cost on the same infrastructure can differ by orders of magnitude.
+
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[ax/.style={draw, rounded corners=2pt, fill=blue!6, minimum width=4.4cm, minimum height=6.5mm, font=\small},
+ pr/.style={draw, rounded corners=2pt, fill=orange!10, minimum width=4.6cm, minimum height=6.5mm, font=\small},
+ arr/.style={-{Latex[length=2mm]}, thick}]
+\node[ax] (a1) at (0,0) {A1 Role of quantum part};
+\node[ax] (a2) at (0,-0.9) {A2 Optimisation method};
+\node[ax] (a3) at (0,-1.8) {A3 Data encoding};
+\node[ax] (a4) at (0,-2.7) {A4 Circuit architecture};
+\node[ax] (a5) at (0,-3.6) {A5 Hardware coupling};
+\node[font=\small\bfseries, above=2mm of a1] {Design choices};
+\node[pr] (p1) at (7.2,-0.45) {Barriers per run};
+\node[pr] (p2) at (7.2,-1.35) {Circuits per barrier};
+\node[pr] (p3) at (7.2,-2.25) {Shot time and error per circuit};
+\node[pr] (p4) at (7.2,-3.15) {Per-job overhead and parallelism};
+\node[font=\small\bfseries, above=2mm of p1] {Workload properties};
+\draw[arr] (a1.east) -- (p1.west);
+\draw[arr] (a2.east) -- (p2.west);
+\draw[arr] (a1.east) -- (p2.west);
+\draw[arr] (a3.east) -- (p3.west);
+\draw[arr] (a4.east) -- (p3.west);
+\draw[arr] (a4.east) -- (p2.west);
+\draw[arr] (a5.east) -- (p4.west);
+\draw[arr] (a5.east) -- (p3.west);
+\end{tikzpicture}
+\caption{\textbf{Five design choices shape one workload.} The five design axes of an HQCML system and the workload properties each one controls. Arrows show the main dependencies (Table~\ref{tab:axes}). The workload properties determine how the execution system responds to latency, batching and parallel devices (Section~\ref{sec:arch}).}\label{fig:axes}
+\end{figure}
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{\textbf{From design axis to workload.} Categories on each axis and the workload property they control. Literature-based characterisation; the quantitative workload of the configurations studied here is given in Table~\ref{tab:traces}.}\label{tab:axes}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}p{1.6cm}p{3.1cm}LL@{}}
+\toprule
+Axis & Category & Workload property & Main execution constraint \\
+\midrule
+A1 Role & VQA & $I$ barriers, one per optimiser step & Latency paid on every step \\
+ & QKM & One barrier of $N(N-1)/2$ training circuits & Throughput; quadratic growth in $N$ \\
+A2 Optimiser & Parameter shift & $B M (2P+N_{\mathrm{fwd}})$ circuits per barrier & Many independent circuits; batchable and parallelisable \\
+ & SPSA & $2BM$ circuits per barrier, independent of $P$ & Few circuits per barrier; latency-bound \\
+ & COBYLA & $BM$ circuits per evaluation; sequential evaluations & Latency-bound; evaluation count not fixed in advance \\
+A3 Encoding & Angle, re-uploading, amplitude & State-preparation depth & Shot time; amplitude loading can dominate~\cite{Schuld2021book} \\
+A4 Architecture & Layers $L$, entangler & $P$, compiled two-qubit gate count & Error per circuit; gradient concentration \\
+A5 Coupling & Remote, session, co-located & Per-job latency and queueing & Overhead per job and per session \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Analytical resource model and evaluation measures}\label{sec:model}
+
+This section defines the resource and time model that the experiments test, and the evaluation measures used in Sections~\ref{sec:res-budget} and~\ref{sec:res-metrics}. The model is analytical; Section~\ref{sec:res-model} validates it against instrumented counts and the discrete-event model of Section~\ref{sec:arch}. Table~\ref{tab:notation} collects the notation.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{\textbf{Notation.} Symbols of the resource and time model. Times are in seconds.}\label{tab:notation}
+\begin{tabularx}{\textwidth}{@{}p{1.7cm}L@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$, $L$, $P$ & Qubits; ansatz layers; trainable parameters ($P=2nL$ in this study) \\
+$I$ & Optimiser iterations (barriers); for COBYLA the number of objective evaluations \\
+$B$, $M$ & Mini-batch size; measurement settings per cost evaluation \\
+$N_\nabla$, $N_{\mathrm{fwd}}$ & Gradient circuits and unshifted forward circuits per data point and setting \\
+$N_{\mathrm{it}}$ & Circuits per synchronisation barrier \\
+$\Ncirc$, $\Nshot$ & Training circuits and training shots \\
+$S$ & Shots per circuit \\
+$N$, $N_{\mathrm{eval}}$ & Kernel training points; points evaluated at inference \\
+$b$ & Circuits per submitted job (batch size) \\
+$t_{\mathrm{shot}}$ & Execution time of one shot (reset, gates, readout) \\
+$t_{\mathrm{load}}$ & Per-circuit overhead inside a job (loading, parameter binding) \\
+$t_{\mathrm{sub}}$ & Per-job overhead (network round trip and queueing) \\
+$t_{\mathrm{lat}}$, $q$ & Mean round-trip latency per job; mean queueing delay per job \\
+$t_{\mathrm{cl}}$ & Classical processing per barrier \\
+$W$ & Number of identical QPU workers \\
+$C$, $C_0$ & A cost measure; a cost budget \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Circuit and shot counts}\label{sec:counts}
+A gradient-based VQA trained for $I$ iterations with mini-batch $B$ and $M$ measurement settings executes
+\begin{equation}\label{eq:ncirc}
+N_{\mathrm{it}}=B\,M\,(N_\nabla+N_{\mathrm{fwd}}),\qquad \Ncirc=I\,N_{\mathrm{it}},\qquad \Nshot=S\,\Ncirc
+\end{equation}
+training circuits and shots. For the two-term parameter-shift rule $N_\nabla=2P$~\cite{Mitarai2018,Schuld2019grad}, and $N_{\mathrm{fwd}}=1$ when the loss is non-linear in the model output, because the chain rule $\partial_k\mathcal{L}=\sum_i \ell'(y_i,f_i)\,\partial_k f_i$ requires the unshifted value $f_i$. For SPSA, the loss is evaluated at two perturbed parameter vectors, so $N_\nabla=2$ and $N_{\mathrm{fwd}}=0$~\cite{Spall1992}. For COBYLA each objective evaluation on a fixed mini-batch costs $BM$ circuits, and we count one evaluation as one iteration; the nominal $I$ is then the evaluation budget, which the actual number of evaluations need not equal (Section~\ref{sec:res-model}). A fidelity QKM on $N$ training points needs $N(N-1)/2$ training circuits for the symmetric Gram matrix, with the diagonal fixed to $k(x,x)=1$; under noise the estimated diagonal is below one, so fixing it is an approximation that we adopt and report.
+
+Equation~\eqref{eq:ncirc} counts \emph{training} only. Inference is accounted for separately: a VQC needs $N_{\mathrm{eval}}M$ circuits to evaluate $N_{\mathrm{eval}}$ points, and a QKM needs $N_{\mathrm{eval}}N$ circuits, one kernel entry per evaluated point and training point. Model selection on a validation set therefore costs $N_{\mathrm{val}}M$ circuits per evaluated VQC checkpoint and $N_{\mathrm{val}}N$ circuits per QKM. We never add inference circuits to training cost in the comparisons below; we report them separately where they matter (Section~\ref{sec:res-budget}).
+
+\subsection{Execution-time models}\label{sec:timemodels}
+The time per shot is $t_{\mathrm{shot}}=t_{\mathrm{reset}}+t_{\mathrm{readout}}+\sum_{g}t_g$, summed over the gates of the compiled circuit with no gate-level parallelism. If every circuit carries a per-circuit overhead $t_{\mathrm{ovh}}$ and classical processing is ignored, training time is approximately
+\begin{equation}\label{eq:ttrain}
+T_{\mathrm{train}}\approx \Nshot\,t_{\mathrm{shot}}+\Ncirc\,t_{\mathrm{ovh}}.
+\end{equation}
+In practice circuits are grouped into jobs of $b$ circuits. Suppose that every job incurs an overhead $t_{\mathrm{sub}}$, that jobs are submitted one at a time (blocking submission) to a single device, and that classical processing $t_{\mathrm{cl}}$ follows every barrier. Then
+\begin{equation}\label{eq:tbatch}
+T_{\mathrm{train}}\approx I\Bigl[\,N_{\mathrm{it}}\,S\,t_{\mathrm{shot}}+\Bigl\lceil \tfrac{N_{\mathrm{it}}}{b}\Bigr\rceil t_{\mathrm{sub}}+t_{\mathrm{cl}}\Bigr].
+\end{equation}
+With $b=1$, $t_{\mathrm{sub}}=t_{\mathrm{ovh}}$ and $t_{\mathrm{cl}}=0$, Eq.~\eqref{eq:tbatch} reduces to Eq.~\eqref{eq:ttrain}. Equation~\eqref{eq:tbatch} assumes (i) one device and blocking submission, (ii) a per-job overhead independent of $b$, (iii) no per-circuit overhead inside a job, and (iv) no overlap between jobs of different barriers. It makes no prediction for several devices or asynchronous submission.
+
+Assumption (iii) is the one most likely to fail: loading and binding the parameters of each circuit takes time even inside a batched job. Following the event structure of the simulated pipeline (Section~\ref{sec:des}), we therefore also use the extended form
+\begin{equation}\label{eq:tbatchext}
+\mathbb{E}[T_{\mathrm{train}}]\approx I\Bigl[\,N_{\mathrm{it}}\bigl(S\,t_{\mathrm{shot}}+t_{\mathrm{load}}\bigr)+\Bigl\lceil \tfrac{N_{\mathrm{it}}}{b}\Bigr\rceil (t_{\mathrm{lat}}+q)+t_{\mathrm{cl}}\Bigr],
+\end{equation}
+with mean latency $t_{\mathrm{lat}}$ and mean queueing delay $q$ per job, so that $t_{\mathrm{sub}}=t_{\mathrm{lat}}+q$. With a reserved session the queueing delay is paid once per run, and $\lceil N_{\mathrm{it}}/b\rceil q$ is replaced by $q/I$. For asynchronous submission of all $J=\lceil N_{\mathrm{it}}/b\rceil$ jobs of a barrier to $W$ identical workers, without queueing and with deterministic latency, each barrier takes
+\begin{equation}\label{eq:tasync}
+T_{\mathrm{barrier}}=t_{\mathrm{lat}}+\Bigl\lceil \tfrac{J}{W}\Bigr\rceil \tau_b+t_{\mathrm{cl}},\qquad \tau_b=b\bigl(S\,t_{\mathrm{shot}}+t_{\mathrm{load}}\bigr),
+\end{equation}
+when all jobs have $b$ circuits. Equation~\eqref{eq:tasync} shows directly why parallel devices help only workloads with many jobs per barrier: if $J\le W$, extra workers cannot shorten a barrier. With random latency, a barrier waits for its slowest job, so Eq.~\eqref{eq:tasync} with the mean latency is a lower bound in expectation. Equations~\eqref{eq:tbatchext} and~\eqref{eq:tasync} are derived from the event structure of the simulator, not fitted to its output; Section~\ref{sec:res-model} reports how well they predict it.
+
+\subsection{Evaluation measures}\label{sec:measures}
+\paragraph{Matched-budget accuracy.} Let $C$ be one explicitly defined cost measure. For a model family evaluated over configurations $\kappa$ (optimiser, depth, shots, training length), each with mean validation accuracy $\bar A_{\mathrm{val}}(\kappa)$, mean test accuracy $\bar A(\kappa)$ over seeds and cost $C(\kappa)$, define the matched-budget accuracy and the performance--cost curve
+\begin{equation}\label{eq:matched}
+A^\ast(C_0)=\bar A\bigl(\kappa^\ast(C_0)\bigr),\qquad \kappa^\ast(C_0)=\operatorname*{arg\,max}_{\kappa:\,C(\kappa)\le C_0}\bar A_{\mathrm{val}}(\kappa),\qquad A(C):\ C_0\mapsto A^\ast(C_0).
+\end{equation}
+The configuration is selected on validation data and its test accuracy is reported; selecting on test accuracy would bias $A^\ast$ upwards. Comparisons are only made between curves that use the same cost measure.
+
+\paragraph{Cost-normalised ratio.} For a quantum and a classical model with mean accuracies $A_Q$, $A_C$ and costs $C_Q$, $C_C$ in one common cost measure,
+\begin{equation}\label{eq:rqc}
+\RQC=\frac{A_Q/C_Q}{A_C/C_C}=\frac{A_Q}{A_C}\times\frac{C_C}{C_Q},\qquad
+\sigma^2_{\ln\RQC}\approx\Bigl(\tfrac{\sigma_{A_Q}}{A_Q}\Bigr)^2+\Bigl(\tfrac{\sigma_{A_C}}{A_C}\Bigr)^2+\Bigl(\tfrac{\sigma_{C_Q}}{C_Q}\Bigr)^2+\Bigl(\tfrac{\sigma_{C_C}}{C_C}\Bigr)^2,
+\end{equation}
+with $\sigma$ the standard errors of the means. This first-order propagation assumes independent errors. In a paired design the four means are estimated on the same seeds and can be correlated; Section~\ref{sec:stats} gives the covariance form we use alongside it, and paired bootstrap intervals.
+
+\paragraph{Scaling elasticity.} With error rate $E=1-A$ and cost $C$ measured at consecutive points $j$, $j+1$ of a scaling path (shots, depth or training length),
+\begin{equation}\label{eq:psi}
+\hat\Psi_R=-\frac{\Delta\ln \bar E}{\Delta\ln \bar C},\qquad
+\sigma_{\hat\Psi}\approx\frac{1}{|\Delta\ln \bar C|}\sqrt{\sigma^2_{\Delta\ln E}+\hat\Psi^2\,\sigma^2_{\Delta\ln C}},\quad
+\sigma^2_{\Delta\ln E}\approx\Bigl(\tfrac{\sigma_{\bar E_j}}{\bar E_j}\Bigr)^2+\Bigl(\tfrac{\sigma_{\bar E_{j+1}}}{\bar E_{j+1}}\Bigr)^2,
+\end{equation}
+and analogously for $\sigma^2_{\Delta\ln C}$. Equation~\eqref{eq:psi} again assumes independent errors at the two points; when both points are measured on the same seeds, the covariance term of Section~\ref{sec:stats} applies. $\hat\Psi_R$ is the elasticity of error with respect to cost along the path; it is dimensionless and independent of the units of $C$. We use the reporting conditions stated with the definition: report $\hat\Psi_R$ only when (a) cost increases along the path, (b) $|\Delta\ln \bar C|$ exceeds about twice its standard error, (c) each $\bar E$ is well above zero, and (d) its uncertainty is given. $\RQC$ and $\hat\Psi_R$ are offered as supplementary summaries, not as substitutes for Eq.~\eqref{eq:matched}; Section~\ref{sec:res-metrics} tests whether they add information.

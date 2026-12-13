@@ -1,0 +1,444 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\RQC}{R_{\mathrm{QC}}}
+\newcommand{\PsiR}{\hat{\Psi}_{R}}
+\newcommand{\tload}{t_{\mathrm{load}}}
+\newcommand{\tlat}{t_{\mathrm{lat}}}
+\newcommand{\tsub}{t_{\mathrm{sub}}}
+\newcommand{\tshot}{t_{\mathrm{shot}}}
+\newcommand{\tcl}{t_{\mathrm{cl}}}
+\newcommand{\Nit}{N_{\mathrm{it}}}
+\graphicspath{{figs/}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% Set the target journal before submission, e.g. \journal{Future Generation Computer Systems}
+\journal{}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Barriers, batching and budgets: workload-aware execution and evaluation of hybrid quantum--classical machine learning}
+
+\author[a]{Neha Manoj}
+\author[b]{Thushara A\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\ead{thushara@tkmce.ac.in}
+\address[a]{Center for Cyber Security Systems and Networks, Amrita Vishwa Vidyapeetham, Amritapuri, Kerala, India}
+\address[b]{Department of Computer Science and Engineering, TKM College of Engineering, Kollam, Kerala, India}
+
+\begin{abstract}
+Training a hybrid quantum--classical machine learning (HQCML) model is, in practice, a distributed job: a classical optimiser sends a long sequence of short circuits to a quantum processor that usually sits elsewhere. We develop a framework that relates the circuit structure an optimiser produces (the number of synchronisation barriers and the circuits each holds) to how the job responds to batching, queueing, sessions and parallel workers, and to what training, validation and inference cost. We evaluate it with instrumented training runs on an exact circuit simulator and an independently coded discrete-event model of the execution pipeline; no quantum hardware was used and all execution times are modelled from stated assumptions. Analytical training-circuit counts equalled the executed counts for parameter-shift, SPSA and kernel workloads, whereas COBYLA strayed from its nominal budget by up to 80\%. Leaving an assumed per-circuit load time out of a closed-form time model gave a mean error of 25.7\% at 10\,ms latency. Modelled training time varied by up to three orders of magnitude across execution strategies. Over 24 combinations of load time, latency and queueing delay for three workloads (72 cells), batching always helped and sessions helped whenever queueing was present, but the preferred strategy for SPSA changed with latency. Inference made up 58--79\% of the kernel model's circuits and at most 6.7\% of the variational models'. On three small classification tasks no simulated model outperformed a validation-selected classical baseline under equal tuning; the kernel's deficit was small and only marginally significant. Matched-budget comparison changed which optimiser was preferred, whereas a cost-normalised accuracy ratio mostly reflected how cost was defined. We make no claim of quantum advantage.
+\end{abstract}
+
+\begin{keyword}
+Hybrid quantum--classical machine learning \sep Quantum workload modelling \sep Discrete-event simulation \sep Quantum cloud execution \sep Resource-aware evaluation \sep Matched-budget benchmarking \sep Variational quantum algorithms \sep Quantum kernel methods
+\end{keyword}
+
+\end{frontmatter}
+
+%% ===================================================================
+\section{Introduction}\label{sec:intro}
+
+In a hybrid quantum--classical machine learning (HQCML) model, a quantum processing unit (QPU) runs a parameterised quantum circuit (PQC) or a fixed quantum feature map, while a classical host handles data preparation, optimisation and prediction~\cite{biamonte2017,cerezo2021vqa}. Keeping the optimiser classical lets circuits stay short enough for noisy intermediate-scale quantum (NISQ) devices~\cite{preskill2018}, but the control loop then calls the QPU an enormous number of times~\cite{mitarai2018}. From the systems side, training is a distributed workload: each iteration produces circuits that the host submits as jobs and must wait for before updating the model. Run time depends on circuit and shot counts, but also on submission latency, queueing, batching, parallelism and classical processing, none of which belong to the learning model~\cite{karalekas2020,ravi2021}. QPUs are increasingly expected to operate exactly so, as accelerators inside HPC--quantum infrastructures~\cite{buchs2026,shehata2026}.
+
+The workload is thus a stream of dependent batches of independent tasks, sent through a queue to a remote accelerator and interleaved with classical computation. What is new relative to classical job scheduling is that the number of tasks and their grouping are fixed by the quantum optimiser. Yet most HQCML papers report accuracy, often simulated, without the resources that produced it, the execution conditions assumed or the tuning given to classical baselines~\cite{cerezo2022challenges,bowles2024,schuld2022advantage}. Classical models usually win large benchmarks~\cite{bowles2024}, and on cloud QPUs queueing and compilation can dwarf circuit time~\cite{ravi2021}, yet there is no quantitative account of how the structure of an HQCML training workload interacts with the execution infrastructure, or of how that interaction should enter a fair comparison with classical models. Four research questions guide our simulation-based systems study:
+
+\begin{description}
+\item[RQ1] How accurately can analytical resource models predict the circuits, shots and execution time of different HQCML optimisation strategies?
+\item[RQ2] How do latency, batching, queueing, parallel workers and sessions affect the modelled end-to-end time of different workloads?
+\item[RQ3] Under controlled conditions, how do variational quantum classifiers (VQCs) and quantum kernel methods (QKMs) compare with tuned classical baselines?
+\item[RQ4] How does the picture change at matched execution budgets or with resource-normalised metrics?
+\end{description}
+
+\paragraph{Thesis and approach} The execution behaviour of HQCML training follows from the circuit-level structure of the workload the optimiser produces, chiefly the number of synchronisation barriers and the number of independent circuits at each. Infrastructure research schedules quantum jobs but takes the job stream as given~\cite{ravi2021,qos2025,qonductor2025,qfaas2024}; QML benchmarks assess accuracy with no execution model~\cite{bowles2024}. Our framework joins the two levels: it derives the workload from the optimiser, checks the derivation against instrumented runs, passes it through a discrete-event simulation (DES) of the execution pipeline, and uses the resulting costs to compare quantum and tuned classical models at matched budgets. We train VQCs with parameter-shift gradients, simultaneous perturbation stochastic approximation (SPSA)~\cite{spall1992} and COBYLA~\cite{powell1994}, and a fidelity quantum kernel with a support vector machine, on an exact NumPy simulator with finite shots and noise. We propose neither a new scheduler nor a new quantum algorithm.
+
+\paragraph{Contributions}
+\textbf{C1} \emph{Optimiser-aware workload modelling} (Sections~\ref{sec:model},~\ref{sec:rq1}): circuits per barrier, barrier counts and total circuits and shots for parameter shift, SPSA, COBYLA and a fidelity kernel, matching instrumented runs exactly except for COBYLA, whose nominal budget bounds the executed count neither above nor below.
+\textbf{C2} \emph{Execution-system modelling} (Sections~\ref{sec:des},~\ref{sec:rq2}): a DES driven by executed traces showing how workload shape interacts with batching, queueing, sessions, workers and per-circuit overheads, and which conclusions survive a 72-cell sensitivity analysis.
+\textbf{C3} \emph{Resource-aware evaluation} (Sections~\ref{sec:rq3}--\ref{sec:rq4b}): separate accounting of training, validation and inference circuits; comparison with classical baselines under shared splits, equal tuning, repeated seeds and paired statistics; matched-budget curves; and an empirical test of two resource-normalised indicators.
+
+We label evidence consistently: \emph{analytical} values come from model equations, \emph{instrumented} counts from executed optimisers, \emph{simulated} or \emph{modelled} results from simulated circuits or DES times under assumed parameters, and \emph{host-measured} times from classical wall-clock measurement. Code, configurations and raw outputs are released (see Data availability). Nothing here establishes a quantum advantage.
+
+%% ===================================================================
+\section{Background and related work}\label{sec:related}
+
+\paragraph{Hybrid models and their cost} A variational classifier computes $f(x;\theta)=\mathrm{Tr}[O\,U(\theta)\rho(x)U^\dagger(\theta)]$~\cite{cerezo2021vqa,mitarai2018,schuld2021encoding}. Parameter shift needs two shifted circuits per Pauli-generated parameter~\cite{mitarai2018,schuld2019gradients}; SPSA needs two perturbed evaluations whatever the parameter count~\cite{spall1992,spall1998}; derivative-free COBYLA is also common. Quantum kernels estimate $k(x,x')=|\langle\psi(x')|\psi(x)\rangle|^2$ on the QPU and fit a convex learner to the Gram matrix~\cite{havlicek2019,schuld2019kernel}. A VQA thus has one barrier per optimiser step, whereas kernel estimation is one batch of independent circuits growing quadratically with the training set. Barren plateaus~\cite{mcclean2018,larocca2025}, kernel concentration~\cite{thanasilp2024} and $1/S$ shot noise~\cite{sweke2020} govern how many circuits and shots learning needs.
+
+\paragraph{Quantum execution infrastructure} Ravi et al.\ analysed more than 6000 IBM cloud jobs (over 600\,000 circuit executions) over two years, comparing queueing, compilation and execution times~\cite{ravi2021}. Karalekas et al.\ reduced the QPU latency of variational loops through platform features such as parametric compilation~\cite{karalekas2020}. Vendor runtimes offer batches and reserved sessions~\cite{ibmruntime}; QFaaS provides serverless hybrid functions~\cite{qfaas2024}; iQuantum is a discrete-event toolkit for quantum task scheduling~\cite{iquantum2024}. QOS multi-programs jobs over several QPUs~\cite{qos2025}, Qonductor orchestrates hybrid applications on heterogeneous resources~\cite{qonductor2025}, Qurator schedules hybrid workflows across providers~\cite{qurator2026}, and Ha et al.\ built a latency-aware trust-region optimiser~\cite{ha2025}. QPUs are being attached to HPC resource managers~\cite{buchs2026,shehata2026,beck2024}, and hybrid workflows have been formalised at task level~\cite{cranganore2024}. To our knowledge none measures how the barrier structure of different HQCML optimisers governs what batching, sessions and parallel QPUs achieve within one training workload.
+
+\paragraph{Benchmarking} QML results should report resources, tune classical baselines with equal effort and repeat over seeds~\cite{bowles2024,schuld2022advantage}. Bowles et al.\ found out-of-the-box classical models generally beat 12 quantum models on 6 tasks~\cite{bowles2024}, and Huang et al.\ showed that classical learners with data can rival quantum models even on tasks built for them~\cite{huang2021}. Resource-normalised comparisons remain rare and there is no agreed cost measure. Table~\ref{tab:related} positions this work.
+
+\begin{table}[!t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Closest studies. ``Exec.'': evaluation of latency, queueing, batching, sessions or several QPUs. ``Budget'': matched-budget comparison.}\label{tab:related}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}p{0.8cm}L@{}}
+\toprule
+Study & Focus & Exec. & Budget & How this work differs\\
+\midrule
+Ravi et al.~\cite{ravi2021} & IBM cloud job characterisation & Measured queue, compile, execution & -- & No optimiser-level workload, no ML evaluation\\
+Karalekas et al.~\cite{karalekas2020} & Cloud platform for VQAs & Measured platform latency & -- & No batching, session or multi-QPU analysis\\
+QOS~\cite{qos2025} & Quantum operating system & Multi-programming on QPUs & -- & Multi-tenant jobs; barrier structure not modelled\\
+Qonductor~\cite{qonductor2025} & Hybrid cloud orchestration & Heterogeneous scheduling & -- & No per-optimiser workload or ML comparison\\
+Qurator~\cite{qurator2026} & Cross-provider workflows & Queue-time reduction & -- & Training workloads not analysed\\
+QFaaS~\cite{qfaas2024} & Serverless hybrid functions & Back-end selection & -- & Workload not derived from optimiser\\
+iQuantum~\cite{iquantum2024} & DES toolkit & Simulated task scheduling & -- & Independent tasks, not barrier-synchronised traces\\
+Ha et al.~\cite{ha2025} & Latency-aware VQA optimiser & Latency in one algorithm & -- & One optimiser, one mechanism\\
+Bowles et al.~\cite{bowles2024} & QML benchmark & -- & Partly & No execution model or resource accounting\\
+\textbf{This work} & Workload structure of HQCML training & Batching, latency, queueing, sessions, workers (modelled) & Yes & Links optimiser workload shape to execution and matched-budget evaluation; simulation only\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%% ===================================================================
+\section{Workload taxonomy and analytical resource model}\label{sec:model}
+
+We characterise an HQCML system along five design axes and the workload property each controls (Supplementary Table~S2, Fig.~S1): the \emph{role} of the quantum part (a VQA has one barrier per step, a QKM one barrier of $N(N-1)/2$ circuits); the \emph{optimiser}, which fixes circuits per barrier and whether they grow with the parameter count $P$; the \emph{encoding} and \emph{architecture}, which set state-preparation depth, $P$ and gate count, hence shot time and error; and the \emph{hardware coupling} (remote, session or co-located), which sets per-job latency and queueing. Models of similar accuracy can thus produce workloads whose cost differs by orders of magnitude.
+
+\subsection{Circuit and shot counts}
+For a gradient-based VQA trained for $I$ iterations with mini-batch $B$, $M$ measurement settings and $S$ shots per circuit,
+\begin{equation}
+\Nit = BM\,(N_\nabla+N_{\mathrm{fwd}}),\qquad N_{\mathrm{circ}}=I\,\Nit,\qquad N_{\mathrm{shot}}=S\,N_{\mathrm{circ}}, \label{eq:counts}
+\end{equation}
+where $\Nit$ is the number of circuits per barrier. Parameter shift gives $N_\nabla=2P$ and, for a loss non-linear in the output, $N_{\mathrm{fwd}}=1$; SPSA gives $N_\nabla=2$, $N_{\mathrm{fwd}}=0$. For COBYLA one evaluation on a fixed mini-batch costs $BM$ circuits and counts as one iteration, so $I$ is an evaluation budget that need not be respected (Section~\ref{sec:rq1}). A fidelity QKM on $N$ points needs $N(N-1)/2$ circuits, with the Gram diagonal set to one (an approximation under noise). Inference is counted separately: $N_{\mathrm{eval}}M$ circuits for a VQC and $N_{\mathrm{eval}}N$ for a QKM, since each kernel prediction needs one entry per training point.
+
+\subsection{Execution-time models}
+One shot takes $\tshot=t_{\mathrm{reset}}+t_{\mathrm{readout}}+\sum_g t_g$ over the compiled gates. If circuits are packed into jobs of $b$, each job carries overhead $\tsub$, jobs go one at a time to one device (blocking) and each barrier is followed by classical processing $\tcl$,
+\begin{equation}
+T_{\mathrm{train}}\approx I\left[\Nit S\,\tshot+\left\lceil \Nit/b\right\rceil \tsub+\tcl\right]. \label{eq:batched}
+\end{equation}
+This assumes (i) one device with blocking submission, (ii) per-job overhead independent of $b$, (iii) no per-circuit overhead inside a job and (iv) no overlap between barriers. Assumption (iii) is the weakest, since loading and binding each circuit takes time even inside a batch, so we also use the form implied by the DES event structure (Section~\ref{sec:des}):
+\begin{equation}
+\mathbb{E}[T_{\mathrm{train}}]\approx I\left[\Nit(S\tshot+\tload)+\left\lceil\Nit/b\right\rceil(\tlat+q)+\tcl\right], \label{eq:extended}
+\end{equation}
+with per-circuit load time $\tload$, mean latency $\tlat$ and mean queueing delay $q$ per job. In a reserved session queueing is paid once per run ($\lceil\Nit/b\rceil q\to q/I$). If all $J=\lceil\Nit/b\rceil$ jobs of a barrier go asynchronously to $W$ identical workers, without queueing and with deterministic latency,
+\begin{equation}
+T_{\mathrm{barrier}}=\tlat+\left\lceil J/W\right\rceil b\,(S\tshot+\tload)+\tcl. \label{eq:workers}
+\end{equation}
+Workers therefore help only when $J>W$; with random latency a barrier waits for its slowest job, so Eq.~\eqref{eq:workers} is a lower bound. Equations~\eqref{eq:extended}--\eqref{eq:workers} were derived from the simulator's event structure, not fitted to its output.
+
+\subsection{Evaluation measures}\label{sec:measures}
+\paragraph{Matched-budget accuracy} For one explicitly defined cost $C$ and configurations $\kappa$ (optimiser, depth, shots, training length) with mean validation and test accuracies $\bar A_{\mathrm{val}}(\kappa)$ and $\bar A(\kappa)$ over seeds,
+\begin{equation}
+A^*(C_0)=\bar A\big(\kappa^*(C_0)\big),\qquad \kappa^*(C_0)=\arg\max_{\kappa:\,C(\kappa)\le C_0}\bar A_{\mathrm{val}}(\kappa). \label{eq:matched}
+\end{equation}
+Selection uses validation data only, and curves are compared only under the same cost measure.
+
+\paragraph{Resource-normalised indicators} For quantum and classical mean accuracies $A_Q,A_C$ and costs $C_Q,C_C$ in one shared measure, and for error $E=1-A$ at consecutive points of a scaling path,
+\begin{equation}
+\RQC=\frac{A_Q/C_Q}{A_C/C_C},\qquad \PsiR=-\frac{\Delta\ln\bar E}{\Delta\ln\bar C},\qquad \sigma_{\hat\Psi}\approx\frac{\sqrt{\sigma^2_{\Delta\ln E}+\PsiR^2\sigma^2_{\Delta\ln C}}}{|\Delta\ln\bar C|}, \label{eq:indicators}
+\end{equation}
+with $\sigma^2_{\ln\RQC}$ obtained by first-order propagation of the four relative standard errors. The elasticity $\PsiR$ is unit-free; we report it only if (a) cost rises along the path, (b) $|\Delta\ln\bar C|$ exceeds about twice its standard error, (c) each $\bar E$ is clearly above zero and (d) its uncertainty is stated. Because all quantities come from the same seeds, we also report covariance-aware and paired-bootstrap uncertainties. Both indicators are offered as supplements to Eq.~\eqref{eq:matched}; Section~\ref{sec:rq4b} tests whether they add information.
+
+%% ===================================================================
+\section{Execution architecture and discrete-event model}\label{sec:des}
+
+Figure~\ref{fig:pipeline} shows the generic pipeline of hybrid training on remote or co-located QPUs~\cite{karalekas2020,ravi2021,shehata2026} and the evidence each stage yields. An instrumented executor builds and counts the circuits each optimiser step needs and logs circuits per barrier, the workload trace consumed by the DES. Jobs of at most $b$ circuits, never spanning two barriers, are submitted one at a time (blocking) or together (asynchronous). Each job waits a background queueing delay (once per run in a session), then waits first-in-first-out for one of $W$ workers, which it occupies for $n_c(S\tshot+\tload)$. Results return after the downlink half of the latency, and a classical update of duration $\tcl$ follows each barrier.
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.72\textwidth]{fig2.pdf}
+\caption{One loop, four kinds of evidence. Execution pipeline of hybrid training. Optimisers and circuit counts are executed and instrumented; circuit outcomes are simulated; submission, latency, queueing, workers and timing are modelled by the DES under assumed parameters; classical times in Experiment 3 are host-measured.}\label{fig:pipeline}
+\end{figure}
+
+The DES keeps a heap of events and never evaluates Eqs.~\eqref{eq:batched}--\eqref{eq:workers}. Latency is lognormal (mean $\tlat$, coefficient of variation 0.25, split evenly between uplink and downlink), queueing delay exponential (mean $q$), and classical time Gaussian (mean $\tcl$, coefficient of variation 0.1, truncated at zero). Five strategies are compared: \emph{individual} ($b=1$, blocking), \emph{batched} ($b>1$, blocking), \emph{session} (batched in a reserved session), \emph{async} (asynchronous to $W$ workers) and \emph{async + session}. With all stochastic terms and $\tload$ set to zero the DES must reproduce Eq.~\eqref{eq:batched} exactly, a correctness test of both implementations. Agreement between the two is internal consistency, not validation against real infrastructure. The DES idealises sessions (after one queueing delay a run receives all $W$ workers), treats queueing as exogenous (no other tenants), uses one executed trace per workflow (WBCD, seed 0), simulates training only, and lets $\tload$ stand for compilation, binding and per-circuit transfer together.
+
+Table~\ref{tab:params} lists the parameters and traces. Only the two-qubit gate time comes from a device characterisation (median CZ time of IBM \texttt{ibm\_fez} on 4 July 2024, from a secondary compilation~\cite{abughanem2025}); other device timings are assumptions of plausible order for superconducting hardware. This gives $\tshot=3.26\,\mu$s for the variational circuit ($n=4$, $L=2$) and 2.83\,$\mu$s for the kernel circuit, so a 512-shot circuit takes about 1.7\,ms, the load time adds 0.5\,ms and each job adds tens to hundreds of milliseconds of latency. Parameter shift has few wide barriers, SPSA and COBYLA many narrow ones, and the kernel one very large barrier; SPSA and COBYLA produce identical traces here, so their modelled times coincide by construction.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{What is assumed and what is simulated. Top: execution-model parameters (``assumed'' values are not measurements). Bottom: executed training traces used in Experiment 2 ($n=4$, $S=512$; VQC with $L=2$, $P=16$; training circuits only).}\label{tab:params}
+\begin{tabularx}{\textwidth}{@{}lLl@{}}
+\toprule
+Parameter & Value & Provenance\\
+\midrule
+Two-qubit gate time & 68\,ns & Median CZ, \texttt{ibm\_fez}~\cite{abughanem2025}\\
+Single-qubit gate; reset; readout & 36\,ns; 1\,$\mu$s; 1\,$\mu$s & Assumed\\
+Per-circuit load time $\tload$ & 0.5\,ms (sensitivity 0--2\,ms) & Assumed\\
+Classical time per barrier $\tcl$ & 5\,ms mean, Gaussian, CV 0.1 & Assumed\\
+Mean latency $\tlat$; queueing $q$ & 10\,ms--1\,s (lognormal); 0--1\,s (exp.) & Factor\\
+Batch size $b$; workers $W$; shots $S$ & 1--64; 1--8; 512 (E1: 128--1024) & Factor\\
+\end{tabularx}
+\begin{tabularx}{\textwidth}{@{}lLrrrr@{}}
+\midrule
+Workload & Configuration & Barriers & Circ./barrier & Circuits & Shots\\
+\midrule
+Parameter shift & $I=50$, $B=16$, $\Nit=B(2P+1)$ & 50 & 528 & 26\,400 & $1.35\times10^{7}$\\
+SPSA & $I=100$, $B=16$, $\Nit=2B$ & 100 & 32 & 3\,200 & $1.64\times10^{6}$\\
+COBYLA & 100 evaluations, $B=32$ & 100 & 32 & 3\,200 & $1.64\times10^{6}$\\
+QKM & $N=120$ & 1 & 7\,140 & 7\,140 & $3.66\times10^{6}$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%% ===================================================================
+\section{Experimental methodology}\label{sec:method}
+
+Five experiments were run (Supplementary Table~S3), none on a QPU. \textbf{E1} (RQ1) executes 1296 optimiser runs over $I\in\{10,25,50\}$, $P\in\{4,8,12,16\}$, $B\in\{8,16,32\}$, $M\in\{1,2,4\}$ and $S\in\{128,256,512,1024\}$, plus 16 kernel runs, and simulates each trace in the DES at $\tsub\in\{10,50,100,500\}$\,ms with $b=32$. \textbf{E2} (RQ2) simulates the traces of Table~\ref{tab:params}; \textbf{E3} (RQ3) compares quantum and classical models; \textbf{E4}--\textbf{E5} (RQ4) derive matched-budget curves and indicators from E3 and checkpoints.
+
+\paragraph{Simulator and noise} Circuits are simulated exactly with a NumPy state-vector back-end (noiseless or readout-only) or density-matrix back-end (gate noise), with finite-shot estimates drawn binomially from exact probabilities; 44 unit tests verify the simulator (Supplementary Section~S2). The VQC applies $R_Y(x_j)$ after scaling features to $[0,\pi]$, then $L$ layers of $R_Y$ and $R_Z$ rotations and a CNOT ring ($P=2nL$); its output $f(x)=(1-2r)\langle Z_0\rangle$ is trained with mean squared error on labels $\pm1$. The QKM feature map is $R_Y(x_j)$ followed by a CNOT ring, and $k(x,x')$ is the probability of $|0\cdots0\rangle$ after $U(x')^\dagger U(x)$. Each CNOT is followed by two-qubit depolarising noise with non-identity Pauli probability $p_2$ (average gate infidelity $4p_2/5$), and each measured bit flips with probability $r$. The baseline is $p_2=0.001$, $r=0.01$, with sweeps over $p_2\in\{0,0.001,0.005,0.01\}$ and $r\in\{0,0.01,0.03,0.05\}$. Density-matrix simulation was feasible only at $n=4$, so the width sweep ($n\in\{4,6,8\}$) uses readout noise only.
+
+\paragraph{Optimisers and tuning} Parameter shift feeds Adam~\cite{kingma2015} (learning rate 0.1, $I=50$, $B=16$). SPSA uses $a_k=a/(k+A)^{0.602}$, $c_k=c/k^{0.101}$, $A=0.1I$~\cite{spall1998} with $a=1.5$, $c=0.1$, $I=100$, $B=16$. COBYLA (SciPy~\cite{virtanen2020}) minimises the loss on a fixed mini-batch of 32 points with an evaluation budget of 100 and initial trust radius 0.3. These settings were chosen in a pilot on WBCD by validation accuracy with three seeds used nowhere else, then fixed. Because classical baselines are tuned per seed, a \emph{symmetric-tuning} experiment let each optimiser choose among four candidates per seed and dataset (Section~\ref{sec:rq3}). VQC runs store checkpoints after $k$ iterations (for COBYLA the $k$-th trial point) and a final record of the returned model. COBYLA at $L=1$ stopped before 100 evaluations in every seed, so its three incomplete configurations were excluded from the matched-budget analysis.
+
+\paragraph{Datasets and baselines} We use the Wisconsin Diagnostic Breast Cancer data (WBCD; 569 samples, 30 features)~\cite{wbcd}, Wine (178 samples, 13 features, cultivar 1 vs rest)~\cite{wine} and digits 3 vs 8 (357 images of $8\times8$ pixels)~\cite{digits,sklearn}. Each seed uses one stratified 60/20/20 split shared by all models; standardisation, PCA to $n$ components and scaling are fitted on training data only. The QKM uses a stratified subsample of at most 120 training points (all 106 for Wine). Classical baselines are logistic regression (LR), an RBF-kernel SVM, a random forest (RF) and gradient boosting (GB)~\cite{sklearn}, each choosing among four hyperparameter candidates on validation accuracy, trained on the same PCA features and, separately, on all standardised features.
+
+\paragraph{Statistics}\label{sec:stats} Twenty seeds are used for the E3 baseline, symmetric tuning and the key E2 comparison; other conditions use 10. Accuracy intervals are 95\% bias-corrected and accelerated (BCa) bootstrap intervals of the seed mean (100\,000 resamples)~\cite{efron1987}, which stay within $[0,1]$; modelled times use $t$-intervals. Comparisons are paired by seed: the primary test is the two-sided Wilcoxon signed-rank test, with paired $t$-tests as sensitivity analysis, Cohen's $d_z$ and the rank-biserial $r$ as effect sizes, and Holm adjustment within families fixed by the research questions (for RQ3, the 12 comparisons of each quantum model with the validation-selected classical model; for RQ2, 24 key and 252 sensitivity contrasts). With 10 seeds the smallest two-sided Wilcoxon $p$ is $2^{-9}\approx0.002$. For the indicators we use the delta method with sample covariances of the paired seed means and paired bootstrap intervals; an elasticity is \emph{resolved} only if it meets (a)--(c), its bootstrap interval excludes zero and $|\PsiR|>2\sigma_{\mathrm{cov}}$. Seed robustness was checked on 2000 random subsets of 5, 10 and 15 seeds.
+
+\paragraph{Reproducibility} Experiments ran on a 2-core host (Python 3.13, NumPy 2.5, SciPy 1.18, scikit-learn 1.9). Sampled re-execution reproduced stored values exactly, E4--E5 reran bit-identically, and an independent script recomputed 196 registered values, including all in the abstract, without discrepancy (Supplementary Section~S2).
+
+%% ===================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Analytical resource-model validation (RQ1)}\label{sec:rq1}
+
+\paragraph{Counts} Counted circuits and shots equalled Eq.~\eqref{eq:counts} at all 432 grid points for both parameter shift and SPSA, and kernel training and inference counts matched their formulas in all 420 E3 and 16 E1 kernel runs (Fig.~\ref{fig:counts}; Supplementary Table~S4). COBYLA matched at only 351 of 432 points, with a mean absolute deviation of 10.2\% and a maximum of 80\% relative to the nominal budget (6.4\% and 44.4\% relative to the executed count). At 72 points SciPy raised the limit to $P+2$ because the budget was lower (14 or 18 evaluations on a budget of 10), and at 9 points it stopped early when the trust region reached its lower bound (once after 37 of 50). With executed evaluations Eq.~\eqref{eq:counts} was exact everywhere. For derivative-free optimisers, resource estimates should therefore be reported after the fact.
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.8\textwidth]{fig3.pdf}
+\caption{COBYLA does not keep to its budget. Left: a priori training-circuit counts (Eq.~\eqref{eq:counts}) against instrumented counts (1296 E1 runs, 420 E3 kernel runs; dashed: equality). Right: relative error of the a priori COBYLA count (mean and range over $B$, $M$, $S$) versus $P$ for three budgets $I$.}\label{fig:counts}
+\end{figure}
+
+\paragraph{Execution time: a consistency analysis} We compared Eq.~\eqref{eq:batched}, with executed counts and $\tsub$ equal to the mean latency, with 52\,480 DES runs in its own regime (blocking, one worker, $b=32$) but with random latency, classical time and per-circuit load time. Equation~\eqref{eq:batched} underestimated in every cell; its mean absolute percentage error (MAPE) fell from 25.7\% at $\tsub=10$\,ms (single runs up to 45.4\%) to 3.9\% at 500\,ms (Table~\ref{tab:mape}; Supplementary Figs.~S2--S3). Removing DES effects one at a time showed that the load time caused 98\% of the gap in the median run; without it the error was 0.5--2.1\%, the random variation of latency and classical time. With all stochastic terms and the load time removed, the DES reproduced Eq.~\eqref{eq:batched} to better than $10^{-12}\%$. Equation~\eqref{eq:extended} predicted the full DES with MAPE 0.35--4.5\% across E1 workloads and overheads (individual runs with few jobs and high latency up to 18\%). Since the DES is effectively Eq.~\eqref{eq:batched} plus $I\Nit\tload$ plus zero-mean noise, these errors measure the share of time taken by the assumed load time; their size follows from the assumed 0.5\,ms, but their direction does not. Any model omitting a per-circuit cost underestimates time, most of all when per-job overheads are small, which is the regime sessions and co-location aim for.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Small overheads, large relative error. MAPE (\%) of time models against the DES (E1, executed counts, shared assumed parameters; a consistency analysis, not a hardware validation). Eq.~\eqref{eq:batched} with $b=1$ is the per-circuit model ($I=10$, $M=1$); the ablation column uses parameter shift and SPSA at $I=25$.}\label{tab:mape}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\tsub$ & Eq.~\eqref{eq:batched}, all & Eq.~\eqref{eq:batched}, range & Eq.~\eqref{eq:batched} vs DES & Eq.~\eqref{eq:extended}, & Eq.~\eqref{eq:batched}, \\
+ & workloads & over workloads & without $\tload$ & VQC workloads & $b=1$ \\
+\midrule
+10\,ms & 25.7 & 23.5--27.5 & 0.5 & 0.7 & 4.4\\
+50\,ms & 14.4 & 13.0--15.5 & 1.3 & 1.7 & 1.2\\
+100\,ms & 9.5 & 8.8--10.1 & 1.6 & 2.2 & 0.8\\
+500\,ms & 3.9 & 2.8--4.9 & 2.1 & 3.0 & 0.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Workload-aware execution (RQ2)}\label{sec:rq2}
+
+\paragraph{Batching and workers} With blocking submission and no queueing, 16 circuits per job cut modelled time by 4.2--4.6 times at 10\,ms latency and 15.5 times at 1\,s (Fig.~\ref{fig:batch}). Larger batches helped only if barriers could fill them: at 1\,s and $b=64$ parameter shift (528 circuits per barrier) gained 52 and the kernel (7140) 57, while SPSA and COBYLA (32) levelled off at 29.9 from $b=32$. Latency made up 81--99.8\% of modelled time under individual submission; with $b=16$ it fell to 21--24\% at 10\,ms but remained 96--97\% at 1\,s. Under asynchronous submission, extra workers shortened only barriers holding more jobs than workers (Fig.~\ref{fig:workers}). At $b=16$ and 10\,ms, eight workers cut modelled time by 7.9 for the kernel and 6.1 for parameter shift but at most 1.65 for SPSA and COBYLA, whose barriers have two jobs; at 1\,s the gains were 4.94, 1.36 and 1.00, as latency floors every barrier. Equation~\eqref{eq:workers} tracked these trends (MAPE 0.1--2.7\% at 10\,ms, 19.4\% at 1\,s) and always underestimated.
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.72\textwidth]{fig6.pdf}
+\caption{Batching pays off most when latency is high. Modelled speed-up of blocking batched over individual submission versus batch size for five mean latencies, no queueing (DES, 10 seeds). Left: parameter shift (50 barriers of 528 circuits). Right: SPSA (100 barriers of 32; COBYLA identical).}\label{fig:batch}
+\end{figure}
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.8\textwidth]{fig7.pdf}
+\caption{Synchronisation barriers cap parallel speed-up. Modelled speed-up of asynchronous submission with $W$ workers over one worker ($b=16$, no queueing, DES, 10 seeds) at three latencies; dotted: ideal. COBYLA equals SPSA.}\label{fig:workers}
+\end{figure}
+
+\paragraph{Sessions and strategy comparison} When every job queues, a session removes most of that overhead: at $b=16$, 100\,ms latency and 1\,s mean queueing it shortened batched runs 8.0--8.6 times. Table~\ref{tab:strategy} and Fig.~\ref{fig:strategy} compare the five strategies at 100\,ms latency, 500\,ms queueing and $b=16$. Moving from individual to batched and from batched to session submission lowered time for every workload. For SPSA and COBYLA, async without a session was slower than a session (86.5\,s vs 28.1\,s): each job pays its own queueing and a two-job barrier cannot use four workers. Async + session was fastest for every workload; for the kernel it was indistinguishable from plain async (3.6 vs 3.8\,s; Holm-adjusted Wilcoxon $p=0.90$) because the single barrier overlaps its queueing delays. The other 23 of 24 contrasts were significant (adjusted $p\le4.6\times10^{-5}$), with the same ordering in every seed pair.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Strategy matters more than the device. Modelled training time (s), mean and 95\% $t$-interval over 20 seeds at 100\,ms latency, 500\,ms mean queueing and $b=16$ (DES under assumed parameters; not QPU measurements).}\label{tab:strategy}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Strategy & Parameter shift & SPSA / COBYLA & QKM\\
+\midrule
+Individual ($b=1$) & 15\,877 (15\,837--15\,918) & 1\,928 (1\,915--1\,941) & 4\,299 (4\,274--4\,323)\\
+Batched ($b=16$) & 1\,048 (1\,037--1\,058) & 125 (121--128) & 284 (279--290)\\
+Batched + session & 223 (223--224) & 28.1 (27.8--28.3) & 59.3 (59.0--59.6)\\
+Async, $W=4$ & 109 (107--111) & 86.5 (83.3--89.6) & 3.8 (3.6--4.0)\\
+Async, $W=4$ + session & 21.7 (21.6--21.9) & 16.0 (15.7--16.2) & 3.6 (3.6--3.6)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.78\textwidth]{fig8.pdf}
+\caption{Execution strategy changes time by orders of magnitude. Modelled training time of five strategies for three workload shapes (log scale; mean and 95\% CI over 20 seeds; latency 100\,ms, queueing 500\,ms).}\label{fig:strategy}
+\end{figure}
+
+\paragraph{Sensitivity to assumed parameters} We repeated the strategy comparison over $\tload\in\{0,0.1,0.5,2\}$\,ms, $\tlat\in\{0.01,0.1,1\}$\,s and $q\in\{0,0.5\}$\,s for the parameter-shift, SPSA and kernel workloads (24 parameter combinations $\times$ 3 workloads $=72$ cells; $b=16$, $W=4$, 20 paired seeds) and the worker sweep over the same load-time and latency grid (Table~\ref{tab:sens}). Batching beat individual submission in 72/72 cells and a session beat batching in all 36 cells with queueing. Async + session was fastest or tied in 69/72 cells and within 1\% of the fastest in 71/72, but strictly fastest in only 33/72, since without queueing it equals plain async. Of 252 contrasts, 208 stayed significant after Holm correction, and every non-significant one paired strategies that coincide without queueing. The worker-scaling order (kernel and parameter shift ahead of SPSA) held in 12/12 load-time and latency cells, and SPSA never gained more than 1.76 from eight workers. The baseline SPSA conclusion did \emph{not} carry over: async without a session was slower than a session in only 8 of 12 queued cells and faster in every cell at 1\,s latency, where overlapping latency across jobs outweighs per-job queueing. The closed-form error was least robust: at 10\,ms latency the MAPE of Eq.~\eqref{eq:batched} was 0.3, 4.3, 18.1 and 46.8\% for $\tload=0$, 0.1, 0.5 and 2\,ms (1.0--3.2\% at 1\,s), whereas Eq.~\eqref{eq:extended} stayed within 1.7\% in every cell.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{The strategy ordering is robust; the closed-form error is not. Baseline DES conclusions re-tested over 72 cells (modelled under assumed parameters).}\label{tab:sens}
+\begin{tabularx}{\textwidth}{@{}lLll@{}}
+\toprule
+ID & Baseline conclusion & Cells tested & Holds\\
+\midrule
+C1 & Batching faster than individual submission & all & 72/72\\
+C2 & Session faster than batching & queue $>0$ & 36/36\\
+C3 & Async + session strictly fastest & all & 33/72\\
+C3b & Async + session fastest or within 1\% & all & 71/72\\
+C4 & SPSA: async without session slower than session & SPSA, queue $>0$ & 8/12\\
+C5 & Worker-scaling order kernel, PS $>$ SPSA ($W=8$) & all $\tload\times$latency & 12/12\\
+M1 & MAPE (\%) of Eq.~\eqref{eq:batched}, latency 10\,ms & $\tload=0,0.1,0.5,2$\,ms & 0.3, 4.3, 18.1, 46.8\\
+M2 & MAPE (\%) of Eq.~\eqref{eq:batched}, latency 1\,s & $\tload=0,0.1,0.5,2$\,ms & 1.0, 1.0, 1.3, 3.2\\
+M3 & Maximum MAPE (\%) of Eq.~\eqref{eq:extended} & all & 1.7\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Quantum--classical classification comparison (RQ3)}\label{sec:rq3}
+
+Table~\ref{tab:acc} and Fig.~\ref{fig:acc} give test accuracies at the baseline condition. Every VQC was significantly less accurate than the validation-selected classical model on the same four PCA features, the RBF-SVM on all three datasets (Holm-adjusted Wilcoxon $p\le0.004$, primary family of 12, $|r|\ge0.93$). The kernel came closer, 0.938, 0.957 and 0.946 on WBCD, Wine and Digits against 0.947, 0.972 and 0.961. These differences ($-0.009$, $-0.015$, $-0.015$) were significant in the primary family (adjusted $p=0.045$, 0.042, 0.005; $d_z=-0.91$ on Digits) but only marginally on WBCD and Wine, where Holm correction over all 48 comparisons including non-selected classical models would give $p=0.593$ and 0.337. No simulated model exceeded the validation-selected classical model on any dataset.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{No simulated model beats the tuned baseline. Test accuracy, mean and 95\% BCa interval over 20 seeds at the baseline condition ($n=4$, $L=2$, $S=512$, $p_2=0.001$, $r=0.01$). $^\ast$: significantly below the validation-selected classical model on the same features (RBF-SVM), Holm-adjusted Wilcoxon $p<0.05$ (family of 12 for the first block, 9 for the symmetric-tuning block).}\label{tab:acc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & WBCD & Wine & Digits 3 vs 8\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Simulated quantum models (pilot-tuned VQCs)}}\\
+QKM & 0.938 (0.928--0.948)$^\ast$ & 0.957 (0.943--0.972)$^\ast$ & 0.946 (0.935--0.956)$^\ast$\\
+VQC, param.\ shift & 0.883 (0.871--0.895)$^\ast$ & 0.915 (0.885--0.939)$^\ast$ & 0.909 (0.892--0.922)$^\ast$\\
+VQC, SPSA & 0.877 (0.855--0.889)$^\ast$ & 0.925 (0.894--0.946)$^\ast$ & 0.917 (0.906--0.928)$^\ast$\\
+VQC, COBYLA & 0.794 (0.717--0.844)$^\ast$ & 0.887 (0.806--0.918)$^\ast$ & 0.871 (0.799--0.906)$^\ast$\\
+\multicolumn{4}{@{}l}{\emph{VQC with symmetric tuning (4 candidates, selected per seed on validation)}}\\
+VQC, param.\ shift & 0.892 (0.880--0.901)$^\ast$ & 0.922 (0.894--0.947)$^\ast$ & 0.919 (0.908--0.932)$^\ast$\\
+VQC, SPSA & 0.886 (0.872--0.897)$^\ast$ & 0.928 (0.879--0.951)$^\ast$ & 0.917 (0.906--0.927)$^\ast$\\
+VQC, COBYLA & 0.888 (0.873--0.901)$^\ast$ & 0.903 (0.871--0.932)$^\ast$ & 0.919 (0.906--0.931)$^\ast$\\
+\multicolumn{4}{@{}l}{\emph{Classical, same 4 PCA features}}\\
+LR & 0.949 (0.940--0.956) & 0.935 (0.915--0.953) & 0.945 (0.935--0.953)\\
+RBF-SVM & 0.947 (0.937--0.954) & 0.972 (0.951--0.985) & 0.961 (0.951--0.969)\\
+RF & 0.932 (0.923--0.942) & 0.947 (0.929--0.964) & 0.953 (0.942--0.962)\\
+GB & 0.934 (0.922--0.946) & 0.946 (0.931--0.961) & 0.945 (0.935--0.956)\\
+\multicolumn{4}{@{}l}{\emph{Classical, all standardised features}}\\
+LR & 0.965 (0.960--0.971) & 0.971 (0.956--0.982) & 0.983 (0.976--0.989)\\
+RBF-SVM & 0.964 (0.958--0.970) & 0.997 (0.992--1.000) & 0.988 (0.981--0.994)\\
+RF & 0.946 (0.938--0.954) & 0.968 (0.958--0.979) & 0.981 (0.975--0.985)\\
+GB & 0.948 (0.941--0.956) & 0.940 (0.911--0.957) & 0.960 (0.947--0.970)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.96\textwidth]{fig9.pdf}\\[-2pt]
+{\footnotesize\hspace*{0.9cm}Test accuracy (mean and 95\% BCa bootstrap interval, 20 seeds)}
+\caption{Simulated hybrid models against tuned classical baselines at the baseline condition (pilot-tuned VQCs). Blue: simulated quantum models. Orange: classical models on the same four PCA features. Green: classical models on all standardised features.}\label{fig:acc}
+\end{figure}
+
+\paragraph{Symmetric tuning} To remove the imbalance between pilot-tuned VQCs and per-seed-tuned classical models, we retrained every VQC with four candidates per optimiser, selected per seed and dataset on validation (720 runs, 20 seeds): learning rates $\{0.03,0.1,0.3,0.6\}$ for parameter shift; $(a,c)\in\{(0.6,0.1),(1.5,0.1),(3.0,0.1),(1.5,0.3)\}$ for SPSA, extending past the pilot grid; and initial trust radii $\{0.1,0.3,0.6,1.0\}$ for COBYLA. Accuracy changed by 0.000 to $+0.093$ (largest for COBYLA on WBCD), and none of the 9 changes was significant: the parameter-shift and SPSA changes were small and pilot-tuned COBYLA varied widely across seeds. The VQCs stayed significantly below the classical model in all 9 comparisons (largest adjusted $p=0.002$), so unequal tuning does not explain the gap. Rerunning the pilot setting reproduced parameters and counts exactly; test accuracies differed by 0.015 on average from fresh shot noise, the size of evaluation noise on a 20\% test split with 512 shots.
+
+\paragraph{Seeds and sweeps} VQC--classical differences were significant (uncorrected) in at least 0.87 of random 10-seed subsets, but kernel--classical differences in only 0.07--0.68, depending on the dataset. In one-factor sweeps (Supplementary Figs.~S4--S5), noise up to $p_2=0.01$ and $r=0.05$ moved mean accuracy by at most 0.042 for parameter shift, SPSA and the kernel and up to 0.113 for the high-variance COBYLA, with no significant effect. Depth and width mattered more: at $L=1$ VQC accuracy fell to 0.54--0.70, and at $n=8$ with a fixed iteration budget SPSA and COBYLA fell to 0.53--0.79 while parameter shift held at 0.88--0.92 (Holm-corrected paired $t$-tests: 9 of 162 contrasts significant, $|d_z|=1.8$--5.6; none under Wilcoxon). At $n=8$ the kernel reached 0.931, 0.997 and 0.971 against 0.955, 0.994 and 0.982 for the validation-selected classical model on the same eight features, so gains from width come from the extra features, not the quantum model.
+
+\subsection{Matched-budget evaluation (RQ4)}\label{sec:rq4}
+
+Figure~\ref{fig:matched} gives the curves of Eq.~\eqref{eq:matched} with training shots as cost (values in Table~\ref{tab:matched}). Configurations combine optimiser, depth $L$ or shots $S$ (each varied one at a time from the baseline) and checkpoint, and are selected on mean validation accuracy over 10 seeds. The winner depends on the budget. At about $2\times10^5$ shots SPSA was chosen on every dataset (test accuracy 0.833, 0.925, 0.932); parameter shift is unavailable there, as its cheapest configuration (five iterations at $S=128$) needs 337\,920 shots. From about $10^6$ shots the kernel was chosen (0.932, 0.956, 0.949), reaching 0.936, 0.969 and 0.953 at the largest budget. None of the 30 paired optimiser comparisons at matched budgets was significant after Holm correction (smallest adjusted $p=0.059$). At default operating points parameter shift and SPSA rank above COBYLA, but at matched budgets the ranking shifts with budget.
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.86\textwidth]{fig12.pdf}
+\caption{Matched-budget performance--cost curves. $A^*(C_0)$ per quantum family versus training-shot budget (shading: 95\% BCa interval of the selected configuration, 10 seeds). Classical models are omitted because their cost is host time, a different measure.}\label{fig:matched}
+\end{figure}
+
+\begin{table}[!t]
+\centering\small
+\caption{The best model depends on the budget. Matched-budget test accuracy $A^*(C_0)$ with training shots as cost (validation-selected, 10 seeds). ``--'': nothing fits the budget. Overall selection gives family, deviation from baseline ($L=2$, $S=512$) and checkpoint $k$.}\label{tab:matched}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+ & $C_0$ (shots) & PS & SPSA & COBYLA & QKM & Selected overall\\
+\midrule
+\multirow{5}{*}{WBCD} & $1.0\times10^5$ & -- & 0.711 & 0.574 & -- & 0.711 (SPSA, S256, $k=10$)\\
+ & $2.1\times10^5$ & -- & 0.833 & 0.672 & -- & 0.833 (SPSA, S256, $k=25$)\\
+ & $1.1\times10^6$ & 0.698 & 0.861 & 0.798 & 0.932 & 0.932 (QKM, S128)\\
+ & $5.0\times10^6$ & 0.895 & 0.883 & 0.823 & 0.929 & 0.929 (QKM, S256)\\
+ & $3.0\times10^7$ & 0.881 & 0.883 & 0.823 & 0.936 & 0.936 (QKM, S1024)\\
+\midrule
+\multirow{5}{*}{Wine} & $1.0\times10^5$ & -- & 0.817 & 0.728 & -- & 0.817 (SPSA, S256, $k=10$)\\
+ & $2.1\times10^5$ & -- & 0.925 & 0.867 & -- & 0.925 (SPSA, S256, $k=25$)\\
+ & $1.1\times10^6$ & 0.917 & 0.919 & 0.931 & 0.956 & 0.956 (QKM, S128)\\
+ & $5.0\times10^6$ & 0.928 & 0.928 & 0.931 & 0.969 & 0.969 (QKM)\\
+ & $3.0\times10^7$ & 0.931 & 0.928 & 0.931 & 0.969 & 0.969 (QKM, S1024)\\
+\midrule
+\multirow{5}{*}{Digits} & $1.0\times10^5$ & -- & 0.740 & 0.574 & -- & 0.740 (SPSA, S128, $k=10$)\\
+ & $2.1\times10^5$ & -- & 0.932 & 0.750 & -- & 0.932 (SPSA, S128, $k=50$)\\
+ & $1.1\times10^6$ & 0.801 & 0.928 & 0.865 & 0.949 & 0.949 (QKM, S128)\\
+ & $5.0\times10^6$ & 0.918 & 0.935 & 0.897 & 0.956 & 0.956 (QKM)\\
+ & $3.0\times10^7$ & 0.931 & 0.935 & 0.897 & 0.953 & 0.953 (QKM, S1024)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Training versus total cost} Table~\ref{tab:inference} splits each model's circuits into training, validation and test. Inference is 0.3--6.7\% of a VQC's circuits, which need one circuit per evaluated point. The kernel needs one circuit per training point for every prediction (120 on WBCD), so validation and test make up 79\%, 58\% and 71\% of its circuits on WBCD, Wine and Digits, and each kernel prediction costs about two orders of magnitude more than a VQC prediction. Selection cost is uneven too: SVM regularisation reuses one Gram matrix, while each extra VQC candidate needs retraining. Classical models, whose cost is host-measured fitting time (at most 279\,ms), are kept off these axes; distinct cost measures are reported side by side, never merged.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Inference dominates the kernel's circuit budget. Circuits by category at the baseline condition (mean over 20 seeds; multiply by $S=512$ for shots). Training and kernel inference are instrumented; VQC inference is one circuit per evaluated point ($M=1$). Choosing among $k$ VQC candidates multiplies training and validation by $k$.}\label{tab:inference}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Dataset & Model & Training & Validation & Test & Total & Inference\\
+\midrule
+\multirow{3}{*}{WBCD} & VQC, PS & 26\,400 & 114 & 114 & 26\,628 & 0.9\%\\
+ & VQC, SPSA/COBYLA & 3\,200 & 114 & 114 & 3\,428 & 6.7\%\\
+ & QKM & 7\,140 & 13\,680 & 13\,680 & 34\,500 & 79.3\%\\
+\midrule
+\multirow{3}{*}{Wine} & VQC, PS & 26\,400 & 36 & 36 & 26\,472 & 0.3\%\\
+ & VQC, SPSA/COBYLA & 3\,200 & 36 & 36 & 3\,272 & 2.2\%\\
+ & QKM & 5\,565 & 3\,816 & 3\,816 & 13\,197 & 57.8\%\\
+\midrule
+\multirow{3}{*}{Digits} & VQC, PS & 26\,400 & 72 & 72 & 26\,544 & 0.5\%\\
+ & VQC, SPSA/COBYLA & 3\,200 & 72 & 72 & 3\,344 & 4.3\%\\
+ & QKM & 7\,140 & 8\,640 & 8\,640 & 24\,420 & 70.8\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resource-normalised metrics (RQ4)}\label{sec:rq4b}
+
+\paragraph{Cost-normalised ratio} We computed $\RQC$ for 480 cells: 3 datasets $\times$ 4 quantum $\times$ 4 classical models $\times$ 5 quantum costs (simulated QPU execution time; modelled end-to-end time at 10\,ms, 100\,ms and 1\,s latency; host-measured simulation time) $\times$ 2 classical costs (fitting time; total tuning time). $\RQC$ was below one everywhere and spanned 5.9 orders of magnitude ($\log_{10}\RQC$ from $-6.1$ to $-0.2$; Fig.~\ref{fig:rqc}, Supplementary Table~S5). The variances of $\ln\RQC$ and of the log cost ratio were both 8.04, that of the log accuracy ratio 0.002, and the two logs correlated at $-0.9999$. Changing only the quantum cost definition shifted $\log_{10}\RQC$ by 2.2--2.5 decades. Across 120 within-cell rankings of the four quantum models, $\RQC$ agreed with ranking by low cost (mean Kendall $\tau=0.78$), not by accuracy ($\tau=-0.09$), and the top-$\RQC$ model was never the most accurate. Its analytical uncertainty ($\sigma_{\ln\RQC}=0.01$--0.18) agreed with paired bootstrap intervals and changed by a median factor of 0.99 in covariance form, but captures seed variability only, which is negligible beside the dependence on cost definition.
+
+\begin{figure}[!t]
+\centering\includegraphics[width=0.8\textwidth]{fig13.pdf}
+\caption{$\RQC$ is a cost ratio in disguise. Left: $\log_{10}\RQC$ against the log cost ratio for all 480 cells; dotted: where points would lie with equal accuracies. Right: $\log_{10}\RQC$ by quantum cost definition (96 cells each); dashed: $\RQC=1$.}\label{fig:rqc}
+\end{figure}
+
+\paragraph{Scaling elasticity} Along shots per circuit (128 to 1024), depth ($L=1$ to 3) and training length (consecutive checkpoints), with training shots as cost, we obtained 93 consecutive pairs (Supplementary Table~S6, Fig.~S6). Nine were undefined because cost did not change: SPSA uses the same circuits at every depth, as does COBYLA from $L=2$ to 3 (its $L=1$ runs stopped early, so the $L=1\to2$ step changes cost). All 84 others met conditions (a)--(c), yet only 31 had a bootstrap interval excluding zero and only 12 had $|\PsiR|>2\sigma_{\hat\Psi}$ with independent errors. Because training shots are counted exactly, condition (b) holds automatically, so only (d) exposed unresolved estimates. Error rates at consecutive checkpoints were positively correlated (median $r=0.65$), and the covariance form lowered $\sigma_{\hat\Psi}$ by a median factor of 0.68; 28 of 93 pairs were then resolved (7 of 9 defined depth pairs, 16 of 39 training-length pairs, 5 of 36 shot pairs), mostly on the depth step $L=1\to2$ and early training. Estimates also depended on the path: 14 of 27 paths held reportable estimates of both signs.
+
+%% ===================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Answers to the research questions} \emph{RQ1:} when the algorithm fixes the work per iteration, counts are exact and known before execution; derivative-free optimisers must be reported from executed traces. Any cost scaling with circuits rather than jobs must be modelled explicitly, or the model degrades exactly as latency improves. \emph{RQ2:} each mechanism's effect is set by workload shape. Batching is capped by circuits per barrier; workers help only when a barrier holds more jobs than devices, so for sequential optimisers the barrier, not device capacity, limits throughput; and sessions are the only mechanism that substantially helps narrow barriers. Strategy effects dwarfed accuracy differences between models. \emph{RQ3:} under shared splits, training-only preprocessing, identical features, repeated seeds and equal tuning, no simulated model beat the validation-selected classical model. The kernel's 0.9--1.5 point deficit was marginal and seed-sensitive, which is unsurprising for two kernel machines on the same low-dimensional features~\cite{huang2021}, and agrees with~\cite{bowles2024} for the models, sizes and noise simulated. \emph{RQ4:} the optimisers differ in cost per iteration by a factor of 16.5 (528 vs 32 circuits at $P=16$, $B=16$), so comparing default operating points compares different amounts of quantum work. $\RQC$ added no information: costs differ by orders of magnitude while accuracies differ by a few per cent, so its logarithm is essentially the log cost ratio. $\PsiR$ is mostly evaluation noise once accuracy saturates. We recommend matched-budget curves with an explicit cost measure as the primary resource-aware evaluation, not using $\RQC$ for ranking, and reporting $\PsiR$ only with its uncertainty and only where it exceeds about twice that uncertainty.
+
+\paragraph{Implications for quantum execution systems} Each holds under the assumed parameters and should be verified on real services. (1)~\emph{Expose the barrier structure:} for parameter shift, SPSA and kernels, circuits per barrier and barrier counts are computable in advance, so a runtime told them can choose batching, sessions and workers per workload rather than per job. (2)~\emph{Batch size:} larger batches gain nothing once a barrier fits in one job; for wide barriers, set $b$ so each barrier yields at least $W$ jobs. (3)~\emph{Sessions and workers:} sessions suit narrow-barrier, many-iteration optimisers; workers suit wide barriers (up to 7.9 times faster with eight), not SPSA (at most 1.76), although at high latency SPSA favours asynchronous submission, so schedulers should use measured latency rather than fixed rules. (4)~\emph{Co-location:} lower latency makes per-circuit overheads dominant, so amortising them (e.g.\ parametric compilation~\cite{karalekas2020}) matters as much as network latency. (5)~\emph{Inference and selection:} training-only accounting flatters kernels, whose inference dominates, while selection is cheap for kernels and costly for VQCs; a fair comparison must state whether it measures training, selection or serving.
+
+%% ===================================================================
+\section{Limitations and threats to validity}\label{sec:threats}
+
+Supplementary Table~S7 lists all threats and mitigations. \emph{Construct:} no QPU was used, every quantum execution time is modelled, and all device timings except the two-qubit gate time are assumed; we interpret only relative effects, and the sensitivity analysis shows which are stable. The noise model is simple, the kernel diagonal is fixed to one, and matched-budget curves count training only. \emph{Internal:} the extended time models are checked against a DES with the same event assumptions (consistency, not validation); the DES treats queueing as exogenous, idealises sessions and uses one trace per workflow. Tuning was asymmetric in the main runs, which the symmetric-tuning rerun addresses, though the candidate grids remain our choice. The kernel used at most 120 training points while the RBF-SVM used the full training split (341 on WBCD, 213 on Digits; equal on Wine), which favours the classical model on two datasets. Code, experiments and analysis were written with AI assistance, mitigated by unit tests, independent verification scripts, re-execution audits and full release. \emph{Statistical:} 10-seed conditions have limited power, and the kernel conclusion on two datasets depends on the test family. \emph{External:} three small binary tasks and four-qubit simulation support no conclusion about larger data, wider circuits or hardware; absolute times, closed-form errors and the SPSA strategy preference must be confirmed on real infrastructure.
+
+%% ===================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We presented a framework that carries HQCML training from workload, through execution, to resource evaluation; no QPU was used and no quantum advantage is claimed. The optimiser fixes the number of barriers and circuits per barrier. Counts were exactly predictable for parameter shift, SPSA and kernel estimation, but COBYLA departed from its budget by up to 80\%. Execution strategy changed modelled training time by up to three orders of magnitude; batching always helped and sessions always helped under queueing, but the best SPSA strategy depended on latency. A closed-form model omitting per-circuit load time was off by 25.7\% at 10\,ms latency, so an analytical model is only as good as the costs it includes. Inference made up 58--79\% of the kernel's circuits, so training-only accounting flatters kernels. No simulated model beat a validation-selected classical baseline on three small tasks. Matched-budget curves changed the preferred optimiser, whereas the cost-normalised ratio mainly reflected the cost definition. Future work will validate the framework on real QPUs and cloud services, extend it to larger data and wider, deeper circuits with device-calibrated noise, and explore orchestration that adapts to the barrier structure of the workload.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Neha Manoj:} Software, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization. \textbf{Thushara A:} Conceptualization, Methodology, Validation, Writing -- review \& editing, Supervision, Project administration.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the research and manuscript preparation process}
+During this work the authors used Claude (Anthropic), including Claude Opus 5.5, to assist with writing the simulation, experiment and analysis code, and with drafting, condensing, language refinement and editing of the manuscript. All code was checked with unit tests, an independent verification script and re-execution audits, and all reported numbers were recomputed from the released raw outputs (Section~\ref{sec:method}). After using these tools, the authors reviewed and edited the code and the content as needed and take full responsibility for the accuracy, originality, integrity and content of the published article.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+The source code, configuration files, raw experimental outputs, processed data tables and the scripts used for data analysis and figure generation are publicly available at \url{https://github.com/nehamanoj1105/hqcml-barriers-batching-budgets}. Supplementary Material accompanies this article.
+
+\IfFileExists{elsarticle-num.bst}{\bibliographystyle{elsarticle-num}}{\bibliographystyle{unsrtnat}}
+\bibliography{refs}
+
+\end{document}

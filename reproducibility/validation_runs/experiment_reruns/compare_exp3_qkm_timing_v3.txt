@@ -1,0 +1,2 @@
+EQUIVALENT results/raw/exp3_qkm_timing_v3.jsonl: all 15 deterministic columns identical after row alignment (row order differs); host-measured columns ['host_train_gram_s', 'host_val_gram_and_selection_s', 'host_test_gram_s'] differ as expected (median ratio of host_train_gram_s: 1.184)
+16/17 compared files byte-identical, 1 equivalent, 0 different (experiments)

@@ -1,0 +1,11 @@
+{
+ "var_logR": 7.792526111487496,
+ "var_log_cost_ratio": 7.796023628858918,
+ "var_log_acc_ratio": 0.00219480725223741,
+ "corr_logR_logcost": -0.9998592290505133,
+ "corr_logR_logacc": -0.00498058624250241,
+ "log10R_range": 5.890741207546842,
+ "mean_tau_R_vs_accuracy": -0.11111111111111115,
+ "mean_tau_R_vs_neg_cost": 0.7825741858350554,
+ "frac_best_differs": 1.0
+}

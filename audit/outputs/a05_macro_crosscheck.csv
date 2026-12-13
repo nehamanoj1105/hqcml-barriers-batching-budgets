@@ -1,0 +1,39 @@
+macro,reported,recomputed,match,evidence
+\NTshotVQC,3.26,3.264,True,"raw exp1_counts (n=4, L=2)"
+\NTshotMdiff,0.79,0.788091,True,raw exp1_counts
+\NEoneMaxAPETen,45.4,45.40817,True,raw exp1_times
+\NEoneCobMAPEstd,6.4,6.384377,True,a02 A
+\NEoneCobMaxstd,44.4,44.444444,True,raw exp1_counts
+\NKeyTests,24,24.0,True,a02 C
+\NKeySig,23,23.0,True,a02 C
+\NKeyNSp,0.90,0.898,True,a02 C
+\NETthreeTests,48,48.0,True,raw
+\NETthreePrimary,12,12.0,True,raw (val-selected = RBF-SVM on every dataset)
+\NQKMpSecW,0.593,0.593361,True,"raw, Holm over 48"
+\NQKMpSecWi,0.337,0.336936,True,"raw, Holm over 48"
+\NWineSVMci,0.992--1.000,0.992--1.000,True,"raw, scipy BCa"
+\NWineSVMtci,0.993--1.001,0.993--1.001,True,"raw, t-interval"
+\NLoneMax,0.70,0.697222,True,raw
+\NQeightMax,0.79,0.7875,True,raw
+\NQeightPSMax,0.92,0.922222,True,raw
+\NQKMvalShare,57,57.41588,True,raw (v3 split timers)
+\NMBloW,0.833,0.833333,True,"independent selection, complete seeds"
+\NMBmidW,0.932,0.932456,True,"independent selection, complete seeds"
+\NMBhiW,0.936,0.935965,True,"independent selection, complete seeds"
+\NMBloWi,0.925,0.925,True,"independent selection, complete seeds"
+\NMBmidWi,0.956,0.955556,True,"independent selection, complete seeds"
+\NMBhiWi,0.969,0.969444,True,"independent selection, complete seeds"
+\NMBloD,0.932,0.931944,True,"independent selection, complete seeds"
+\NMBmidD,0.949,0.948611,True,"independent selection, complete seeds"
+\NMBhiD,0.953,0.952778,True,"independent selection, complete seeds"
+\NMBexcluded,3,3.0,True,processed
+\NRQCsigMin,0.01,0.014739,True,processed
+\NRQCsigMax,0.18,0.175862,True,processed
+\NRQCcovRatio,0.99,0.986507,True,processed
+\NRQCcovRatioMin,0.67,0.671464,True,processed
+\NRQCcovRatioMax,1.22,1.216241,True,processed
+\NPsiCobDepth,3.25,3.24578,True,processed
+\NPsiCobShotMin,-0.32,-0.315264,True,processed
+\NPsiCobShotMax,0.64,0.637085,True,processed
+\NSensCthreeTie,69/72,69/72,True,a02 J
+\NSensworkerorderholds,12/12,12/12,True,raw sensitivity part b

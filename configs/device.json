@@ -1,0 +1,12 @@
+{
+  "_note": "ASSUMED illustrative device timing for simulation. t_2q is the IBM ibm_fez median CZ duration quoted in the manuscript (68 ns, Table 3 provenance, accessed 4 July 2024 via secondary source r88). All other values are assumptions chosen as round, plausible superconducting-device magnitudes; they are NOT measured and NOT device predictions.",
+  "t_1q": 3.6e-8,
+  "t_2q": 6.8e-8,
+  "t_readout": 1.0e-6,
+  "t_reset": 1.0e-6,
+  "t_load_per_circuit": 5.0e-4,
+  "latency_cv": 0.25,
+  "classical_cv": 0.10,
+  "p2_reference": 2.848e-3,
+  "p2_reference_source": "manuscript Table 3, ibm_fez median CZ error (used only as a reference point in the p2 sweep)"
+}

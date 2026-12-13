@@ -1,0 +1,351 @@
+macro,value,manuscript_section,source,computation
+\NTshotVQC,3.26,5.3,configs/device.json,"t_reset+t_readout+20*t_1q+8*t_2q (n=4,L=2)"
+\NTshotQKM,2.83,5.3,configs/device.json,"t_reset+t_readout+8*t_1q+8*t_2q (compute-uncompute, n=4)"
+\NEoneExactPs,432,7.1,results/raw/exp1_counts.csv,count of ps points with counted == Eq.(8)
+\NEonePtsPs,432,7.1,results/raw/exp1_counts.csv,number of ps points
+\NEoneExactSpsa,432,7.1,results/raw/exp1_counts.csv,count of spsa points with counted == Eq.(8)
+\NEonePtsSpsa,432,7.1,results/raw/exp1_counts.csv,number of spsa points
+\NEoneExactKernel,16,7.1,results/raw/exp1_counts.csv,count of kernel points with counted == Eq.(8)
+\NEonePtsKernel,16,7.1,results/raw/exp1_counts.csv,number of kernel points
+\NEoneCobExact,351,7.1,results/raw/exp1_counts.csv,COBYLA points with counted == a priori Eq.(8)
+\NEoneCobPts,432,7.1,results/raw/exp1_counts.csv,COBYLA points
+\NEoneCobMAPE,10.2,7.1,results/raw/exp1_counts.csv,"mean |counted-apriori|/apriori, %"
+\NEoneCobMax,80,7.1,results/raw/exp1_counts.csv,"max |rel error|, %"
+\NEoneCobOver,72,7.1,results/raw/exp1_counts.csv,points where COBYLA exceeded the a priori count
+\NEoneCobUnder,9,7.1,results/raw/exp1_counts.csv,points where COBYLA ran fewer evaluations (early stop)
+\NEoneCobMinNfev,37,7.1,results/raw/exp1_counts.csv,"min nfev at I=50,P=4"
+\NEoneCobPostExact,432,7.1,results/raw/exp1_counts.csv,COBYLA points exact with executed nfev
+\NEoneMAPETen,25.7,7.1,results/raw/exp1_times.csv,"MAPE of Eq.(11) vs DES at t_sub=0.01s, all workflows"
+\NEoneMAPEFifty,14.4,7.1,results/raw/exp1_times.csv,"MAPE of Eq.(11) vs DES at t_sub=0.05s, all workflows"
+\NEoneMAPEHundred,9.5,7.1,results/raw/exp1_times.csv,"MAPE of Eq.(11) vs DES at t_sub=0.1s, all workflows"
+\NEoneMAPEFiveHundred,3.9,7.1,results/raw/exp1_times.csv,"MAPE of Eq.(11) vs DES at t_sub=0.5s, all workflows"
+\NEoneDESruns,"52,480",7.1,results/raw/exp1_times.csv,number of DES runs in E1b
+\NEoneUnderAll,all,7.1,results/raw/exp1_times.csv,Eq.(11) mean below DES in every workflow x t_sub cell
+\NEoneNoLoadMin,0.5,7.1,results/processed/exp1_ablation_summary.csv,min MAPE without load time
+\NEoneNoLoadMax,2.1,7.1,results/processed/exp1_ablation_summary.csv,max MAPE without load time
+\NEoneNoLoadBias,0.2,7.1,results/processed/exp1_ablation_summary.csv,"max |bias| without load time, %"
+\NEoneLoadShare,98,7.1,results/raw/exp1_times.csv; results/raw/exp1_counts.csv,median over E1 VQC DES runs of (counted circuits * t_load) / (T_DES - T_Eq11)
+\NExtAMin,0.35,7.1,results/processed/model_ext_A_full_grid.csv,min MAPE of Eq.(tbatchext) over workflow x t_sub
+\NExtAMax,4.5,7.1,results/processed/model_ext_A_full_grid.csv,max MAPE of Eq.(tbatchext)
+\NExtABias,0.6,7.1,results/processed/model_ext_A_full_grid.csv,"max |mean bias| of Eq.(tbatchext), %"
+\NExtAMaxAPE,18,7.1,results/processed/model_ext_A_full_grid.csv,"max single-run APE of Eq.(tbatchext), %"
+\NEqNineTenMin,4.2,7.1,results/processed/exp1_eq9_error.csv,"Eq.(9) b=1 MAPE at 10 ms, min over workflows"
+\NEqNineTenMax,4.5,7.1,results/processed/exp1_eq9_error.csv,"Eq.(9) b=1 MAPE at 10 ms, max"
+\NEqNineRestMax,1.2,7.1,results/processed/exp1_eq9_error.csv,Eq.(9) b=1 max MAPE at >=50 ms
+\NExtBMinTen,0.1,7.1,results/processed/model_ext_B_async.csv,"Eq.(tasync) MAPE at 10 ms, min over workflows"
+\NExtBMaxTen,2.7,7.1,results/processed/model_ext_B_async.csv,"Eq.(tasync) MAPE at 10 ms, max"
+\NExtBMax,19.4,7.1,results/processed/model_ext_B_async.csv,Eq.(tasync) max MAPE (1 s latency)
+\NExtBMinBias,0.09,7.1,results/processed/model_ext_B_async.csv,"smallest mean bias of Eq.(tasync), % (positive = underestimate)"
+\NEtwoBatchTenMin,4.2,7.2,results/processed/exp2_batching_speedup_q0.csv,"speed-up b=16 vs b=1, 10 ms, min over workflows"
+\NEtwoBatchTenMax,4.6,7.2,results/processed/exp2_batching_speedup_q0.csv,max
+\NEtwoBatchOneSMin,15.5,7.2,results/processed/exp2_batching_speedup_q0.csv,"speed-up b=16, 1 s, min"
+\NEtwoBatchOneSMax,15.5,7.2,results/processed/exp2_batching_speedup_q0.csv,"speed-up b=16, 1 s, max"
+\NEtwoBatchPSsixtyfour,52,7.2,results/processed/exp2_batching_speedup_q0.csv,"PS b=64, 1 s"
+\NEtwoBatchQKMsixtyfour,57,7.2,results/processed/exp2_batching_speedup_q0.csv,"QKM b=64, 1 s"
+\NEtwoBatchSPSAcap,29.9,7.2,results/processed/exp2_batching_speedup_q0.csv,"SPSA b=32 (= b=64), 1 s"
+\NEtwoOvhIndMin,81,7.2,results/processed/exp2_overhead_share.csv,"latency+queue share, individual, min"
+\NEtwoOvhIndMax,99.8,7.2,results/processed/exp2_overhead_share.csv,max
+\NEtwoOvhBTenMin,21,7.2,results/processed/exp2_overhead_share.csv,b=16 share at 10 ms min
+\NEtwoOvhBTenMax,24,7.2,results/processed/exp2_overhead_share.csv,b=16 share at 10 ms max
+\NEtwoOvhBOneMin,96,7.2,results/processed/exp2_overhead_share.csv,b=16 share at 1 s min
+\NEtwoOvhBOneMax,97,7.2,results/processed/exp2_overhead_share.csv,b=16 share at 1 s max
+\NEtwoWQKMTen,7.9,7.2,results/processed/exp2_worker_speedup_q0.csv,"kernel 8 workers vs 1, b=16, 10 ms"
+\NEtwoWQKMOne,4.94,7.2,results/processed/exp2_worker_speedup_q0.csv,"kernel 8 workers, b=16, 1 s"
+\NEtwoWPSTen,6.1,7.2,results/processed/exp2_worker_speedup_q0.csv,"ps 8 workers vs 1, b=16, 10 ms"
+\NEtwoWPSOne,1.36,7.2,results/processed/exp2_worker_speedup_q0.csv,"ps 8 workers, b=16, 1 s"
+\NEtwoWSPSATen,1.7,7.2,results/processed/exp2_worker_speedup_q0.csv,"spsa 8 workers vs 1, b=16, 10 ms"
+\NEtwoWSPSAOne,1.00,7.2,results/processed/exp2_worker_speedup_q0.csv,"spsa 8 workers, b=16, 1 s"
+\NEtwoWSPSAmax,1.65,7.2,results/processed/exp2_worker_speedup_q0.csv,"max SPSA worker speed-up, b=16"
+\NEtwoSessMin,8.0,7.2,results/processed/exp2_session_effect_b16.csv,"session vs batched, b=16, 100 ms, q=1 s, min"
+\NEtwoSessMax,8.6,7.2,results/processed/exp2_session_effect_b16.csv,max
+\NKeyPSInd,"15,877",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, ps individual, 20 seeds"
+\NKeyPSIndCI,"15,837--15,918",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, ps individual"
+\NKeyPSBat,"1,048",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, ps batched, 20 seeds"
+\NKeyPSBatCI,"1,037--1,058",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, ps batched"
+\NKeyPSSes,223,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, ps session, 20 seeds"
+\NKeyPSSesCI,223--224,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, ps session"
+\NKeyPSPar,109,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, ps parallel, 20 seeds"
+\NKeyPSParCI,107--111,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, ps parallel"
+\NKeyPSParSes,21.7,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, ps parallel_session, 20 seeds"
+\NKeyPSParSesCI,21.6--21.9,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, ps parallel_session"
+\NKeySPSAInd,"1,928",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, spsa individual, 20 seeds"
+\NKeySPSAIndCI,"1,915--1,941",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, spsa individual"
+\NKeySPSABat,125,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, spsa batched, 20 seeds"
+\NKeySPSABatCI,121--128,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, spsa batched"
+\NKeySPSASes,28.1,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, spsa session, 20 seeds"
+\NKeySPSASesCI,27.8--28.3,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, spsa session"
+\NKeySPSAPar,86.5,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, spsa parallel, 20 seeds"
+\NKeySPSAParCI,83.3--89.6,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, spsa parallel"
+\NKeySPSAParSes,16.0,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, spsa parallel_session, 20 seeds"
+\NKeySPSAParSesCI,15.7--16.2,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, spsa parallel_session"
+\NKeyQKMInd,"4,299",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, kernel individual, 20 seeds"
+\NKeyQKMIndCI,"4,274--4,323",7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, kernel individual"
+\NKeyQKMBat,284,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, kernel batched, 20 seeds"
+\NKeyQKMBatCI,279--290,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, kernel batched"
+\NKeyQKMSes,59.3,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, kernel session, 20 seeds"
+\NKeyQKMSesCI,59.0--59.6,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, kernel session"
+\NKeyQKMPar,3.8,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, kernel parallel, 20 seeds"
+\NKeyQKMParCI,3.6--4.0,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, kernel parallel"
+\NKeyQKMParSes,3.6,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"mean modelled time, kernel parallel_session, 20 seeds"
+\NKeyQKMParSesCI,3.6--3.6,7.2,results/processed/exp2_key_comparison_summary_v2.csv,"95% CI, kernel parallel_session"
+\NKeyTests,24,7.2,results/processed/exp2_key_comparison_tests_paired_v2.csv,number of paired tests
+\NKeySig,23,7.2,results/processed/exp2_key_comparison_tests_paired_v2.csv,Holm-significant (Wilcoxon)
+\NKeyPmaxSig,4.6e-05,7.2,results/processed/exp2_key_comparison_tests_paired_v2.csv,largest Holm-adjusted p among significant
+\NKeyNSp,0.90,7.2,results/processed/exp2_key_comparison_tests_paired_v2.csv,non-significant test: kernel parallel_session vs parallel
+\NKeyNSttest,0.07,7.2,results/processed/exp2_key_comparison_tests_paired_v2.csv,"paired t (log) Holm p, same test"
+\NKeyOldMWU,16,audit,results/historical/processed_v1_original/exp2_key_comparison_tests.csv,v1 Mann-Whitney tests (superseded)
+\NAccQKMW,0.938,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc qkm wbcd base, 20 seeds"
+\NAccQKMWCI,0.928--0.948,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccPSW,0.883,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_ps wbcd base, 20 seeds"
+\NAccPSWCI,0.871--0.895,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccSPSAW,0.877,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_spsa wbcd base, 20 seeds"
+\NAccSPSAWCI,0.855--0.889,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccCOBW,0.794,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_cobyla wbcd base, 20 seeds"
+\NAccCOBWCI,0.717--0.844,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccLRPW,0.949,7.3,results/processed/exp3_classical_summary.csv,logreg pca wbcd
+\NAccSVMPW,0.947,7.3,results/processed/exp3_classical_summary.csv,svm_rbf pca wbcd
+\NAccRFPW,0.932,7.3,results/processed/exp3_classical_summary.csv,rf pca wbcd
+\NAccGBPW,0.934,7.3,results/processed/exp3_classical_summary.csv,gb pca wbcd
+\NAccLRFW,0.965,7.3,results/processed/exp3_classical_summary.csv,logreg full wbcd
+\NAccSVMFW,0.964,7.3,results/processed/exp3_classical_summary.csv,svm_rbf full wbcd
+\NAccRFFW,0.946,7.3,results/processed/exp3_classical_summary.csv,rf full wbcd
+\NAccGBFW,0.948,7.3,results/processed/exp3_classical_summary.csv,gb full wbcd
+\NAccQKMWi,0.957,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc qkm wine base, 20 seeds"
+\NAccQKMWiCI,0.943--0.972,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccPSWi,0.915,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_ps wine base, 20 seeds"
+\NAccPSWiCI,0.885--0.939,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccSPSAWi,0.925,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_spsa wine base, 20 seeds"
+\NAccSPSAWiCI,0.894--0.946,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccCOBWi,0.887,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_cobyla wine base, 20 seeds"
+\NAccCOBWiCI,0.806--0.918,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccLRPWi,0.935,7.3,results/processed/exp3_classical_summary.csv,logreg pca wine
+\NAccSVMPWi,0.972,7.3,results/processed/exp3_classical_summary.csv,svm_rbf pca wine
+\NAccRFPWi,0.947,7.3,results/processed/exp3_classical_summary.csv,rf pca wine
+\NAccGBPWi,0.946,7.3,results/processed/exp3_classical_summary.csv,gb pca wine
+\NAccLRFWi,0.971,7.3,results/processed/exp3_classical_summary.csv,logreg full wine
+\NAccSVMFWi,0.997,7.3,results/processed/exp3_classical_summary.csv,svm_rbf full wine
+\NAccRFFWi,0.968,7.3,results/processed/exp3_classical_summary.csv,rf full wine
+\NAccGBFWi,0.940,7.3,results/processed/exp3_classical_summary.csv,gb full wine
+\NAccQKMD,0.946,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc qkm digits base, 20 seeds"
+\NAccQKMDCI,0.935--0.956,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccPSD,0.909,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_ps digits base, 20 seeds"
+\NAccPSDCI,0.892--0.922,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccSPSAD,0.917,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_spsa digits base, 20 seeds"
+\NAccSPSADCI,0.906--0.928,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccCOBD,0.871,7.3,results/processed/exp3_quantum_summary.csv,"mean test acc vqc_cobyla digits base, 20 seeds"
+\NAccCOBDCI,0.799--0.906,7.3,results/processed/exp3_quantum_summary.csv,95% CI
+\NAccLRPD,0.945,7.3,results/processed/exp3_classical_summary.csv,logreg pca digits
+\NAccSVMPD,0.961,7.3,results/processed/exp3_classical_summary.csv,svm_rbf pca digits
+\NAccRFPD,0.953,7.3,results/processed/exp3_classical_summary.csv,rf pca digits
+\NAccGBPD,0.945,7.3,results/processed/exp3_classical_summary.csv,gb pca digits
+\NAccLRFD,0.983,7.3,results/processed/exp3_classical_summary.csv,logreg full digits
+\NAccSVMFD,0.988,7.3,results/processed/exp3_classical_summary.csv,svm_rbf full digits
+\NAccRFFD,0.981,7.3,results/processed/exp3_classical_summary.csv,rf full digits
+\NAccGBFD,0.960,7.3,results/processed/exp3_classical_summary.csv,gb full digits
+\NVQCvsSVMpmax,0.004,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,"max Holm p, VQC vs val-best classical (RBF-SVM)"
+\NVQCvsSVMrmin,0.93,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,min |r_rb|
+\NQKMdiffW,-0.009,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,QKM - RBF-SVM (PCA-4) wbcd
+\NQKMpW,0.045,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,"v4 primary-family (12) Holm Wilcoxon p, QKM vs SVM wbcd"
+\NQKMtW,0.047,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,v4 primary-family Holm paired-t p wbcd
+\NQKMpSecW,0.593,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,Holm p in the 48-test family (v3 definition) wbcd
+\NQKMpRawW,0.045,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,uncorrected Wilcoxon p wbcd
+\NQKMdzW,-0.49,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,d_z wbcd
+\NQKMdiffWi,-0.015,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,QKM - RBF-SVM (PCA-4) wine
+\NQKMpWi,0.042,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,"v4 primary-family (12) Holm Wilcoxon p, QKM vs SVM wine"
+\NQKMtWi,0.047,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,v4 primary-family Holm paired-t p wine
+\NQKMpSecWi,0.337,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,Holm p in the 48-test family (v3 definition) wine
+\NQKMpRawWi,0.021,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,uncorrected Wilcoxon p wine
+\NQKMdzWi,-0.55,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,d_z wine
+\NQKMdiffD,-0.015,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,QKM - RBF-SVM (PCA-4) digits
+\NQKMpD,0.005,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,"v4 primary-family (12) Holm Wilcoxon p, QKM vs SVM digits"
+\NQKMtD,0.003,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,v4 primary-family Holm paired-t p digits
+\NQKMpSecD,0.038,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,Holm p in the 48-test family (v3 definition) digits
+\NQKMpRawD,0.002,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,uncorrected Wilcoxon p digits
+\NQKMdzD,-0.91,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,d_z digits
+\NETthreePrimary,12,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,primary family size
+\NPrimSig,12,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,primary-family significant (of 12)
+\NETthreeTests,48,7.3,results/processed/exp3_base_quantum_vs_classical_tests.csv,tests in family
+\NOldQKMW,0.943,corrections,results/historical/processed_v1_original/exp3_quantum_summary.csv,v1 (non-stratified) QKM wbcd
+\NOldQKMpW,1.000,corrections,results/historical/processed_v1_original/exp3_base_quantum_vs_classical_tests.csv,v1 Holm p wbcd
+\NOldQKMWi,0.956,corrections,results/historical/processed_v1_original/exp3_quantum_summary.csv,v1 (non-stratified) QKM wine
+\NOldQKMpWi,0.172,corrections,results/historical/processed_v1_original/exp3_base_quantum_vs_classical_tests.csv,v1 Holm p wine
+\NOldQKMD,0.943,corrections,results/historical/processed_v1_original/exp3_quantum_summary.csv,v1 (non-stratified) QKM digits
+\NOldQKMpD,0.095,corrections,results/historical/processed_v1_original/exp3_base_quantum_vs_classical_tests.csv,v1 Holm p digits
+\NFacTests,162,7.3,results/processed/exp3_factor_effects.csv,factor contrasts
+\NFacSigW,0,7.3,results/processed/exp3_factor_effects.csv,Holm-significant Wilcoxon
+\NFacSigT,9,7.3,results/processed/exp3_factor_effects.csv,Holm-significant paired t
+\NFacSigDepth,7,7.3,results/processed/exp3_factor_effects.csv,of which depth L1
+\NFacSigWidth,2,7.3,results/processed/exp3_factor_effects.csv,of which width n=8
+\NFacDzMin,1.8,7.3,results/processed/exp3_factor_effects.csv,min |dz| among significant
+\NFacDzMax,5.6,7.3,results/processed/exp3_factor_effects.csv,max |dz|
+\NLoneMin,0.54,7.3,results/processed/exp3_quantum_summary.csv,min VQC acc at L=1
+\NLoneMax,0.70,7.3,results/processed/exp3_quantum_summary.csv,max VQC acc at L=1
+\NQeightMin,0.53,7.3,results/processed/exp3_quantum_summary.csv,min SPSA/COBYLA acc at n=8
+\NQeightMax,0.79,7.3,results/processed/exp3_quantum_summary.csv,max SPSA/COBYLA acc at n=8
+\NQeightPSMin,0.88,7.3,results/processed/exp3_quantum_summary.csv,PS at n=8 min
+\NQeightPSMax,0.92,7.3,results/processed/exp3_quantum_summary.csv,PS at n=8 max
+\NNoiseMaxDiff,0.113,7.3,results/processed/exp3_factor_effects.csv,"max |mean change| vs base over p2 and r sweeps (all models, 10 seeds)"
+\NNoiseMaxDiffNoCob,0.042,7.3,results/processed/exp3_factor_effects.csv,same excluding COBYLA
+\NDupPairs,960,audit,results/raw/exp3_quantum_v3.jsonl,"PS/SPSA (final, last checkpoint) pairs with identical parameters"
+\NDupMeanAbs,0.015,audit,results/raw/exp3_quantum_v3.jsonl,mean |test-acc difference| between two shot-sampled evaluations of identical parameters
+\NDupMaxAbs,0.167,audit,results/raw/exp3_quantum_v3.jsonl,max
+\NDupGroups,"1,410",audit,results/raw/exp3_quantum_v3.jsonl,groups where a final record shares its iteration with a checkpoint record
+\NStratMaxDev,0.0034,audit,results/raw/exp3_quantum_v3.jsonl,max |positive-class fraction subsample - full training split| (v2)
+\NWqkmEightW,0.931,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,QKM n=8 readout-only wbcd
+\NWclsEightW,0.955,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,val-best classical on 8 PCA features wbcd
+\NWqkmEightWi,0.997,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,QKM n=8 readout-only wine
+\NWclsEightWi,0.994,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,val-best classical on 8 PCA features wine
+\NWqkmEightD,0.971,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,QKM n=8 readout-only digits
+\NWclsEightD,0.982,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,val-best classical on 8 PCA features digits
+\NWqkmSig,1,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,Holm-significant differences (6 tests)
+\NWqkmAbove,1,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,tests with QKM mean above classical
+\NWqkmMaxAbove,0.003,7.3,results/processed/exp3_width_qkm_vs_classical_v2.csv,largest QKM - classical difference
+\NMBloW,0.833,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at C0=2.08e+05 shots, wbcd, config vqc_spsa|S256|it25"
+\NMBloCfgW,SPSA,7.4,results/processed/exp4_matched_budget_curves.csv,selected family
+\NMBmidW,0.932,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at C0=1.05e+06, wbcd, config qkm|S128|it1"
+\NMBmidCfgW,QKM,7.4,results/processed/exp4_matched_budget_curves.csv,selected family
+\NMBhiW,0.936,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at largest budget 2.7e+07, wbcd, config qkm|S1024|it1"
+\NMBloWi,0.925,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at C0=2.08e+05 shots, wine, config vqc_spsa|S256|it25"
+\NMBloCfgWi,SPSA,7.4,results/processed/exp4_matched_budget_curves.csv,selected family
+\NMBmidWi,0.956,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at C0=1.05e+06, wine, config qkm|S128|it1"
+\NMBmidCfgWi,QKM,7.4,results/processed/exp4_matched_budget_curves.csv,selected family
+\NMBhiWi,0.969,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at largest budget 2.7e+07, wine, config qkm|S1024|it1"
+\NMBloD,0.932,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at C0=2.08e+05 shots, digits, config vqc_spsa|S128|it50"
+\NMBloCfgD,SPSA,7.4,results/processed/exp4_matched_budget_curves.csv,selected family
+\NMBmidD,0.949,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at C0=1.05e+06, digits, config qkm|S128|it1"
+\NMBmidCfgD,QKM,7.4,results/processed/exp4_matched_budget_curves.csv,selected family
+\NMBhiD,0.953,7.4,results/processed/exp4_matched_budget_curves.csv,"A*(C0) at largest budget 2.7e+07, digits, config qkm|S1024|it1"
+\NMBloBudget,2.1e+05,7.4,results/processed/exp4_matched_budget_curves.csv,low budget grid value
+\NMBmidBudget,1.1e+06,7.4,results/processed/exp4_matched_budget_curves.csv,mid budget grid value
+\NMBpsMin,"337,920",7.4,results/processed/exp4_quantum_with_costs_v3.csv,"cheapest PS configuration (5 iterations, S=128, L=2)"
+\NMBqkmMinW,"913,920",7.4,results/processed/exp4_quantum_with_costs_v3.csv,"cheapest QKM config, WBCD (S=128, N=120)"
+\NMBtests,30,7.4,results/processed/exp4_optimiser_tests_matched_shots.csv,optimiser contrasts at matched shots
+\NMBsig,0,7.4,results/processed/exp4_optimiser_tests_matched_shots.csv,Holm-significant
+\NMBpmin,0.059,7.4,results/processed/exp4_optimiser_tests_matched_shots.csv,smallest Holm p
+\NMBclassMin,0.961,7.4,results/processed/exp4_matched_budget_curves.csv,"classical best A* over host-time budgets, min over datasets"
+\NMBclassMax,1.000,7.4,results/processed/exp4_matched_budget_curves.csv,max over datasets
+\NMBclassTime,279,7.4,results/processed/exp4_matched_budget_curves.csv,"largest classical host-time budget in curve, ms"
+\NQKMinfRatioW,3.8,7.4,results/raw/exp3_quantum_v3.jsonl,"QKM (validation+test inference circuits) / training circuits, WBCD"
+\NRQCcells,480,7.5,results/processed/exp5_rqc.csv,cells
+\NRQCbelow,all,7.5,results/processed/exp5_rqc.csv,all R_QC < 1
+\NRQClogMin,-6.1,7.5,results/processed/exp5_rqc.csv,min log10 R
+\NRQClogMax,-0.2,7.5,results/processed/exp5_rqc.csv,max log10 R
+\NRQCrange,5.9,7.5,results/processed/exp5_rqc_incremental_value.json,decades spanned
+\NRQCvar,8.04,7.5,results/processed/exp5_rqc_incremental_value.json,var ln R
+\NRQCvarCost,8.04,7.5,results/processed/exp5_rqc_incremental_value.json,var ln cost ratio
+\NRQCvarAcc,0.002,7.5,results/processed/exp5_rqc_incremental_value.json,var ln accuracy ratio
+\NRQCcorr,-0.9999,7.5,results/processed/exp5_rqc_incremental_value.json,"corr(ln R, ln cost ratio)"
+\NRQCtauAcc,-0.09,7.5,results/processed/exp5_rqc_incremental_value.json,"mean Kendall tau, R vs accuracy"
+\NRQCtauCost,0.78,7.5,results/processed/exp5_rqc_incremental_value.json,"mean Kendall tau, R vs -cost"
+\NRQCbestDiff,100,7.5,results/processed/exp5_rqc_incremental_value.json,% of rankings where R-best != most accurate
+\NRQCrankings,120,7.5,results/processed/exp5_rqc_ranking.csv,number of rankings compared
+\NRQCsigMin,0.01,7.5,results/processed/exp5_rqc.csv,min sigma ln R (Eq. 15)
+\NRQCsigMax,0.18,7.5,results/processed/exp5_rqc.csv,max sigma ln R
+\NRQCbootRatio,0.94,7.5,results/processed/exp5_rqc.csv,median ratio of bootstrap half-width to 1.96*sigma_Eq15
+\NRQCdefSpreadMin,2.2,7.5,results/processed/exp5_rqc.csv,min spread of log10 R across the 5 quantum cost definitions (fixed pair)
+\NRQCdefSpreadMax,2.5,7.5,results/processed/exp5_rqc.csv,max spread
+\NPsiPairs,93,7.5,results/processed/exp5_psi.csv,pairs
+\NPsiUndef,9,7.5,results/processed/exp5_psi.csv,undefined (cost unchanged)
+\NPsiRep,84,7.5,results/processed/exp5_psi.csv,meet conditions (a)-(c)
+\NPsiRepCI,31,7.5,results/processed/exp5_psi.csv,reportable and bootstrap CI excludes 0
+\NPsiRepSig,48,7.5,results/processed/exp5_psi.csv,reportable with sigma_Eq17 > |psi|
+\NPsiResolved,12,7.5,results/processed/exp5_psi.csv,reportable with |psi| > 2 sigma
+\NPsiSignFlip,14,7.5,results/processed/exp5_psi.csv,paths (dataset x model x path) with both signs among reportable pairs
+\NPsiPaths,27,7.5,results/processed/exp5_psi.csv,paths considered
+\NPsiCobDepth,3.25,7.5,results/processed/exp5_psi.csv,WBCD COBYLA depth L1->L2
+\NPsiCobShotMin,-0.32,7.5,results/processed/exp5_psi.csv,WBCD COBYLA shots path min
+\NPsiCobShotMax,0.64,7.5,results/processed/exp5_psi.csv,WBCD COBYLA shots path max
+\NOldPsiRepCI,33,corrections,results/historical/processed_v1_original/exp5_psi.csv,v1 value (duplicate-checkpoint bug)
+\NOldPsiRepSig,43,corrections,results/historical/processed_v1_original/exp5_psi.csv,v1 value
+\NOldRQCvar,7.79,corrections,results/historical/processed_v1_original/exp5_rqc_incremental_value.json,v1 var ln R
+\NCIoldAbove,5,stats,results/historical/processed_v2_frozen/exp3_*_summary.csv,v2 t-intervals with upper limit > 1
+\NCInewAbove,0,stats,results/processed/exp3_quantum_summary.csv,v3 bootstrap intervals with upper limit > 1
+\NWineSVMci,0.992--1.000,7.3,results/processed/exp3_classical_summary.csv,"Wine RBF-SVM all features, bootstrap CI"
+\NWineSVMtci,0.993--1.001,7.3,results/processed/exp3_classical_summary.csv,"same, v2 t-interval"
+\NSymPSW,0.892,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_ps wbcd
+\NSymPSWp,0.001,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_ps wbcd
+\NSymSPSAW,0.886,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_spsa wbcd
+\NSymSPSAWp,0.001,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_spsa wbcd
+\NSymCOBW,0.888,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_cobyla wbcd
+\NSymCOBWp,0.001,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_cobyla wbcd
+\NSymPSWi,0.922,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_ps wine
+\NSymPSWip,0.002,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_ps wine
+\NSymSPSAWi,0.928,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_spsa wine
+\NSymSPSAWip,0.002,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_spsa wine
+\NSymCOBWi,0.903,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_cobyla wine
+\NSymCOBWip,0.002,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_cobyla wine
+\NSymPSD,0.919,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_ps digits
+\NSymPSDp,0.001,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_ps digits
+\NSymSPSAD,0.917,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_spsa digits
+\NSymSPSADp,0.001,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_spsa digits
+\NSymCOBD,0.919,7.3,results/processed/exp3_symtune_summary_v3.csv,symmetric-tuning test acc vqc_cobyla digits
+\NSymCOBDp,0.001,7.3,results/processed/exp3_symtune_tests_v3.csv,Holm p vs val-best classical vqc_cobyla digits
+\NSymSig,9,7.3,results/processed/exp3_symtune_tests_v3.csv,symtune VQC significantly below classical (of 9)
+\NSymPmax,0.002,7.3,results/processed/exp3_symtune_tests_v3.csv,largest Holm p (symtune vs classical)
+\NSymGainMax,+0.093,7.3,results/processed/exp3_symtune_tests_v3.csv,largest mean gain of symtune over pilot tuning
+\NSymGainMin,0.000,7.3,results/processed/exp3_symtune_tests_v3.csv,smallest (most negative) change
+\NSymGainSig,0,7.3,results/processed/exp3_symtune_tests_v3.csv,symtune vs pilot changes significant after Holm (of 9)
+\NSymEdge,14,7.3,results/processed/exp3_symtune_selected_v3.csv,"SPSA seeds (of 60) selecting a=3.0, beyond the old pilot edge"
+\NSymReproRows,180,audit,audit/outputs/analyse_v3_checks.json,pilot-candidate runs compared with v2
+\NEvalNoise,0.015,audit,results/raw/exp3_symtune_v3.jsonl,mean |test acc difference| between two evaluations of identical trained parameters (evaluation shot noise)
+\NQKMvalShare,57,audit,audit/outputs/analyse_v3_checks.json,"median share of validation Gram + selection in the v2 QKM host ""training"" time, %"
+\NAccInfQKMW,79,7.4,results/processed/resource_accounting_v3.csv,QKM inference share of total circuits wbcd
+\NAccInfPSW,0.9,7.4,results/processed/resource_accounting_v3.csv,VQC-PS inference share wbcd
+\NAccTotQKMW,"34,500",7.4,results/processed/resource_accounting_v3.csv,QKM total circuits wbcd
+\NAccTrQKMW,"7,140",7.4,results/processed/resource_accounting_v3.csv,QKM training circuits wbcd
+\NAccPerPredQKMW,120,7.4,results/processed/resource_accounting_v3.csv,QKM circuits per prediction wbcd
+\NAccInfQKMWi,58,7.4,results/processed/resource_accounting_v3.csv,QKM inference share of total circuits wine
+\NAccInfPSWi,0.3,7.4,results/processed/resource_accounting_v3.csv,VQC-PS inference share wine
+\NAccTotQKMWi,"13,197",7.4,results/processed/resource_accounting_v3.csv,QKM total circuits wine
+\NAccTrQKMWi,"5,565",7.4,results/processed/resource_accounting_v3.csv,QKM training circuits wine
+\NAccPerPredQKMWi,106,7.4,results/processed/resource_accounting_v3.csv,QKM circuits per prediction wine
+\NAccInfQKMD,71,7.4,results/processed/resource_accounting_v3.csv,QKM inference share of total circuits digits
+\NAccInfPSD,0.5,7.4,results/processed/resource_accounting_v3.csv,VQC-PS inference share digits
+\NAccTotQKMD,"24,420",7.4,results/processed/resource_accounting_v3.csv,QKM total circuits digits
+\NAccTrQKMD,"7,140",7.4,results/processed/resource_accounting_v3.csv,QKM training circuits digits
+\NAccPerPredQKMD,120,7.4,results/processed/resource_accounting_v3.csv,QKM circuits per prediction digits
+\NAccInfVQCmax,6.7,7.4,results/processed/resource_accounting_v3.csv,largest VQC inference share over datasets and optimisers
+\NAccInfVQCmin,0.3,7.4,results/processed/resource_accounting_v3.csv,smallest VQC inference share
+\NRQCcovRatio,0.99,7.5,results/processed/exp5_rqc.csv,median ratio sigma_cov / sigma_indep for ln R_QC
+\NRQCcovRatioMin,0.67,7.5,results/processed/exp5_rqc.csv,min ratio
+\NRQCcovRatioMax,1.22,7.5,results/processed/exp5_rqc.csv,max ratio
+\NRQCbootCovRatio,0.97,7.5,results/processed/exp5_rqc.csv,median bootstrap half-width / (1.96 sigma_cov)
+\NPsiCovRatio,0.68,7.5,results/processed/exp5_psi.csv,median sigma_cov / sigma_indep for Psi
+\NPsiResolvedVthree,28,7.5,results/processed/exp5_psi.csv,"resolved: (a)-(c), CI excludes 0, |Psi| > 2 sigma_cov"
+\NPsiResDepth,7,7.5,results/processed/exp5_psi.csv,resolved pairs on path depth_L
+\NPsiDefDepth,9,7.5,results/processed/exp5_psi.csv,defined pairs on path depth_L
+\NPsiResIter,16,7.5,results/processed/exp5_psi.csv,resolved pairs on path iterations
+\NPsiDefIter,39,7.5,results/processed/exp5_psi.csv,defined pairs on path iterations
+\NPsiResShots,5,7.5,results/processed/exp5_psi.csv,resolved pairs on path shots_S
+\NPsiDefShots,36,7.5,results/processed/exp5_psi.csv,defined pairs on path shots_S
+\NPsiResNeg,2,7.5,results/processed/exp5_psi.csv,resolved pairs with negative Psi
+\NPsiResCov,28,7.5,results/processed/exp5_psi.csv,reportable with |Psi| > 2 sigma_cov
+\NSensCone,72/72,7.2,results/processed/sensitivity_summary_v3.json,C1
+\NSensCtwo,36/36,7.2,results/processed/sensitivity_summary_v3.json,C2
+\NSensCthree,33/72,7.2,results/processed/sensitivity_summary_v3.json,C3
+\NSensCthreeb,71/72,7.2,results/processed/sensitivity_summary_v3.json,C3b
+\NSensCfour,8/12,7.2,results/processed/sensitivity_summary_v3.json,C4
+\NSensworkerorderholds,12/12,7.2,results/processed/sensitivity_summary_v3.json,worker_order_holds
+\NSensTests,252,7.2,results/processed/sensitivity_summary_v3.json,paired sensitivity tests
+\NSensFaster,208,7.2,results/processed/sensitivity_summary_v3.json,tests where the expected strategy is significantly faster (Holm)
+\NSensSPSAWmax,1.76,7.2,results/processed/sensitivity_summary_v3.json,max SPSA 8-worker speed-up across sensitivity grid
+\NSensEqThreeZero,0.3,7.2,results/processed/sensitivity_summary_v3.json,"Eq.3 MAPE at t_load=0, 10 ms"
+\NSensEqThreeTwo,47,7.2,results/processed/sensitivity_summary_v3.json,"Eq.3 MAPE at t_load=2 ms, 10 ms"
+\NSensEqThreeTwoOne,3.2,7.2,results/processed/sensitivity_summary_v3.json,"Eq.3 MAPE at t_load=2 ms, 1 s"
+\NSensEqFourMax,1.7,7.2,results/processed/sensitivity_summary_v3.json,max Eq.4 MAPE across sensitivity grid
+\NSeedQKMten,0.07--0.68,stats,results/processed/seed_sensitivity_e3_v3.csv,fraction of 10-seed subsets with uncorrected p<0.05 for QKM vs classical (range over datasets)
+\NSeedVQCfive,0.00,stats,results/processed/seed_sensitivity_e3_v3.csv,min fraction of 5-seed subsets significant for VQC vs classical
+\NSeedVQCbelow,1.00,stats,results/processed/seed_sensitivity_e3_v3.csv,min fraction of 5-seed subsets with VQC mean below classical
+\NSeedVQCten,0.87,stats,results/processed/seed_sensitivity_e3_v3.csv,min fraction of 10-seed subsets significant for VQC vs classical
+\NSeedEtwoTen,1.00,stats,results/processed/seed_sensitivity_e2_v3.csv,min fraction of 10-seed subsets significant for E2 strategy contrasts (excluding the kernel tie)
+\NVerCorr,0.65,6.7,audit/outputs/verify_v3.json,median correlation of error rates at consecutive checkpoints across seeds
+\NVerOptimism,0.0016,audit,audit/outputs/verify_v3.json,mean optimism if E4 had selected on test
+\NEoneMaxAPETen,45.4,7.1,results/raw/exp1_times.csv,"largest single-run |error| of Eq. (3), t_sub = 10 ms"
+\NEoneUnderFrac,94,7.1,results/raw/exp1_times.csv,share of runs in which Eq. (3) is below the DES
+\NEoneCobMAPEstd,6.4,7.1,results/raw/exp1_counts.csv,COBYLA MAPE with executed count as denominator
+\NEoneCobMaxstd,44.4,7.1,results/raw/exp1_counts.csv,"max error, executed denominator"
+\NTshotMdiff,0.79,5,results/raw/exp1_counts.csv,"max relative difference of DES (M-averaged) and analytical t_shot, %"
+\NSensCthreeTie,69/72,7.2,results/raw/exp2_sensitivity_v3.csv,async+session fastest including exact ties
+\NMBexcluded,3,7.4,results/processed/exp4_excluded_incomplete_configs_v4.csv,E4 candidate configurations excluded for incomplete seeds
+\NAuditChecked,196,repro,audit/a03_macro_crosscheck.csv + audit/a04_macro_crosscheck.csv,reported numbers independently recomputed by the audit
+\NAuditMismatch,0,repro,audit/a03 + a04,value discrepancies found

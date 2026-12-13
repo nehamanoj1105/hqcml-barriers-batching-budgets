@@ -1,0 +1,297 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Biamonte et~al.(2017)Biamonte, Wittek, Pancotti, Rebentrost, Wiebe,
+  and Lloyd]{biamonte2017}
+J.~Biamonte, P.~Wittek, N.~Pancotti, P.~Rebentrost, N.~Wiebe, and S.~Lloyd.
+\newblock Quantum machine learning.
+\newblock \emph{Nature}, 549:\penalty0 195--202, 2017.
+\newblock \doi{10.1038/nature23474}.
+
+\bibitem[Cerezo et~al.(2021)Cerezo, Arrasmith, Babbush, Benjamin, Endo, Fujii,
+  McClean, Mitarai, Yuan, Cincio, and Coles]{cerezo2021vqa}
+M.~Cerezo, A.~Arrasmith, R.~Babbush, S.~C. Benjamin, S.~Endo, K.~Fujii, J.~R.
+  McClean, K.~Mitarai, X.~Yuan, L.~Cincio, and P.~J. Coles.
+\newblock Variational quantum algorithms.
+\newblock \emph{Nat. Rev. Phys.}, 3:\penalty0 625--644, 2021.
+\newblock \doi{10.1038/s42254-021-00348-9}.
+
+\bibitem[Preskill(2018)]{preskill2018}
+J.~Preskill.
+\newblock Quantum computing in the {NISQ} era and beyond.
+\newblock \emph{Quantum}, 2:\penalty0 79, 2018.
+\newblock \doi{10.22331/q-2018-08-06-79}.
+
+\bibitem[Mitarai et~al.(2018)Mitarai, Negoro, Kitagawa, and Fujii]{mitarai2018}
+K.~Mitarai, M.~Negoro, M.~Kitagawa, and K.~Fujii.
+\newblock Quantum circuit learning.
+\newblock \emph{Phys. Rev. A}, 98:\penalty0 032309, 2018.
+\newblock \doi{10.1103/PhysRevA.98.032309}.
+
+\bibitem[Karalekas et~al.(2020)Karalekas, Tezak, Peterson, Ryan, da~Silva, and
+  Smith]{karalekas2020}
+P.~J. Karalekas, N.~A. Tezak, E.~C. Peterson, C.~A. Ryan, M.~P. da~Silva, and
+  R.~S. Smith.
+\newblock A quantum-classical cloud platform optimized for variational hybrid
+  algorithms.
+\newblock \emph{Quantum Sci. Technol.}, 5:\penalty0 024003, 2020.
+\newblock \doi{10.1088/2058-9565/ab7559}.
+
+\bibitem[Ravi et~al.(2021)Ravi, Smith, Gokhale, and Chong]{ravi2021}
+G.~S. Ravi, K.~N. Smith, P.~Gokhale, and F.~T. Chong.
+\newblock Quantum computing in the cloud: Analyzing job and machine
+  characteristics.
+\newblock In \emph{Proc. 2021 IEEE International Symposium on Workload
+  Characterization (IISWC)}, 2021.
+\newblock arXiv:2203.13121.
+
+\bibitem[Buchs et~al.(2026)]{buchs2026}
+G.~Buchs et~al.
+\newblock The role of quantum computing in advancing scientific
+  high-performance computing: A perspective from the {ADAC} institute.
+\newblock \emph{Future Gener. Comput. Syst.}, 182:\penalty0 108487, 2026.
+\newblock \doi{10.1016/j.future.2026.108487}.
+
+\bibitem[Shehata et~al.(2026)Shehata, Groszkowski, {Naughton III},
+  {Gopalakrishnan Meena}, Wong, Claudino, {Ferreira da Silva}, and
+  Beck]{shehata2026}
+A.~Shehata, P.~Groszkowski, T.~J. {Naughton III}, M.~{Gopalakrishnan Meena},
+  E.~Y. Wong, D.~Claudino, R.~{Ferreira da Silva}, and T.~L. Beck.
+\newblock Bridging paradigms: Designing for {HPC}-quantum convergence.
+\newblock \emph{Future Gener. Comput. Syst.}, 174:\penalty0 107980, 2026.
+\newblock \doi{10.1016/j.future.2025.107980}.
+
+\bibitem[Cerezo et~al.(2022)Cerezo, Verdon, Huang, Cincio, and
+  Coles]{cerezo2022challenges}
+M.~Cerezo, G.~Verdon, H.-Y. Huang, L.~Cincio, and P.~J. Coles.
+\newblock Challenges and opportunities in quantum machine learning.
+\newblock \emph{Nat. Comput. Sci.}, 2:\penalty0 567--576, 2022.
+\newblock \doi{10.1038/s43588-022-00311-3}.
+
+\bibitem[Bowles et~al.(2024)Bowles, Ahmed, and Schuld]{bowles2024}
+J.~Bowles, S.~Ahmed, and M.~Schuld.
+\newblock Better than classical? {T}he subtle art of benchmarking quantum
+  machine learning models, 2024.
+\newblock arXiv:2403.07059.
+
+\bibitem[Schuld and Killoran(2022)]{schuld2022advantage}
+M.~Schuld and N.~Killoran.
+\newblock Is quantum advantage the right goal for quantum machine learning?
+\newblock \emph{PRX Quantum}, 3:\penalty0 030101, 2022.
+\newblock \doi{10.1103/PRXQuantum.3.030101}.
+
+\bibitem[Giortamis et~al.(2025{\natexlab{a}})Giortamis, Rom{\~a}o, Tornow, and
+  Bhatotia]{qos2025}
+E.~Giortamis, F.~Rom{\~a}o, N.~Tornow, and P.~Bhatotia.
+\newblock {QOS}: A quantum operating system.
+\newblock In \emph{Proc. 19th USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI '25)}, 2025{\natexlab{a}}.
+\newblock arXiv:2406.19120.
+
+\bibitem[Giortamis et~al.(2025{\natexlab{b}})Giortamis, Rom{\~a}o, Tornow,
+  Lugovoy, and Bhatotia]{qonductor2025}
+E.~Giortamis, F.~Rom{\~a}o, N.~Tornow, D.~Lugovoy, and P.~Bhatotia.
+\newblock Qonductor: A cloud orchestrator for quantum computing.
+\newblock In \emph{Proc. International Conference for High Performance
+  Computing, Networking, Storage and Analysis (SC '25)}, pages 728--745. ACM,
+  2025{\natexlab{b}}.
+\newblock \doi{10.1145/3712285.3759785}.
+
+\bibitem[Nguyen et~al.(2024{\natexlab{a}})Nguyen, Usman, and Buyya]{qfaas2024}
+H.~T. Nguyen, M.~Usman, and R.~Buyya.
+\newblock {QFaaS}: A serverless function-as-a-service framework for quantum
+  computing.
+\newblock \emph{Future Gener. Comput. Syst.}, 154:\penalty0 281--300,
+  2024{\natexlab{a}}.
+
+\bibitem[Spall(1992)]{spall1992}
+J.~C. Spall.
+\newblock Multivariate stochastic approximation using a simultaneous
+  perturbation gradient approximation.
+\newblock \emph{IEEE Trans. Autom. Control}, 37:\penalty0 332--341, 1992.
+\newblock \doi{10.1109/9.119632}.
+
+\bibitem[Powell(1994)]{powell1994}
+M.~J.~D. Powell.
+\newblock A direct search optimization method that models the objective and
+  constraint functions by linear interpolation.
+\newblock In S.~Gomez and J.-P. Hennart, editors, \emph{Advances in
+  Optimization and Numerical Analysis}, pages 51--67. Springer, Dordrecht,
+  1994.
+\newblock \doi{10.1007/978-94-015-8330-5_4}.
+
+\bibitem[Schuld et~al.(2021)Schuld, Sweke, and Meyer]{schuld2021encoding}
+M.~Schuld, R.~Sweke, and J.~J. Meyer.
+\newblock Effect of data encoding on the expressive power of variational
+  quantum-machine-learning models.
+\newblock \emph{Phys. Rev. A}, 103:\penalty0 032430, 2021.
+\newblock \doi{10.1103/PhysRevA.103.032430}.
+
+\bibitem[Schuld et~al.(2019)Schuld, Bergholm, Gogolin, Izaac, and
+  Killoran]{schuld2019gradients}
+M.~Schuld, V.~Bergholm, C.~Gogolin, J.~Izaac, and N.~Killoran.
+\newblock Evaluating analytic gradients on quantum hardware.
+\newblock \emph{Phys. Rev. A}, 99:\penalty0 032331, 2019.
+\newblock \doi{10.1103/PhysRevA.99.032331}.
+
+\bibitem[Spall(1998)]{spall1998}
+J.~C. Spall.
+\newblock Implementation of the simultaneous perturbation algorithm for
+  stochastic optimization.
+\newblock \emph{IEEE Trans. Aerosp. Electron. Syst.}, 34\penalty0 (3):\penalty0
+  817--823, 1998.
+\newblock \doi{10.1109/7.705889}.
+
+\bibitem[Havl{\'\i}{\v c}ek et~al.(2019)Havl{\'\i}{\v c}ek, C{\'o}rcoles,
+  Temme, Harrow, Kandala, Chow, and Gambetta]{havlicek2019}
+V.~Havl{\'\i}{\v c}ek, A.~D. C{\'o}rcoles, K.~Temme, A.~W. Harrow, A.~Kandala,
+  J.~M. Chow, and J.~M. Gambetta.
+\newblock Supervised learning with quantum-enhanced feature spaces.
+\newblock \emph{Nature}, 567:\penalty0 209--212, 2019.
+\newblock \doi{10.1038/s41586-019-0980-2}.
+
+\bibitem[Schuld and Killoran(2019)]{schuld2019kernel}
+M.~Schuld and N.~Killoran.
+\newblock Quantum machine learning in feature {H}ilbert spaces.
+\newblock \emph{Phys. Rev. Lett.}, 122:\penalty0 040504, 2019.
+\newblock \doi{10.1103/PhysRevLett.122.040504}.
+
+\bibitem[McClean et~al.(2018)McClean, Boixo, Smelyanskiy, Babbush, and
+  Neven]{mcclean2018}
+J.~R. McClean, S.~Boixo, V.~N. Smelyanskiy, R.~Babbush, and H.~Neven.
+\newblock Barren plateaus in quantum neural network training landscapes.
+\newblock \emph{Nat. Commun.}, 9:\penalty0 4812, 2018.
+\newblock \doi{10.1038/s41467-018-07090-4}.
+
+\bibitem[Larocca et~al.(2025)Larocca, Thanasilp, Wang, Sharma, Biamonte, Coles,
+  Cincio, McClean, Holmes, and Cerezo]{larocca2025}
+M.~Larocca, S.~Thanasilp, S.~Wang, K.~Sharma, J.~Biamonte, P.~J. Coles,
+  L.~Cincio, J.~R. McClean, Z.~Holmes, and M.~Cerezo.
+\newblock Barren plateaus in variational quantum computing.
+\newblock \emph{Nat. Rev. Phys.}, 7:\penalty0 174--189, 2025.
+\newblock \doi{10.1038/s42254-025-00813-9}.
+
+\bibitem[Thanasilp et~al.(2024)Thanasilp, Wang, Cerezo, and
+  Holmes]{thanasilp2024}
+S.~Thanasilp, S.~Wang, M.~Cerezo, and Z.~Holmes.
+\newblock Exponential concentration in quantum kernel methods.
+\newblock \emph{Nat. Commun.}, 15:\penalty0 5200, 2024.
+\newblock \doi{10.1038/s41467-024-49287-w}.
+
+\bibitem[Sweke et~al.(2020)Sweke, Wilde, Meyer, Schuld, Faehrmann,
+  Meynard-Piganeau, and Eisert]{sweke2020}
+R.~Sweke, F.~Wilde, J.~J. Meyer, M.~Schuld, P.~K. Faehrmann,
+  B.~Meynard-Piganeau, and J.~Eisert.
+\newblock Stochastic gradient descent for hybrid quantum-classical
+  optimization.
+\newblock \emph{Quantum}, 4:\penalty0 314, 2020.
+\newblock \doi{10.22331/q-2020-08-31-314}.
+
+\bibitem[{IBM Quantum}(2026)]{ibmruntime}
+{IBM Quantum}.
+\newblock Introduction to {Qiskit Runtime} execution modes.
+\newblock \url{https://quantum.cloud.ibm.com/docs/en/guides/execution-modes},
+  2026.
+\newblock Accessed December 2026.
+
+\bibitem[Nguyen et~al.(2024{\natexlab{b}})Nguyen, Usman, and
+  Buyya]{iquantum2024}
+H.~T. Nguyen, M.~Usman, and R.~Buyya.
+\newblock {iQuantum}: A toolkit for modeling and simulation of quantum
+  computing environments.
+\newblock \emph{Softw. Pract. Exp.}, 54\penalty0 (6):\penalty0 1141--1171,
+  2024{\natexlab{b}}.
+\newblock \doi{10.1002/spe.3331}.
+
+\bibitem[Pehlivanoglu et~al.(2026)Pehlivanoglu, de~Muelenaere, Kogge, and
+  Sabry]{qurator2026}
+S.~Pehlivanoglu, U.~de~Muelenaere, P.~Kogge, and A.~Sabry.
+\newblock Qurator: Scheduling hybrid quantum-classical workflows across
+  heterogeneous cloud providers, 2026.
+\newblock arXiv:2604.05505.
+
+\bibitem[Ha et~al.(2025)Ha, Shashaani, and Menickelly]{ha2025}
+Y.~Ha, S.~Shashaani, and M.~Menickelly.
+\newblock Two-stage estimation and variance modeling for latency-constrained
+  variational quantum algorithms.
+\newblock \emph{INFORMS J. Comput.}, 37\penalty0 (1):\penalty0 125--145, 2025.
+\newblock \doi{10.1287/ijoc.2024.0575}.
+
+\bibitem[Beck et~al.(2024)Beck, Baroni, Bennink, Buchs, et~al.]{beck2024}
+T.~Beck, A.~Baroni, R.~Bennink, G.~Buchs, et~al.
+\newblock Integrating quantum computing resources into scientific {HPC}
+  ecosystems.
+\newblock \emph{Future Gener. Comput. Syst.}, 161:\penalty0 11--25, 2024.
+\newblock \doi{10.1016/j.future.2024.06.058}.
+
+\bibitem[Cranganore et~al.(2024)Cranganore, {De Maio}, Brandic, and
+  Deelman]{cranganore2024}
+S.~S. Cranganore, V.~{De Maio}, I.~Brandic, and E.~Deelman.
+\newblock Paving the way to hybrid quantum-classical scientific workflows.
+\newblock \emph{Future Gener. Comput. Syst.}, 158:\penalty0 346--366, 2024.
+\newblock \doi{10.1016/j.future.2024.04.030}.
+
+\bibitem[Huang et~al.(2021)Huang, Broughton, Mohseni, Babbush, Boixo, Neven,
+  and McClean]{huang2021}
+H.-Y. Huang, M.~Broughton, M.~Mohseni, R.~Babbush, S.~Boixo, H.~Neven, and
+  J.~R. McClean.
+\newblock Power of data in quantum machine learning.
+\newblock \emph{Nat. Commun.}, 12:\penalty0 2631, 2021.
+\newblock \doi{10.1038/s41467-021-22539-9}.
+
+\bibitem[AbuGhanem(2025)]{abughanem2025}
+M.~AbuGhanem.
+\newblock {IBM} quantum computers: evolution, performance, and future
+  directions.
+\newblock \emph{J. Supercomput.}, 81:\penalty0 687, 2025.
+\newblock \doi{10.1007/s11227-025-07047-7}.
+\newblock Value used here taken from Table 4 of arXiv:2410.00916v1.
+
+\bibitem[Kingma and Ba(2015)]{kingma2015}
+D.~P. Kingma and J.~Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{Proc. 3rd International Conference on Learning
+  Representations (ICLR)}, 2015.
+\newblock arXiv:1412.6980.
+
+\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant,
+  et~al.]{virtanen2020}
+P.~Virtanen, R.~Gommers, T.~E. Oliphant, et~al.
+\newblock {SciPy} 1.0: fundamental algorithms for scientific computing in
+  {Python}.
+\newblock \emph{Nat. Methods}, 17:\penalty0 261--272, 2020.
+\newblock \doi{10.1038/s41592-019-0686-2}.
+
+\bibitem[Wolberg et~al.(1993)Wolberg, Mangasarian, Street, and Street]{wbcd}
+W.~Wolberg, O.~Mangasarian, N.~Street, and W.~Street.
+\newblock Breast cancer {Wisconsin} ({Diagnostic}) [dataset].
+\newblock UCI Machine Learning Repository, 1993.
+
+\bibitem[Aeberhard and Forina(1992)]{wine}
+S.~Aeberhard and M.~Forina.
+\newblock Wine [dataset].
+\newblock UCI Machine Learning Repository, 1992.
+
+\bibitem[Alpaydin and Kaynak(1998)]{digits}
+E.~Alpaydin and C.~Kaynak.
+\newblock Optical recognition of handwritten digits [dataset].
+\newblock UCI Machine Learning Repository, 1998.
+
+\bibitem[Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion,
+  Grisel, et~al.]{sklearn}
+F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel,
+  et~al.
+\newblock Scikit-learn: Machine learning in {Python}.
+\newblock \emph{J. Mach. Learn. Res.}, 12:\penalty0 2825--2830, 2011.
+
+\bibitem[Efron(1987)]{efron1987}
+B.~Efron.
+\newblock Better bootstrap confidence intervals.
+\newblock \emph{J. Amer. Statist. Assoc.}, 82\penalty0 (397):\penalty0
+  171--185, 1987.
+
+\end{thebibliography}

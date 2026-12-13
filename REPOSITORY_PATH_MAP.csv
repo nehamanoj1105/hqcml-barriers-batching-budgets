@@ -1,0 +1,422 @@
+original_path (relative to final_fgcs_revision/),release_path,status
+audit/README.md,audit/README.md,superseded by a new file written for the release; the original remains in the source project
+audit/a01_simulator_reference_check.json,audit/outputs/a01_simulator_reference_check.json,copied unchanged
+audit/a02_results.json,audit/outputs/a02_results.json,copied unchanged
+audit/a03_macro_crosscheck.csv,audit/outputs/a03_macro_crosscheck.csv,copied unchanged
+audit/a04_macro_crosscheck.csv,audit/outputs/a04_macro_crosscheck.csv,copied unchanged
+audit/a05_macro_crosscheck.csv,audit/outputs/a05_macro_crosscheck.csv,copied unchanged
+audit/fgcs_citation_candidates.md,audit/reports/fgcs_citation_candidates.md,copied unchanged
+audit/project_inventory.md,audit/reports/phase1_project_inventory.md,"copied unchanged, renamed"
+audit/result_traceability_matrix.csv,audit/outputs/phase1_result_traceability_matrix.csv,"copied unchanged, renamed"
+audit/result_traceability_report.md,audit/reports/phase1_result_traceability_report.md,"copied unchanged, renamed"
+audit/scripts/a01_simulator_reference_check.py,audit/scripts/a01_simulator_reference_check.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+audit/scripts/a02_independent_recompute.py,audit/scripts/a02_independent_recompute.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+audit/scripts/a03_macro_crosscheck.py,audit/scripts/a03_macro_crosscheck.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+audit/scripts/a04_extended_recompute.py,audit/scripts/a04_extended_recompute.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+audit/scripts/a05_remaining_recompute.py,audit/scripts/a05_remaining_recompute.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+audit/scripts/a06_build_traceability_matrix.py,audit/scripts/a06_build_traceability_matrix.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+audit/statistical_verification_report.md,audit/reports/phase1_statistical_verification_report.md,"copied unchanged, renamed"
+audit/technical_audit_report.md,audit/reports/phase1_technical_audit_report.md,"copied unchanged, renamed"
+author_action_items.md,audit/reports/v4_author_action_items.md,"copied unchanged, renamed"
+before_after_changes.md,audit/reports/v4_before_after_changes.md,"copied unchanged, renamed"
+data_availability_readme.md,audit/reports/v4_data_availability_draft.md,"copied unchanged, renamed"
+elsarticle-num.bst,manuscript/elsarticle-num.bst,copied unchanged
+elsarticle.cls,manuscript/elsarticle.cls,copied unchanged
+experiment_code/README.md,README.md,superseded by a new file written for the release; the original remains in the source project
+experiment_code/README_v2.md,legacy/README_v2.md,copied unchanged
+experiment_code/README_v3.md,legacy/README_v3.md,copied unchanged
+experiment_code/configs/device.json,configs/device.json,copied unchanged
+experiment_code/configs/optimisers.json,configs/optimisers.json,copied unchanged
+experiment_code/environment.txt,environment.txt,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/analyse_exp1.py,analysis/analyse_exp1.py,copied unchanged
+experiment_code/experiments/analyse_exp2.py,analysis/analyse_exp2.py,copied unchanged
+experiment_code/experiments/analyse_exp2_v2.py,analysis/analyse_exp2_v2.py,copied unchanged
+experiment_code/experiments/analyse_exp3.py,analysis/analyse_exp3.py,copied unchanged
+experiment_code/experiments/analyse_exp3_width_v2.py,analysis/analyse_exp3_width_v2.py,copied unchanged
+experiment_code/experiments/analyse_sensitivity_v3.py,analysis/analyse_sensitivity_v3.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/analyse_v3.py,analysis/analyse_v3.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/audit.py,legacy/audit.py,copied unchanged
+experiment_code/experiments/build_exp3_v2.py,experiments/build_exp3_v2.py,copied unchanged
+experiment_code/experiments/exp1_ablation.py,experiments/exp1_ablation.py,copied unchanged
+experiment_code/experiments/exp1_validation.py,experiments/exp1_validation.py,copied unchanged
+experiment_code/experiments/exp2_parallel_session.py,experiments/exp2_parallel_session.py,copied unchanged
+experiment_code/experiments/exp2_sensitivity_v3.py,experiments/exp2_sensitivity_v3.py,copied unchanged
+experiment_code/experiments/exp2_systems.py,experiments/exp2_systems.py,copied unchanged
+experiment_code/experiments/exp3_ml.py,experiments/exp3_ml.py,copied unchanged
+experiment_code/experiments/exp3_qkm_rerun.py,experiments/exp3_qkm_rerun.py,copied unchanged
+experiment_code/experiments/exp3_qkm_timing_v3.py,experiments/exp3_qkm_timing_v3.py,copied unchanged
+experiment_code/experiments/exp3_symtune_v3.py,experiments/exp3_symtune_v3.py,copied unchanged
+experiment_code/experiments/exp4_exp5.py,analysis/exp4_exp5.py,copied unchanged
+experiment_code/experiments/make_figures.py,legacy/make_figures.py,copied unchanged
+experiment_code/experiments/make_figures_v2.py,legacy/make_figures_v2.py,copied unchanged
+experiment_code/experiments/make_figures_v3.py,analysis/make_figures_v3.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/make_table_sens_v3.py,analysis/make_table_sens_v3.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/make_tables.py,legacy/make_tables.py,copied unchanged
+experiment_code/experiments/make_tables_v3.py,analysis/make_tables_v3.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/model_extensions_v2.py,analysis/model_extensions_v2.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/numbers_registry.py,legacy/numbers_registry.py,copied unchanged
+experiment_code/experiments/numbers_registry_v3.py,legacy/numbers_registry_v3.py,copied unchanged
+experiment_code/experiments/numbers_registry_v4.py,analysis/numbers_registry_v4.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/experiments/pilot.py,experiments/pilot.py,copied unchanged
+experiment_code/experiments/stats_report.py,legacy/stats_report.py,copied unchanged
+experiment_code/experiments/verify_v3.py,analysis/verify_v3.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/figures/fig03_counts_validation.pdf,results/figures/fig03_counts_validation.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig03_counts_validation.png,results/figures/fig03_counts_validation.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig03_counts_validation.source.txt,results/figures/fig03_counts_validation.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig04_eq11_vs_des.pdf,results/figures/fig04_eq11_vs_des.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig04_eq11_vs_des.png,results/figures/fig04_eq11_vs_des.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig04_eq11_vs_des.source.txt,results/figures/fig04_eq11_vs_des.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig05_eq11_error_attribution.pdf,results/figures/fig05_eq11_error_attribution.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig05_eq11_error_attribution.png,results/figures/fig05_eq11_error_attribution.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig05_eq11_error_attribution.source.txt,results/figures/fig05_eq11_error_attribution.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig06_batching_speedup.pdf,results/figures/fig06_batching_speedup.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig06_batching_speedup.png,results/figures/fig06_batching_speedup.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig06_batching_speedup.source.txt,results/figures/fig06_batching_speedup.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig07_worker_scaling.pdf,results/figures/fig07_worker_scaling.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig07_worker_scaling.png,results/figures/fig07_worker_scaling.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig07_worker_scaling.source.txt,results/figures/fig07_worker_scaling.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig08_strategy_comparison.pdf,results/figures/fig08_strategy_comparison.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig08_strategy_comparison.png,results/figures/fig08_strategy_comparison.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig08_strategy_comparison.source.txt,results/figures/fig08_strategy_comparison.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig09_quantum_vs_classical.pdf,results/figures/fig09_quantum_vs_classical.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig09_quantum_vs_classical.png,results/figures/fig09_quantum_vs_classical.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig09_quantum_vs_classical.source.txt,results/figures/fig09_quantum_vs_classical.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig10_noise_sweeps.pdf,results/figures/fig10_noise_sweeps.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig10_noise_sweeps.png,results/figures/fig10_noise_sweeps.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig10_noise_sweeps.source.txt,results/figures/fig10_noise_sweeps.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig11_resource_sweeps.pdf,results/figures/fig11_resource_sweeps.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig11_resource_sweeps.png,results/figures/fig11_resource_sweeps.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig11_resource_sweeps.source.txt,results/figures/fig11_resource_sweeps.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig12_matched_budget.pdf,results/figures/fig12_matched_budget.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig12_matched_budget.png,results/figures/fig12_matched_budget.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig12_matched_budget.source.txt,results/figures/fig12_matched_budget.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig13_rqc_cost.pdf,results/figures/fig13_rqc_cost.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig13_rqc_cost.png,results/figures/fig13_rqc_cost.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig13_rqc_cost.source.txt,results/figures/fig13_rqc_cost.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig14_psi.pdf,results/figures/fig14_psi.pdf (mirrored to manuscript/figures/),regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig14_psi.png,results/figures/fig14_psi.png,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures/fig14_psi.source.txt,results/figures/fig14_psi.source.txt,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+experiment_code/figures_v2_frozen/fig03_counts_validation.pdf,results/historical/figures_v2_frozen/fig03_counts_validation.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig03_counts_validation.png,results/historical/figures_v2_frozen/fig03_counts_validation.png,copied unchanged
+experiment_code/figures_v2_frozen/fig03_counts_validation.source.txt,results/historical/figures_v2_frozen/fig03_counts_validation.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig04_eq11_vs_des.pdf,results/historical/figures_v2_frozen/fig04_eq11_vs_des.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig04_eq11_vs_des.png,results/historical/figures_v2_frozen/fig04_eq11_vs_des.png,copied unchanged
+experiment_code/figures_v2_frozen/fig04_eq11_vs_des.source.txt,results/historical/figures_v2_frozen/fig04_eq11_vs_des.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig05_eq11_error_attribution.pdf,results/historical/figures_v2_frozen/fig05_eq11_error_attribution.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig05_eq11_error_attribution.png,results/historical/figures_v2_frozen/fig05_eq11_error_attribution.png,copied unchanged
+experiment_code/figures_v2_frozen/fig05_eq11_error_attribution.source.txt,results/historical/figures_v2_frozen/fig05_eq11_error_attribution.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig06_batching_speedup.pdf,results/historical/figures_v2_frozen/fig06_batching_speedup.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig06_batching_speedup.png,results/historical/figures_v2_frozen/fig06_batching_speedup.png,copied unchanged
+experiment_code/figures_v2_frozen/fig06_batching_speedup.source.txt,results/historical/figures_v2_frozen/fig06_batching_speedup.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig07_worker_scaling.pdf,results/historical/figures_v2_frozen/fig07_worker_scaling.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig07_worker_scaling.png,results/historical/figures_v2_frozen/fig07_worker_scaling.png,copied unchanged
+experiment_code/figures_v2_frozen/fig07_worker_scaling.source.txt,results/historical/figures_v2_frozen/fig07_worker_scaling.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig08_strategy_comparison.pdf,results/historical/figures_v2_frozen/fig08_strategy_comparison.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig08_strategy_comparison.png,results/historical/figures_v2_frozen/fig08_strategy_comparison.png,copied unchanged
+experiment_code/figures_v2_frozen/fig08_strategy_comparison.source.txt,results/historical/figures_v2_frozen/fig08_strategy_comparison.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig09_quantum_vs_classical.pdf,results/historical/figures_v2_frozen/fig09_quantum_vs_classical.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig09_quantum_vs_classical.png,results/historical/figures_v2_frozen/fig09_quantum_vs_classical.png,copied unchanged
+experiment_code/figures_v2_frozen/fig09_quantum_vs_classical.source.txt,results/historical/figures_v2_frozen/fig09_quantum_vs_classical.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig10_noise_sweeps.pdf,results/historical/figures_v2_frozen/fig10_noise_sweeps.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig10_noise_sweeps.png,results/historical/figures_v2_frozen/fig10_noise_sweeps.png,copied unchanged
+experiment_code/figures_v2_frozen/fig10_noise_sweeps.source.txt,results/historical/figures_v2_frozen/fig10_noise_sweeps.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig11_resource_sweeps.pdf,results/historical/figures_v2_frozen/fig11_resource_sweeps.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig11_resource_sweeps.png,results/historical/figures_v2_frozen/fig11_resource_sweeps.png,copied unchanged
+experiment_code/figures_v2_frozen/fig11_resource_sweeps.source.txt,results/historical/figures_v2_frozen/fig11_resource_sweeps.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig12_matched_budget.pdf,results/historical/figures_v2_frozen/fig12_matched_budget.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig12_matched_budget.png,results/historical/figures_v2_frozen/fig12_matched_budget.png,copied unchanged
+experiment_code/figures_v2_frozen/fig12_matched_budget.source.txt,results/historical/figures_v2_frozen/fig12_matched_budget.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig13_rqc_cost.pdf,results/historical/figures_v2_frozen/fig13_rqc_cost.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig13_rqc_cost.png,results/historical/figures_v2_frozen/fig13_rqc_cost.png,copied unchanged
+experiment_code/figures_v2_frozen/fig13_rqc_cost.source.txt,results/historical/figures_v2_frozen/fig13_rqc_cost.source.txt,copied unchanged
+experiment_code/figures_v2_frozen/fig14_psi.pdf,results/historical/figures_v2_frozen/fig14_psi.pdf,copied unchanged
+experiment_code/figures_v2_frozen/fig14_psi.png,results/historical/figures_v2_frozen/fig14_psi.png,copied unchanged
+experiment_code/figures_v2_frozen/fig14_psi.source.txt,results/historical/figures_v2_frozen/fig14_psi.source.txt,copied unchanged
+experiment_code/reports/01_manuscript_mapping.md,results/historical/reports/01_manuscript_mapping.md,copied unchanged
+experiment_code/reports/02_methodology.md,results/historical/reports/02_methodology.md,copied unchanged
+experiment_code/reports/03_threats_to_validity.md,results/historical/reports/03_threats_to_validity.md,copied unchanged
+experiment_code/reports/04_results_section.tex,results/historical/reports/04_results_section.tex,copied unchanged
+experiment_code/reports/05_stage_reports.md,results/historical/reports/05_stage_reports.md,copied unchanged
+experiment_code/reports/06_rq_mapping.md,results/historical/reports/06_rq_mapping.md,copied unchanged
+experiment_code/reports/07_statistics_report.md,results/historical/reports/07_statistics_report.md,copied unchanged
+experiment_code/reports/analyse_v3_checks.json,audit/outputs/analyse_v3_checks.json,copied unchanged
+experiment_code/reports/audit_report.json,results/historical/reports/audit_report.json,copied unchanged
+experiment_code/reports/audit_report_v2.json,results/historical/reports/audit_report_v2.json,copied unchanged
+experiment_code/reports/log_analyse_exp3_v4.txt,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/log_analyse_v3_v4.txt,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/log_exp45_v4.txt,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/log_qkmtiming_v3.txt,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/log_sens_v3.txt,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/log_symtune_v3.txt,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/audit.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp1.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp1_ablation.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp1_analysis.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp2.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp2_analysis.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp3.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp3_analysis.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/exp45.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/pilot.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs/stage3_pytest.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs_exp3_analysis_v2.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs_exp45_v2.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs_model_ext.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/logs_qkm_v2.log,,not included: run log (contains absolute paths; kept in source project)
+experiment_code/reports/source_manuscript.tex,,not included: original pre-revision manuscript source; inclusion requires author decision (H3)
+experiment_code/reports/verify_v3.json,audit/outputs/verify_v3.json,copied unchanged
+experiment_code/results/SHA256SUMS_raw_v3.txt,results/SHA256SUMS_raw_v3.txt,copied unchanged
+experiment_code/results/processed/exp1_ablation_summary.csv,results/historical/processed_v1_original/exp1_ablation_summary.csv,copied unchanged
+experiment_code/results/processed/exp1_cobyla_nfev.csv,results/historical/processed_v1_original/exp1_cobyla_nfev.csv,copied unchanged
+experiment_code/results/processed/exp1_count_summary.csv,results/historical/processed_v1_original/exp1_count_summary.csv,copied unchanged
+experiment_code/results/processed/exp1_eq9_error.csv,results/historical/processed_v1_original/exp1_eq9_error.csv,copied unchanged
+experiment_code/results/processed/exp1_time_error_by_workflow_tsub.csv,results/historical/processed_v1_original/exp1_time_error_by_workflow_tsub.csv,copied unchanged
+experiment_code/results/processed/exp1_time_error_overall.csv,results/historical/processed_v1_original/exp1_time_error_overall.csv,copied unchanged
+experiment_code/results/processed/exp2_batching_speedup_q0.csv,results/historical/processed_v1_original/exp2_batching_speedup_q0.csv,copied unchanged
+experiment_code/results/processed/exp2_batching_time_q0.csv,results/historical/processed_v1_original/exp2_batching_time_q0.csv,copied unchanged
+experiment_code/results/processed/exp2_key_comparison_summary.csv,results/historical/processed_v1_original/exp2_key_comparison_summary.csv,copied unchanged
+experiment_code/results/processed/exp2_key_comparison_summary_v2.csv,results/historical/processed_v1_original/exp2_key_comparison_summary_v2.csv,copied unchanged
+experiment_code/results/processed/exp2_key_comparison_tests.csv,results/historical/processed_v1_original/exp2_key_comparison_tests.csv,copied unchanged
+experiment_code/results/processed/exp2_key_comparison_tests_paired_v2.csv,results/historical/processed_v1_original/exp2_key_comparison_tests_paired_v2.csv,copied unchanged
+experiment_code/results/processed/exp2_overhead_share.csv,results/historical/processed_v1_original/exp2_overhead_share.csv,copied unchanged
+experiment_code/results/processed/exp2_session_effect_b16.csv,results/historical/processed_v1_original/exp2_session_effect_b16.csv,copied unchanged
+experiment_code/results/processed/exp2_worker_speedup_q0.csv,results/historical/processed_v1_original/exp2_worker_speedup_q0.csv,copied unchanged
+experiment_code/results/processed/exp3_base_quantum_vs_classical_tests.csv,results/processed/exp3_base_quantum_vs_classical_tests.csv,copied unchanged
+experiment_code/results/processed/exp3_classical_summary.csv,results/processed/exp3_classical_summary.csv,copied unchanged
+experiment_code/results/processed/exp3_factor_effects.csv,results/historical/processed_v2_frozen/exp3_factor_effects.csv,copied unchanged
+experiment_code/results/processed/exp3_quantum_summary.csv,results/processed/exp3_quantum_summary.csv,copied unchanged
+experiment_code/results/processed/exp3_symtune_selected_v3.csv,results/processed/exp3_symtune_selected_v3.csv,copied unchanged
+experiment_code/results/processed/exp3_symtune_summary_v3.csv,results/processed/exp3_symtune_summary_v3.csv,copied unchanged
+experiment_code/results/processed/exp3_symtune_tests_v3.csv,results/processed/exp3_symtune_tests_v3.csv,copied unchanged
+experiment_code/results/processed/exp3_width_qkm_vs_classical_v2.csv,results/historical/processed_v2_frozen/exp3_width_qkm_vs_classical_v2.csv,copied unchanged
+experiment_code/results/processed/exp4_excluded_incomplete_configs_v4.csv,results/processed/exp4_excluded_incomplete_configs_v4.csv,copied unchanged
+experiment_code/results/processed/exp4_matched_budget_curves.csv,results/processed/exp4_matched_budget_curves.csv,copied unchanged
+experiment_code/results/processed/exp4_optimiser_tests_matched_shots.csv,results/historical/processed_v2_frozen/exp4_optimiser_tests_matched_shots.csv,copied unchanged
+experiment_code/results/processed/exp4_quantum_with_costs_v3.csv,results/processed/exp4_quantum_with_costs_v3.csv,copied unchanged
+experiment_code/results/processed/exp5_psi.csv,results/processed/exp5_psi.csv,copied unchanged
+experiment_code/results/processed/exp5_rqc.csv,results/processed/exp5_rqc.csv,copied unchanged
+experiment_code/results/processed/exp5_rqc_incremental_value.json,results/processed/exp5_rqc_incremental_value.json,copied unchanged
+experiment_code/results/processed/exp5_rqc_ranking.csv,results/processed/exp5_rqc_ranking.csv,copied unchanged
+experiment_code/results/processed/model_ext_A_blocking.csv,results/historical/processed_v2_frozen/model_ext_A_blocking.csv,copied unchanged
+experiment_code/results/processed/model_ext_A_full_grid.csv,results/historical/processed_v2_frozen/model_ext_A_full_grid.csv,copied unchanged
+experiment_code/results/processed/model_ext_B_async.csv,results/historical/processed_v2_frozen/model_ext_B_async.csv,copied unchanged
+experiment_code/results/processed/model_ext_B_async_cells.csv,results/historical/processed_v2_frozen/model_ext_B_async_cells.csv,copied unchanged
+experiment_code/results/processed/resource_accounting_v3.csv,results/processed/resource_accounting_v3.csv,copied unchanged
+experiment_code/results/processed/seed_sensitivity_e2_v3.csv,results/processed/seed_sensitivity_e2_v3.csv,copied unchanged
+experiment_code/results/processed/seed_sensitivity_e3_v3.csv,results/processed/seed_sensitivity_e3_v3.csv,copied unchanged
+experiment_code/results/processed/sensitivity_eq3_vs_tload_v3.csv,results/processed/sensitivity_eq3_vs_tload_v3.csv,copied unchanged
+experiment_code/results/processed/sensitivity_strategy_v3.csv,results/processed/sensitivity_strategy_v3.csv,copied unchanged
+experiment_code/results/processed/sensitivity_summary_v3.json,results/processed/sensitivity_summary_v3.json,copied unchanged
+experiment_code/results/processed/sensitivity_tests_v3.csv,results/processed/sensitivity_tests_v3.csv,copied unchanged
+experiment_code/results/processed/sensitivity_workers_v3.csv,results/processed/sensitivity_workers_v3.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp1_ablation_summary.csv,results/historical/processed_v1_original/exp1_ablation_summary.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp1_cobyla_nfev.csv,results/historical/processed_v1_original/exp1_cobyla_nfev.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp1_count_summary.csv,results/historical/processed_v1_original/exp1_count_summary.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp1_eq9_error.csv,results/historical/processed_v1_original/exp1_eq9_error.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp1_time_error_by_workflow_tsub.csv,results/historical/processed_v1_original/exp1_time_error_by_workflow_tsub.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp1_time_error_overall.csv,results/historical/processed_v1_original/exp1_time_error_overall.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_batching_speedup_q0.csv,results/historical/processed_v1_original/exp2_batching_speedup_q0.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_batching_time_q0.csv,results/historical/processed_v1_original/exp2_batching_time_q0.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_key_comparison_summary.csv,results/historical/processed_v1_original/exp2_key_comparison_summary.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_key_comparison_summary_v2.csv,results/historical/processed_v1_original/exp2_key_comparison_summary_v2.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_key_comparison_tests.csv,results/historical/processed_v1_original/exp2_key_comparison_tests.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_key_comparison_tests_paired_v2.csv,results/historical/processed_v1_original/exp2_key_comparison_tests_paired_v2.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_overhead_share.csv,results/historical/processed_v1_original/exp2_overhead_share.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_session_effect_b16.csv,results/historical/processed_v1_original/exp2_session_effect_b16.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp2_worker_speedup_q0.csv,results/historical/processed_v1_original/exp2_worker_speedup_q0.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp3_base_quantum_vs_classical_tests.csv,results/historical/processed_v1_original/exp3_base_quantum_vs_classical_tests.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp3_classical_summary.csv,results/historical/processed_v1_original/exp3_classical_summary.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp3_factor_effects.csv,results/historical/processed_v1_original/exp3_factor_effects.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp3_quantum_summary.csv,results/historical/processed_v1_original/exp3_quantum_summary.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp4_matched_budget_curves.csv,results/historical/processed_v1_original/exp4_matched_budget_curves.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp4_optimiser_tests_matched_shots.csv,results/historical/processed_v1_original/exp4_optimiser_tests_matched_shots.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp5_psi.csv,results/historical/processed_v1_original/exp5_psi.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp5_rqc.csv,results/historical/processed_v1_original/exp5_rqc.csv,copied unchanged
+experiment_code/results/processed_v1_original/exp5_rqc_incremental_value.json,results/historical/processed_v1_original/exp5_rqc_incremental_value.json,copied unchanged
+experiment_code/results/processed_v1_original/exp5_rqc_ranking.csv,results/historical/processed_v1_original/exp5_rqc_ranking.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp1_ablation_summary.csv,results/historical/processed_v1_original/exp1_ablation_summary.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp1_cobyla_nfev.csv,results/historical/processed_v1_original/exp1_cobyla_nfev.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp1_count_summary.csv,results/historical/processed_v1_original/exp1_count_summary.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp1_eq9_error.csv,results/historical/processed_v1_original/exp1_eq9_error.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp1_time_error_by_workflow_tsub.csv,results/historical/processed_v1_original/exp1_time_error_by_workflow_tsub.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp1_time_error_overall.csv,results/historical/processed_v1_original/exp1_time_error_overall.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_batching_speedup_q0.csv,results/historical/processed_v1_original/exp2_batching_speedup_q0.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_batching_time_q0.csv,results/historical/processed_v1_original/exp2_batching_time_q0.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_key_comparison_summary.csv,results/historical/processed_v1_original/exp2_key_comparison_summary.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_key_comparison_summary_v2.csv,results/historical/processed_v1_original/exp2_key_comparison_summary_v2.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_key_comparison_tests.csv,results/historical/processed_v1_original/exp2_key_comparison_tests.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_key_comparison_tests_paired_v2.csv,results/historical/processed_v1_original/exp2_key_comparison_tests_paired_v2.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_overhead_share.csv,results/historical/processed_v1_original/exp2_overhead_share.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_session_effect_b16.csv,results/historical/processed_v1_original/exp2_session_effect_b16.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp2_worker_speedup_q0.csv,results/historical/processed_v1_original/exp2_worker_speedup_q0.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp3_base_quantum_vs_classical_tests.csv,results/historical/processed_v2_frozen/exp3_base_quantum_vs_classical_tests.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp3_classical_summary.csv,results/historical/processed_v1_original/exp3_classical_summary.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp3_factor_effects.csv,results/historical/processed_v2_frozen/exp3_factor_effects.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp3_quantum_summary.csv,results/historical/processed_v2_frozen/exp3_quantum_summary.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp3_width_qkm_vs_classical_v2.csv,results/historical/processed_v2_frozen/exp3_width_qkm_vs_classical_v2.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp4_matched_budget_curves.csv,results/historical/processed_v2_frozen/exp4_matched_budget_curves.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp4_optimiser_tests_matched_shots.csv,results/historical/processed_v2_frozen/exp4_optimiser_tests_matched_shots.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp5_psi.csv,results/historical/processed_v2_frozen/exp5_psi.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp5_rqc.csv,results/historical/processed_v2_frozen/exp5_rqc.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/exp5_rqc_incremental_value.json,results/historical/processed_v2_frozen/exp5_rqc_incremental_value.json,copied unchanged
+experiment_code/results/processed_v2_frozen/exp5_rqc_ranking.csv,results/historical/processed_v1_original/exp5_rqc_ranking.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/model_ext_A_blocking.csv,results/historical/processed_v2_frozen/model_ext_A_blocking.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/model_ext_A_full_grid.csv,results/historical/processed_v2_frozen/model_ext_A_full_grid.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/model_ext_B_async.csv,results/historical/processed_v2_frozen/model_ext_B_async.csv,copied unchanged
+experiment_code/results/processed_v2_frozen/model_ext_B_async_cells.csv,results/historical/processed_v2_frozen/model_ext_B_async_cells.csv,copied unchanged
+experiment_code/results/raw/exp1_ablation.csv,results/historical/raw_v1_original/exp1_ablation.csv,copied unchanged
+experiment_code/results/raw/exp1_counts.csv,results/historical/raw_v1_original/exp1_counts.csv,copied unchanged
+experiment_code/results/raw/exp1_eq9.csv,results/historical/raw_v1_original/exp1_eq9.csv,copied unchanged
+experiment_code/results/raw/exp1_times.csv,results/historical/raw_v1_original/exp1_times.csv,copied unchanged
+experiment_code/results/raw/exp2_des.csv,results/historical/raw_v1_original/exp2_des.csv,copied unchanged
+experiment_code/results/raw/exp2_des_parallel_session_v2.csv,results/historical/raw_v2_frozen/exp2_des_parallel_session_v2.csv,copied unchanged
+experiment_code/results/raw/exp2_sensitivity_v3.csv,results/raw/exp2_sensitivity_v3.csv,copied unchanged
+experiment_code/results/raw/exp2_traces.json,results/historical/raw_v1_original/exp2_traces.json,copied unchanged
+experiment_code/results/raw/exp3_classical.jsonl,results/historical/raw_v1_original/exp3_classical.jsonl,copied unchanged
+experiment_code/results/raw/exp3_errors.jsonl,results/historical/raw_v1_original/exp3_errors.jsonl,copied unchanged
+experiment_code/results/raw/exp3_qkm_timing_v3.jsonl,results/raw/exp3_qkm_timing_v3.jsonl,copied unchanged
+experiment_code/results/raw/exp3_qkm_v2.jsonl,results/historical/raw_v2_frozen/exp3_qkm_v2.jsonl,copied unchanged
+experiment_code/results/raw/exp3_quantum.jsonl,results/historical/raw_v1_original/exp3_quantum.jsonl,copied unchanged
+experiment_code/results/raw/exp3_quantum_v2.jsonl,results/historical/raw_v2_frozen/exp3_quantum_v2.jsonl,copied unchanged
+experiment_code/results/raw/exp3_quantum_v3.jsonl,results/raw/exp3_quantum_v3.jsonl,copied unchanged
+experiment_code/results/raw/exp3_symtune_v3.jsonl,results/raw/exp3_symtune_v3.jsonl,copied unchanged
+experiment_code/results/raw/exp4_quantum_with_costs.csv,results/historical/raw_v2_frozen/exp4_quantum_with_costs.csv,copied unchanged
+experiment_code/results/raw/pilot_hparams.csv,results/historical/raw_v1_original/pilot_hparams.csv,copied unchanged
+experiment_code/results/raw/smoke/exp3_smoke_classical.jsonl,,not included: smoke-test output (not used by the manuscript); regenerate with run_all.sh exp3-smoke
+experiment_code/results/raw/smoke/exp3_smoke_errors.jsonl,,not included: smoke-test output (not used by the manuscript); regenerate with run_all.sh exp3-smoke
+experiment_code/results/raw/smoke/exp3_smoke_quantum.jsonl,,not included: smoke-test output (not used by the manuscript); regenerate with run_all.sh exp3-smoke
+experiment_code/results/raw_v1_original/SHA256SUMS.txt,results/historical/raw_v1_original/SHA256SUMS.txt,copied unchanged
+experiment_code/results/raw_v1_original/exp1_ablation.csv,results/historical/raw_v1_original/exp1_ablation.csv,copied unchanged
+experiment_code/results/raw_v1_original/exp1_counts.csv,results/historical/raw_v1_original/exp1_counts.csv,copied unchanged
+experiment_code/results/raw_v1_original/exp1_eq9.csv,results/historical/raw_v1_original/exp1_eq9.csv,copied unchanged
+experiment_code/results/raw_v1_original/exp1_times.csv,results/historical/raw_v1_original/exp1_times.csv,copied unchanged
+experiment_code/results/raw_v1_original/exp2_des.csv,results/historical/raw_v1_original/exp2_des.csv,copied unchanged
+experiment_code/results/raw_v1_original/exp2_traces.json,results/historical/raw_v1_original/exp2_traces.json,copied unchanged
+experiment_code/results/raw_v1_original/exp3_classical.jsonl,results/historical/raw_v1_original/exp3_classical.jsonl,copied unchanged
+experiment_code/results/raw_v1_original/exp3_errors.jsonl,results/historical/raw_v1_original/exp3_errors.jsonl,copied unchanged
+experiment_code/results/raw_v1_original/exp3_quantum.jsonl,results/historical/raw_v1_original/exp3_quantum.jsonl,copied unchanged
+experiment_code/results/raw_v1_original/exp4_quantum_with_costs.csv,results/historical/raw_v1_original/exp4_quantum_with_costs.csv,copied unchanged
+experiment_code/results/raw_v1_original/pilot_hparams.csv,results/historical/raw_v1_original/pilot_hparams.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/SHA256SUMS.txt,results/historical/raw_v2_frozen/SHA256SUMS.txt,copied unchanged
+experiment_code/results/raw_v2_frozen/exp1_ablation.csv,results/historical/raw_v1_original/exp1_ablation.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/exp1_counts.csv,results/historical/raw_v1_original/exp1_counts.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/exp1_eq9.csv,results/historical/raw_v1_original/exp1_eq9.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/exp1_times.csv,results/historical/raw_v1_original/exp1_times.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/exp2_des.csv,results/historical/raw_v1_original/exp2_des.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/exp2_des_parallel_session_v2.csv,results/historical/raw_v2_frozen/exp2_des_parallel_session_v2.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/exp2_traces.json,results/historical/raw_v1_original/exp2_traces.json,copied unchanged
+experiment_code/results/raw_v2_frozen/exp3_classical.jsonl,results/historical/raw_v1_original/exp3_classical.jsonl,copied unchanged
+experiment_code/results/raw_v2_frozen/exp3_errors.jsonl,results/historical/raw_v1_original/exp3_errors.jsonl,copied unchanged
+experiment_code/results/raw_v2_frozen/exp3_qkm_v2.jsonl,results/historical/raw_v2_frozen/exp3_qkm_v2.jsonl,copied unchanged
+experiment_code/results/raw_v2_frozen/exp3_quantum.jsonl,results/historical/raw_v1_original/exp3_quantum.jsonl,copied unchanged
+experiment_code/results/raw_v2_frozen/exp3_quantum_v2.jsonl,results/historical/raw_v2_frozen/exp3_quantum_v2.jsonl,copied unchanged
+experiment_code/results/raw_v2_frozen/exp4_quantum_with_costs.csv,results/historical/raw_v2_frozen/exp4_quantum_with_costs.csv,copied unchanged
+experiment_code/results/raw_v2_frozen/pilot_hparams.csv,results/historical/raw_v1_original/pilot_hparams.csv,copied unchanged
+experiment_code/run_all_v3.sh,legacy/run_all_v3.sh,copied unchanged
+experiment_code/run_all_v4.sh,legacy/run_all_v4.sh,copied unchanged
+experiment_code/src/hqcml/__init__.py,src/hqcml/__init__.py,copied unchanged
+experiment_code/src/hqcml/analytic.py,src/hqcml/analytic.py,copied unchanged
+experiment_code/src/hqcml/baselines.py,src/hqcml/baselines.py,copied unchanged
+experiment_code/src/hqcml/circuits.py,src/hqcml/circuits.py,copied unchanged
+experiment_code/src/hqcml/data.py,src/hqcml/data.py,copied unchanged
+experiment_code/src/hqcml/des.py,src/hqcml/des.py,copied unchanged
+experiment_code/src/hqcml/kernel.py,src/hqcml/kernel.py,copied unchanged
+experiment_code/src/hqcml/metrics.py,src/hqcml/metrics.py,copied unchanged
+experiment_code/src/hqcml/plotting.py,src/hqcml/plotting.py,"copied, then modified for portability (paths only; see FINAL_GITHUB_READINESS_REPORT.md §B)"
+experiment_code/src/hqcml/simulator.py,src/hqcml/simulator.py,copied unchanged
+experiment_code/src/hqcml/vqc.py,src/hqcml/vqc.py,copied unchanged
+experiment_code/src/hqcml/workload.py,src/hqcml/workload.py,copied unchanged
+experiment_code/tests/test_audit_v4.py,tests/test_audit_v4.py,copied unchanged
+experiment_code/tests/test_core.py,tests/test_core.py,copied unchanged
+experiment_verification_report.md,audit/reports/v4_experiment_verification_report.md,"copied unchanged, renamed"
+fgcs_citation_candidates.md,audit/reports/fgcs_citation_candidates.md,copied unchanged
+fgcs_reviewer_report.md,audit/reports/v4_fgcs_reviewer_report.md,"copied unchanged, renamed"
+fgcs_submission_readiness_report.md,audit/reports/v4_fgcs_submission_readiness_report.md,"copied unchanged, renamed"
+figure_table_inventory.md,audit/reports/v4_figure_table_inventory.md,"copied unchanged, renamed"
+figures/fig03_counts_validation.pdf,manuscript/figures/fig03_counts_validation.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig04_eq11_vs_des.pdf,manuscript/figures/fig04_eq11_vs_des.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig05_eq11_error_attribution.pdf,manuscript/figures/fig05_eq11_error_attribution.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig06_batching_speedup.pdf,manuscript/figures/fig06_batching_speedup.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig07_worker_scaling.pdf,manuscript/figures/fig07_worker_scaling.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig08_strategy_comparison.pdf,manuscript/figures/fig08_strategy_comparison.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig09_quantum_vs_classical.pdf,manuscript/figures/fig09_quantum_vs_classical.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig10_noise_sweeps.pdf,manuscript/figures/fig10_noise_sweeps.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig11_resource_sweeps.pdf,manuscript/figures/fig11_resource_sweeps.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig12_matched_budget.pdf,manuscript/figures/fig12_matched_budget.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig13_rqc_cost.pdf,manuscript/figures/fig13_rqc_cost.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+figures/fig14_psi.pdf,manuscript/figures/fig14_psi.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/assemble.py,manuscript/assemble.py,copied unchanged
+manuscript_build/elsarticle-num.bst,manuscript/elsarticle-num.bst,copied unchanged
+manuscript_build/elsarticle.cls,manuscript/elsarticle.cls,copied unchanged
+manuscript_build/figures/fig03_counts_validation.pdf,manuscript/figures/fig03_counts_validation.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig04_eq11_vs_des.pdf,manuscript/figures/fig04_eq11_vs_des.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig05_eq11_error_attribution.pdf,manuscript/figures/fig05_eq11_error_attribution.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig06_batching_speedup.pdf,manuscript/figures/fig06_batching_speedup.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig07_worker_scaling.pdf,manuscript/figures/fig07_worker_scaling.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig08_strategy_comparison.pdf,manuscript/figures/fig08_strategy_comparison.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig09_quantum_vs_classical.pdf,manuscript/figures/fig09_quantum_vs_classical.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig10_noise_sweeps.pdf,manuscript/figures/fig10_noise_sweeps.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig11_resource_sweeps.pdf,manuscript/figures/fig11_resource_sweeps.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig12_matched_budget.pdf,manuscript/figures/fig12_matched_budget.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig13_rqc_cost.pdf,manuscript/figures/fig13_rqc_cost.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/figures/fig14_psi.pdf,manuscript/figures/fig14_psi.pdf,regenerated by analysis/make_figures_v3.py from unchanged data (PNG pixel-identical; .source.txt now repository-relative; PDF pages render pixel-identically at 100 dpi; PDF bytes differ (CreationDate metadata))
+manuscript_build/log.txt,,not included: run log (contains absolute paths; kept in source project)
+manuscript_build/p0_front.tex,manuscript/p0_front.tex,copied unchanged
+manuscript_build/p1_intro.tex,manuscript/p1_intro.tex,copied unchanged
+manuscript_build/p2_model.tex,manuscript/p2_model.tex,copied unchanged
+manuscript_build/p3_arch.tex,manuscript/p3_arch.tex,copied unchanged
+manuscript_build/p4_method.tex,manuscript/p4_method.tex,copied unchanged
+manuscript_build/p5_results.tex,manuscript/p5_results.tex,copied unchanged
+manuscript_build/p6_discussion.tex,manuscript/p6_discussion.tex,copied unchanged
+manuscript_build/results_macros.tex,manuscript/results_macros.tex,copied unchanged
+manuscript_build/revised_manuscript.bbl,,not included: LaTeX build by-product
+manuscript_build/revised_manuscript.pdf,manuscript/revised_manuscript.pdf,copied unchanged
+manuscript_build/revised_manuscript.tex,manuscript/revised_manuscript.tex,copied unchanged
+manuscript_build/revised_references.bib,manuscript/revised_references.bib,copied unchanged
+manuscript_build/tables/tab_accounting.csv,manuscript/tables/tab_accounting.csv,copied unchanged
+manuscript_build/tables/tab_accounting.tex,manuscript/tables/tab_accounting.tex,copied unchanged
+manuscript_build/tables/tab_counts.csv,manuscript/tables/tab_counts.csv,copied unchanged
+manuscript_build/tables/tab_counts.tex,manuscript/tables/tab_counts.tex,copied unchanged
+manuscript_build/tables/tab_des_key.csv,manuscript/tables/tab_des_key.csv,copied unchanged
+manuscript_build/tables/tab_des_key.tex,manuscript/tables/tab_des_key.tex,copied unchanged
+manuscript_build/tables/tab_matched.csv,manuscript/tables/tab_matched.csv,copied unchanged
+manuscript_build/tables/tab_matched.tex,manuscript/tables/tab_matched.tex,copied unchanged
+manuscript_build/tables/tab_psi.csv,manuscript/tables/tab_psi.csv,copied unchanged
+manuscript_build/tables/tab_psi.tex,manuscript/tables/tab_psi.tex,copied unchanged
+manuscript_build/tables/tab_qc.tex,manuscript/tables/tab_qc.tex,copied unchanged
+manuscript_build/tables/tab_rqc.tex,manuscript/tables/tab_rqc.tex,copied unchanged
+manuscript_build/tables/tab_sens.csv,manuscript/tables/tab_sens.csv,copied unchanged
+manuscript_build/tables/tab_sens.tex,manuscript/tables/tab_sens.tex,copied unchanged
+manuscript_build/tables/tab_timeerr.csv,manuscript/tables/tab_timeerr.csv,copied unchanged
+manuscript_build/tables/tab_timeerr.tex,manuscript/tables/tab_timeerr.tex,copied unchanged
+modification_tracking_sheet.csv,audit/reports/v4_modification_tracking_sheet.csv,"copied unchanged, renamed"
+modification_tracking_sheet.xlsx,,not included: duplicate of modification_tracking_sheet.csv
+project_inventory.md,audit/reports/v4_project_inventory.md,"copied unchanged, renamed"
+quantum_reviewer_report.md,audit/reports/v4_quantum_reviewer_report.md,"copied unchanged, renamed"
+result_traceability_matrix.csv,audit/traceability/result_traceability_matrix.csv,superseded: rebuilt by audit/scripts/a06 with the release status vocabulary (same 359 rows); the v4 file remains in the source project
+result_traceability_report.md,audit/reports/v4_result_traceability_report.md,"copied unchanged, renamed"
+results_macros.tex,manuscript/results_macros.tex,copied unchanged
+results_traceability.csv,audit/traceability/results_traceability.csv,regenerated by analysis/numbers_registry_v4.py (same values; source paths now repository-relative)
+revised_manuscript.pdf,manuscript/revised_manuscript.pdf,copied unchanged
+revised_manuscript.tex,manuscript/revised_manuscript.tex,copied unchanged
+revised_references.bib,manuscript/revised_references.bib,copied unchanged
+statistical_verification_report.md,audit/reports/v4_statistical_verification_report.md,"copied unchanged, renamed"
+systems_reviewer_report.md,audit/reports/v4_systems_reviewer_report.md,"copied unchanged, renamed"
+tables/tab_accounting.csv,manuscript/tables/tab_accounting.csv,copied unchanged
+tables/tab_accounting.tex,manuscript/tables/tab_accounting.tex,copied unchanged
+tables/tab_counts.csv,manuscript/tables/tab_counts.csv,copied unchanged
+tables/tab_counts.tex,manuscript/tables/tab_counts.tex,copied unchanged
+tables/tab_des_key.csv,manuscript/tables/tab_des_key.csv,copied unchanged
+tables/tab_des_key.tex,manuscript/tables/tab_des_key.tex,copied unchanged
+tables/tab_matched.csv,manuscript/tables/tab_matched.csv,copied unchanged
+tables/tab_matched.tex,manuscript/tables/tab_matched.tex,copied unchanged
+tables/tab_psi.csv,manuscript/tables/tab_psi.csv,copied unchanged
+tables/tab_psi.tex,manuscript/tables/tab_psi.tex,copied unchanged
+tables/tab_qc.tex,manuscript/tables/tab_qc.tex,copied unchanged
+tables/tab_rqc.tex,manuscript/tables/tab_rqc.tex,copied unchanged
+tables/tab_sens.csv,manuscript/tables/tab_sens.csv,copied unchanged
+tables/tab_sens.tex,manuscript/tables/tab_sens.tex,copied unchanged
+tables/tab_timeerr.csv,manuscript/tables/tab_timeerr.csv,copied unchanged
+tables/tab_timeerr.tex,manuscript/tables/tab_timeerr.tex,copied unchanged
+technical_audit_report.md,audit/reports/v4_technical_audit_report.md,"copied unchanged, renamed"
+unresolved_issues.md,audit/reports/v4_unresolved_issues.md,"copied unchanged, renamed"

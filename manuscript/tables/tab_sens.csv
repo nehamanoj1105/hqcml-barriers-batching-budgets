@@ -1,0 +1,7 @@
+id,conclusion,cells,holds
+C1,Batching faster than individual submission,all cells,72/72
+C2,Session faster than batching,queue $>0$,36/36
+C3,Async + session strictly fastest,all cells,33/72
+C3b,Async + session fastest or within 1\%,all cells,71/72
+C4,SPSA: async without session slower than session,"SPSA, queue $>0$",8/12
+C5,"Worker scaling order kernel, PS $>$ SPSA ($W=8$)",all $t_{\mathrm{load}}\times$latency,12/12

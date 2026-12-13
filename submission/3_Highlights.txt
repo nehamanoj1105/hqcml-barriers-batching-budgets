@@ -1,0 +1,7 @@
+Highlights
+
+- Optimiser circuit structure is linked to execution and resource cost
+- Circuits per barrier decide when batching, sessions and workers pay off
+- Batching won in all 72 grid cells; best SPSA strategy varied with latency
+- Omitting per-circuit load time biases time models (26% error at 10 ms)
+- Inference dominates kernel cost; no simulated model beat tuned classical

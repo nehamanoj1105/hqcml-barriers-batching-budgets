@@ -1,0 +1,3 @@
+results/processed/exp2_key_comparison_summary_v2.csv
+results/raw/exp2_des.csv
+results/raw/exp2_des_parallel_session_v2.csv

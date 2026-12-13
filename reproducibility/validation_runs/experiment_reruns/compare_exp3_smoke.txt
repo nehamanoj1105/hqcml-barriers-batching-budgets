@@ -1,0 +1,10 @@
+run_all.sh exp3-smoke (experiments/exp3_ml.py smoke; 5 tasks), 2026-12-11, 9 s wall time.
+Compared with the supplied production rows, matched on
+  quantum:   dataset, model, condition, seed, checkpoint, final, n, L, S, p2, r   (keys unique in production)
+  classical: dataset, seed, features, model, cand, n                           (keys unique in production)
+Deterministic columns compared: val_acc, test_acc, circuits, shots, iterations_executed (quantum);
+val_acc, test_acc, selected (classical).
+Result:
+  quantum   20/20 rows identical (qkm 1 final; vqc_ps 6 checkpoint + 1 final; vqc_spsa 5 + 1; vqc_cobyla 5 + 1)
+            against results/raw/exp3_quantum_v3.jsonl
+  classical 32/32 rows identical against results/raw/exp3_classical.jsonl

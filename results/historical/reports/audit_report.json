@@ -1,0 +1,78 @@
+{
+ "reexecution": {
+  "exp1_sample_identical": true,
+  "exp2_key_rows_identical": true,
+  "exp3_sample_identical": true,
+  "exp3_diffs": []
+ },
+ "recompute": {
+  "exp3_base_means_match": true,
+  "exp3_base_seed_counts": {
+   "digits/qkm": 20,
+   "digits/vqc_cobyla": 20,
+   "digits/vqc_ps": 20,
+   "digits/vqc_spsa": 20,
+   "wbcd/qkm": 20,
+   "wbcd/vqc_cobyla": 20,
+   "wbcd/vqc_ps": 20,
+   "wbcd/vqc_spsa": 20,
+   "wine/qkm": 20,
+   "wine/vqc_cobyla": 20,
+   "wine/vqc_ps": 20,
+   "wine/vqc_spsa": 20
+  },
+  "exp1_eq8_aposteriori_max_abs_err": 0,
+  "exp1_eq8_apriori_exact_ps_spsa_kernel": true,
+  "exp1_mape_by_tsub": {
+   "0.01": 25.657,
+   "0.05": 14.389,
+   "0.1": 9.523,
+   "0.5": 3.933
+  },
+  "exp1_eq11_underestimates_all_cells": true,
+  "rqc_cells": 480,
+  "rqc_all_below_1": true,
+  "rqc_log10_min_max": [
+   -6.12361491041332,
+   -0.23287370286647766
+  ],
+  "psi_pairs": 93,
+  "psi_undefined": 9,
+  "psi_reportable": 84,
+  "psi_reportable_ci_excludes_0": 33,
+  "psi_reportable_sigma_gt_abs": 43,
+  "exp4_min_ps_config_shots": 337920,
+  "exp3_factor_tests": 162,
+  "exp3_factor_sig_wilcoxon_holm": 0,
+  "exp3_factor_sig_t_holm": 9,
+  "exp4_tests": 30,
+  "exp4_sig_holm": 0,
+  "exp4_min_p_holm": 0.05859375,
+  "exp3_any_quantum_mean_above_valbest_classical": false
+ },
+ "figures": {
+  "fig01_eq11_vs_des": true,
+  "fig02_eq11_error_attribution": true,
+  "fig03_batching_speedup": true,
+  "fig04_worker_scaling": true,
+  "fig05_strategy_comparison": true,
+  "fig06_noise_sweeps": true,
+  "fig07_resource_sweeps": true,
+  "fig08_quantum_vs_classical": true,
+  "fig09_matched_budget": true,
+  "fig10_indicators": true
+ },
+ "raw_sha256": {
+  "exp1_ablation.csv": "e21e368ef8496132",
+  "exp1_counts.csv": "14d7fe718162f3e2",
+  "exp1_eq9.csv": "6bb44f3b99a225f4",
+  "exp1_times.csv": "a2c78820db1b00c0",
+  "exp2_des.csv": "a0448253635760b3",
+  "exp2_traces.json": "0d982fbe4b7f2feb",
+  "exp3_classical.jsonl": "93860271fa7073a9",
+  "exp3_errors.jsonl": "e3b0c44298fc1c14",
+  "exp3_quantum.jsonl": "0c7b032e34c1162e",
+  "exp4_quantum_with_costs.csv": "6a1e9e3334d10fd7",
+  "pilot_hparams.csv": "cbff8266dfdcdae7"
+ }
+}

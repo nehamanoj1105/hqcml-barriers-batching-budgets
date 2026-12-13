@@ -1,0 +1,6 @@
+exp1_validation rc=0 secs=105
+pilot rc=0 secs=71
+exp3_qkm_rerun rc=0 secs=584
+exp3_qkm_timing_v3 rc=0 secs=587
+exp3_symtune_v3 rc=0 secs=845
+ALLDONE

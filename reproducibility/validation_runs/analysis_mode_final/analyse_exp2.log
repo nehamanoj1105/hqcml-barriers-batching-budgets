@@ -1,0 +1,158 @@
+Speed-up of blocking batched over individual (queue 0):
+ b                  1     4     8      16     32     64
+workflow latency                                      
+cobyla   0.01     1.0  2.55  3.45   4.18   4.67   4.67
+         0.05     1.0  3.52  6.09   9.60  13.47  13.47
+         0.10     1.0  3.74  6.89  11.93  18.80  18.80
+         0.50     1.0  3.94  7.73  14.95  28.04  28.04
+         1.00     1.0  3.96  7.85  15.45  29.91  29.91
+kernel   0.01     1.0  2.68  3.73   4.64   5.28   5.67
+         0.05     1.0  3.59  6.33  10.22  14.77  18.98
+         0.10     1.0  3.78  7.04  12.40  20.05  28.93
+         0.50     1.0  3.95  7.77  15.07  28.48  51.10
+         1.00     1.0  3.97  7.88  15.50  30.09  56.61
+ps       0.01     1.0  2.60  3.55   4.34   4.86   5.18
+         0.05     1.0  3.55  6.18   9.82  13.74  17.18
+         0.10     1.0  3.75  6.95  12.11  18.88  26.26
+         0.50     1.0  3.94  7.75  15.00  27.39  46.79
+         1.00     1.0  3.97  7.87  15.47  29.06  51.98
+spsa     0.01     1.0  2.55  3.45   4.18   4.67   4.67
+         0.05     1.0  3.52  6.09   9.60  13.47  13.47
+         0.10     1.0  3.74  6.89  11.93  18.80  18.80
+         0.50     1.0  3.94  7.73  14.95  28.04  28.04
+         1.00     1.0  3.96  7.85  15.45  29.91  29.91
+
+Worker speed-up (async, queue 0), b=16:
+ workers             1     2     4     8
+workflow latency                       
+cobyla   0.01     1.0  1.65  1.65  1.65
+         0.05     1.0  1.29  1.29  1.29
+         0.10     1.0  1.14  1.14  1.14
+         0.50     1.0  1.01  1.01  1.01
+         1.00     1.0  1.00  1.00  1.00
+kernel   0.01     1.0  2.00  3.97  7.90
+         0.05     1.0  1.99  3.93  7.69
+         0.10     1.0  1.98  3.87  7.46
+         0.50     1.0  1.91  3.51  6.03
+         1.00     1.0  1.84  3.17  4.94
+ps       0.01     1.0  1.92  3.54  6.12
+         0.05     1.0  1.85  3.23  5.15
+         0.10     1.0  1.79  2.94  4.36
+         0.50     1.0  1.48  1.91  1.99
+         1.00     1.0  1.30  1.36  1.36
+spsa     0.01     1.0  1.65  1.65  1.65
+         0.05     1.0  1.29  1.29  1.29
+         0.10     1.0  1.14  1.14  1.14
+         0.50     1.0  1.01  1.01  1.01
+         1.00     1.0  1.00  1.00  1.00
+
+Worker speed-up (async, queue 0), b=1:
+ workers             1     2     4     8
+workflow latency                       
+cobyla   0.01     1.0  1.67  2.51  3.30
+         0.05     1.0  1.34  1.46  1.47
+         0.10     1.0  1.10  1.10  1.10
+         0.50     1.0  1.00  1.00  1.00
+         1.00     1.0  1.00  1.00  1.00
+kernel   0.01     1.0  2.00  3.98  7.92
+         0.05     1.0  1.99  3.93  7.70
+         0.10     1.0  1.98  3.87  7.44
+         0.50     1.0  1.90  3.47  5.89
+         1.00     1.0  1.82  3.10  4.74
+ps       0.01     1.0  1.97  3.82  7.21
+         0.05     1.0  1.89  3.41  5.68
+         0.10     1.0  1.81  3.03  4.57
+         0.50     1.0  1.46  1.73  1.73
+         1.00     1.0  1.19  1.19  1.19
+spsa     0.01     1.0  1.67  2.51  3.30
+         0.05     1.0  1.34  1.46  1.47
+         0.10     1.0  1.10  1.10  1.10
+         0.50     1.0  1.00  1.00  1.00
+         1.00     1.0  1.00  1.00  1.00
+
+Session speed-up (b=16), latency 100 ms:
+ queue     0.0   0.1   0.5   1.0
+workflow                       
+cobyla    1.0  1.72  4.54  7.96
+kernel    1.0  1.77  4.82  8.58
+ps        1.0  1.74  4.69  8.37
+spsa      1.0  1.72  4.54  7.96
+
+Overhead share:
+    workflow    strategy  latency  overhead_share  exec_share
+0    cobyla     batched     0.01           0.212       0.735
+1    cobyla     batched     0.05           0.574       0.398
+2    cobyla     batched     0.10           0.729       0.253
+3    cobyla     batched     0.50           0.931       0.065
+4    cobyla     batched     1.00           0.964       0.033
+5    cobyla  individual     0.01           0.811       0.176
+6    cobyla  individual     0.05           0.956       0.041
+7    cobyla  individual     0.10           0.977       0.021
+8    cobyla  individual     0.50           0.995       0.004
+9    cobyla  individual     1.00           0.998       0.002
+10   kernel     batched     0.01           0.243       0.756
+11   kernel     batched     0.05           0.617       0.383
+12   kernel     batched     0.10           0.763       0.237
+13   kernel     batched     0.50           0.941       0.058
+14   kernel     batched     1.00           0.970       0.030
+15   kernel  individual     0.01           0.837       0.163
+16   kernel  individual     0.05           0.962       0.038
+17   kernel  individual     0.10           0.981       0.019
+18   kernel  individual     0.50           0.996       0.004
+19   kernel  individual     1.00           0.998       0.002
+20       ps     batched     0.01           0.223       0.774
+21       ps     batched     0.05           0.589       0.409
+22       ps     batched     0.10           0.742       0.257
+23       ps     batched     0.50           0.935       0.065
+24       ps     batched     1.00           0.966       0.034
+25       ps  individual     0.01           0.821       0.178
+26       ps  individual     0.05           0.958       0.042
+27       ps  individual     0.10           0.979       0.021
+28       ps  individual     0.50           0.996       0.004
+29       ps  individual     1.00           0.998       0.002
+30     spsa     batched     0.01           0.212       0.735
+31     spsa     batched     0.05           0.574       0.398
+32     spsa     batched     0.10           0.729       0.253
+33     spsa     batched     0.50           0.931       0.065
+34     spsa     batched     1.00           0.964       0.033
+35     spsa  individual     0.01           0.811       0.176
+36     spsa  individual     0.05           0.956       0.041
+37     spsa  individual     0.10           0.977       0.021
+38     spsa  individual     0.50           0.995       0.004
+39     spsa  individual     1.00           0.998       0.002
+
+Key comparison (20 seeds):
+    workflow    strategy   n       mean      sd      ci_lo      ci_hi
+0        ps  individual  20  15877.419  86.662  15836.860  15917.978
+1        ps     batched  20   1047.825  22.734   1037.185   1058.465
+2        ps     session  20    223.115   1.056    222.621    223.609
+3        ps    parallel  20    108.705   4.208    106.736    110.674
+4      spsa  individual  20   1928.103  27.310   1915.321   1940.885
+5      spsa     batched  20    124.541   8.436    120.593    128.489
+6      spsa     session  20     28.077   0.563     27.814     28.341
+7      spsa    parallel  20     86.478   6.726     83.330     89.626
+8    cobyla  individual  20   1928.103  27.310   1915.321   1940.885
+9    cobyla     batched  20    124.541   8.436    120.593    128.489
+10   cobyla     session  20     28.077   0.563     27.814     28.341
+11   cobyla    parallel  20     86.478   6.726     83.330     89.626
+12   kernel  individual  20   4298.927  52.207   4274.493   4323.360
+13   kernel     batched  20    284.283  11.404    278.946    289.620
+14   kernel     session  20     59.309   0.677     58.992     59.626
+15   kernel    parallel  20      3.793   0.387      3.612      3.974 
+    workflow         A           B     mean_A      mean_B  ratio_B_over_A  p_mwu  rank_biserial_A_faster   cohen_d  p_holm
+0        ps   batched  individual  1047.8254  15877.4192         15.1527    0.0                     1.0  234.0795     0.0
+1        ps   session     batched   223.1147   1047.8254          4.6964    0.0                     1.0   51.2470     0.0
+2        ps  parallel     session   108.7049    223.1147          2.0525    0.0                     1.0   37.2973     0.0
+3        ps  parallel     batched   108.7049   1047.8254          9.6392    0.0                     1.0   57.4436     0.0
+4      spsa   batched  individual   124.5408   1928.1031         15.4817    0.0                     1.0   89.2343     0.0
+5      spsa   session     batched    28.0771    124.5408          4.4357    0.0                     1.0   16.1363     0.0
+6      spsa  parallel     session    86.4778     28.0771          0.3247    0.0                    -1.0  -12.2370     0.0
+7      spsa  parallel     batched    86.4778    124.5408          1.4401    0.0                     1.0    4.9895     0.0
+8    cobyla   batched  individual   124.5408   1928.1031         15.4817    0.0                     1.0   89.2343     0.0
+9    cobyla   session     batched    28.0771    124.5408          4.4357    0.0                     1.0   16.1363     0.0
+10   cobyla  parallel     session    86.4778     28.0771          0.3247    0.0                    -1.0  -12.2370     0.0
+11   cobyla  parallel     batched    86.4778    124.5408          1.4401    0.0                     1.0    4.9895     0.0
+12   kernel   batched  individual   284.2828   4298.9268         15.1220    0.0                     1.0  106.2467     0.0
+13   kernel   session     batched    59.3088    284.2828          4.7933    0.0                     1.0   27.8503     0.0
+14   kernel  parallel     session     3.7929     59.3088         15.6368    0.0                     1.0  100.6409     0.0
+15   kernel  parallel     batched     3.7929    284.2828         74.9512    0.0                     1.0   34.7639     0.0

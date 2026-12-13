@@ -1,0 +1,2 @@
+/home/claude/work/hqcml_revision/experiment_code/experiments/../results/processed/exp4_matched_budget_curves.csv
+/home/claude/work/hqcml_revision/experiment_code/experiments/../results/raw/exp4_quantum_with_costs.csv

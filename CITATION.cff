@@ -1,0 +1,45 @@
+# AUTHOR REVIEW REQUIRED before publication:
+#  - name split (given/family) below is a placeholder; confirm the preferred form for each author
+#  - add ORCID iDs if desired (none are recorded in the project; none invented here)
+#  - add a DOI only after a Zenodo archive exists
+#  - add a `license:` field only after the authors choose a licence (see LICENSE)
+# Affiliations are copied from the manuscript front matter (manuscript/p0_front.tex).
+cff-version: 1.2.0
+message: >-
+  If you use this software or data, please cite the associated manuscript (in preparation,
+  not yet published) and this repository. Citation details will be updated on publication.
+type: software
+title: >-
+  HQCML: resource-aware execution and evaluation of hybrid quantum-classical machine learning
+  (code, data and analysis)
+version: 0.4.0
+repository-code: https://github.com/nehamanoj1105/hqcml-barriers-batching-budgets
+authors:
+  - given-names: Neha
+    family-names: Manoj
+    affiliation: Center for Cyber Security Systems and Networks, Amrita Vishwa Vidyapeetham, Amritapuri, Kerala, India
+  - given-names: Thushara
+    family-names: A
+    affiliation: Department of Computer Science and Engineering, TKM College of Engineering, Kollam, Kerala, India
+keywords:
+  - hybrid quantum-classical machine learning
+  - variational quantum classifier
+  - quantum kernel
+  - discrete-event simulation
+  - resource-aware evaluation
+abstract: >-
+  Code, recorded outputs and analysis pipeline for a workload-to-execution-to-resource-evaluation
+  framework for hybrid quantum-classical machine learning, evaluated with an exact NumPy circuit
+  simulator and a discrete-event model under stated assumptions. No quantum hardware is used and no
+  quantum advantage is claimed.
+preferred-citation:
+  type: unpublished
+  title: >-
+    Barriers, batching and budgets: workload-aware execution and evaluation of hybrid
+    quantum-classical machine learning
+  authors:
+    - given-names: Neha
+      family-names: Manoj
+    - given-names: Thushara
+      family-names: A
+  notes: Manuscript in preparation for Future Generation Computer Systems; not yet submitted or accepted.

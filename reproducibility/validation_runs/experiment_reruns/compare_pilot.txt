@@ -1,0 +1,2 @@
+EQUIVALENT results/raw/pilot_hparams.csv: all 7 deterministic columns identical after row alignment (same row order); host-measured columns ['host_seconds'] differ as expected (median ratio of host_seconds: 1.004)
+16/17 compared files byte-identical, 1 equivalent, 0 different (experiments)

@@ -1,0 +1,16 @@
+# Conda environment equivalent to requirements.txt (pip-installed pins; conda only supplies Python).
+# Tested: the pip pins below. This conda file itself has not been resolved in a conda installation.
+name: hqcml
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - numpy==2.5.3
+      - scipy==1.18.1
+      - scikit-learn==1.9.1
+      - pandas==3.0.5
+      - matplotlib==3.11.2
+      - pytest==9.1.1
+      - -e .

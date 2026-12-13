@@ -1,0 +1,16 @@
+\begin{tabular}{llll}
+\toprule
+ID & Baseline conclusion & Cells tested & Holds \\
+\midrule
+C1 & Batching faster than individual submission & all cells & 72/72 \\
+C2 & Session faster than batching & queue $>0$ & 36/36 \\
+C3 & Async + session strictly fastest & all cells & 33/72 \\
+C3b & Async + session fastest or within 1\% & all cells & 71/72 \\
+C4 & SPSA: async without session slower than session & SPSA, queue $>0$ & 8/12 \\
+C5 & Worker scaling order kernel, PS $>$ SPSA ($W=8$) & all $t_{\mathrm{load}}\times$latency & 12/12 \\
+\midrule
+M1 & MAPE (\%) of Eq.~\eqref{eq:tbatch}, latency 10\,ms & $t_{\mathrm{load}}=0, 0.1, 0.5, 2$\,ms & 0.3, 4.3, 18.1, 46.8 \\
+M2 & MAPE (\%) of Eq.~\eqref{eq:tbatch}, latency 1\,s & $t_{\mathrm{load}}=0, 0.1, 0.5, 2$\,ms & 1.0, 1.0, 1.3, 3.2 \\
+M3 & Maximum MAPE (\%) of Eq.~\eqref{eq:tbatchext} & all cells & 1.7 \\
+\bottomrule
+\end{tabular}

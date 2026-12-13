@@ -1,0 +1,7 @@
+workflow,points,exact_apriori,exact_post,mape,maxe
+Parameter shift (E1),432,432,432,0.0,0.0
+SPSA (E1),432,432,432,0.0,0.0
+COBYLA (E1),432,351,432,10.24074074074074,80.0
+QKM training Gram (E3),420,420,420,0.0,0.0
+QKM validation + test inference (E3),420,420,420,0.0,0.0
+QKM training + test inference (E1),16,16,16,0.0,0.0

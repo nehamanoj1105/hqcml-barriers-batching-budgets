@@ -1,0 +1,11 @@
+{
+ "symtune_reproduction_rows": 180,
+ "symtune_reproduces_v2_test_acc": false,
+ "symtune_reproduces_v2_circuits": true,
+ "qkm_rerun_rows": 420,
+ "qkm_rerun_matched": 420,
+ "qkm_rerun_test_acc_identical": true,
+ "qkm_rerun_val_acc_identical": true,
+ "qkm_rerun_counts_identical": true,
+ "qkm_v2_hosttime_val_share_median": 0.5741588035722998
+}

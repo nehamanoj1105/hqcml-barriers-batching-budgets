@@ -1,0 +1,4 @@
+dataset,config,n_seeds
+digits,vqc_cobyla|L1|it75,3
+wbcd,vqc_cobyla|L1|it75,5
+wine,vqc_cobyla|L1|it75,6

@@ -1,0 +1,20 @@
+NO LICENCE HAS BEEN GRANTED YET - AUTHOR DECISION REQUIRED
+
+Copyright (c) the authors (Neha Manoj, Thushara A). All rights reserved until a licence is chosen.
+
+This file is a placeholder. The authors have not yet chosen a licence for this repository. Until
+they replace this file with a licence text, no permission to use, copy, modify or redistribute
+the contents is granted.
+
+For the authors (delete this section when deciding):
+  * The code (src/, experiments/, analysis/, audit/scripts/, reproducibility/, tests/) and the
+    data/results (results/, manuscript/ figures and tables) may be licensed separately.
+  * Common choices are a permissive software licence (e.g. MIT or Apache-2.0) for the code and
+    CC-BY-4.0 for the recorded results. This is a suggestion only; check institutional
+    (Amrita Vishwa Vidyapeetham, TKM College of Engineering) and funder requirements first.
+  * The manuscript text (manuscript/*.tex, revised_manuscript.pdf) is subject to the journal's
+    copyright/licensing terms after acceptance; decide whether it should be in the public
+    repository at all (see FINAL_GITHUB_READINESS_REPORT.md, section H).
+  * The datasets are not redistributed; they are loaded from scikit-learn (see data/README.md).
+  * After choosing: replace this file, add `license = ...` to pyproject.toml and `license:` to
+    CITATION.cff.

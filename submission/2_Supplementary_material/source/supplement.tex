@@ -1,0 +1,191 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,multirow,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\RQC}{R_{\mathrm{QC}}}
+\newcommand{\PsiR}{\hat{\Psi}_{R}}
+\newcommand{\tload}{t_{\mathrm{load}}}
+\newcommand{\tlat}{t_{\mathrm{lat}}}
+\newcommand{\tsub}{t_{\mathrm{sub}}}
+\newcommand{\tshot}{t_{\mathrm{shot}}}
+\newcommand{\tcl}{t_{\mathrm{cl}}}
+\newcommand{\Nit}{N_{\mathrm{it}}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\graphicspath{{figs/}}
+\title{Supplementary Material for\\ ``Barriers, batching and budgets: workload-aware execution and evaluation of hybrid quantum--classical machine learning''}
+\author{Neha Manoj and Thushara A}
+\date{}
+\begin{document}
+\maketitle
+\noindent Equation, section and reference numbers without the prefix ``S'' refer to the main article.
+
+\section{Notation}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Notation used in the resource and time model. All times are in seconds.}\label{stab:notation}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$n$, $L$, $P$ & Qubits; ansatz layers; trainable parameters ($P=2nL$ here)\\
+$I$ & Optimiser iterations (barriers); for COBYLA, the number of objective evaluations\\
+$B$, $M$ & Mini-batch size; measurement settings per cost evaluation\\
+$N_\nabla$, $N_{\mathrm{fwd}}$ & Gradient circuits and unshifted forward circuits per data point and setting\\
+$\Nit$ & Circuits per synchronisation barrier\\
+$N_{\mathrm{circ}}$, $N_{\mathrm{shot}}$ & Training circuits and training shots\\
+$S$ & Shots per circuit\\
+$N$, $N_{\mathrm{eval}}$ & Kernel training points; points evaluated at inference\\
+$b$ & Circuits per submitted job (batch size)\\
+$\tshot$ & Time for one shot (reset, gates, readout)\\
+$\tload$ & Per-circuit overhead within a job (loading, parameter binding)\\
+$\tsub$ & Per-job overhead (network round trip and queueing)\\
+$\tlat$, $q$ & Mean round-trip latency per job; mean queueing delay per job\\
+$\tcl$ & Classical processing per barrier\\
+$W$ & Number of identical QPU workers\\
+$C$, $C_0$ & A cost measure; a cost budget\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Simulator verification, pipeline stages and audit}
+
+\paragraph{Unit tests} The simulator was checked with 44 unit tests. These confirm that the state-vector and density-matrix back-ends agree in the absence of noise; that the two-qubit depolarising channel matches an explicit sum over the 15 non-identity Pauli operators (to $10^{-12}$), preserves trace and positivity and reaches the fully mixed state in the limit; that the global-depolarising relation $\langle O\rangle_{\mathrm{noisy}}=F\langle O\rangle_{\mathrm{ideal}}$ holds for a traceless observable at $n=2$; that readout error rescales $\langle Z\rangle$ by $1-2r$; that the shot variance is $(1-\langle Z\rangle^2)/S$; that parameter-shift gradients agree with finite differences, with and without noise; and that kernel values agree with state-vector overlaps. Tests added after an independent audit cover optimiser counting, leakage-free preprocessing, selection without test data, bounded intervals and the DES load-time term. The simulator agrees with an independently built full $2^n\times2^n$ unitary reference to better than $10^{-15}$ in expectation values.
+
+\paragraph{Pipeline stages} (1) \emph{Workload generation}: $2P+1$ circuits per data point for parameter shift with a mean-squared-error loss, two perturbed evaluations per data point for SPSA, one evaluation on a fixed mini-batch for COBYLA, every pairwise kernel circuit for the QKM. (2) \emph{Circuit generation} through an instrumented executor that counts circuits and shots and logs circuits per barrier (the workload trace). (3) \emph{Optimiser interaction}: the optimiser moves on only after every circuit of the barrier has returned. (4) \emph{Submission}: blocking or asynchronous. (5) \emph{Batch formation}: jobs of at most $b$ circuits; a batch never spans two barriers. (6) \emph{Queue management}: background queueing delay (once per run in a session), then FIFO allocation to $W$ identical workers. (7) \emph{Quantum execution}: a job of $n_c$ circuits occupies a worker for $n_c(S\tshot+\tload)$. (8) \emph{Result collection} after the downlink half of the latency. (9) \emph{Classical update} of duration $\tcl$. (10) \emph{End-to-end measurement}, split into latency, queueing, execution and classical time. The DES uses a per-shot time averaged over the $M$ measurement settings, which differs from the analytical per-shot time by at most 0.79\%.
+
+\paragraph{Re-execution audit} A sample-based audit re-ran selected cases of Experiments 1--3: four optimiser configurations of E1, 40 rows of the E2 key comparison, and, from E3, six VQC runs, three QKM runs and one seed of the classical baselines. Stored values were reproduced exactly (the QKM to $10^{-12}$). Experiments 4 and 5 were re-run completely with bit-identical outputs. All 420 kernel runs of E3 were executed again with training, validation and test timed separately; accuracies, selected regularisation and circuit counts were unchanged. The symmetric-tuning runs re-executed the pilot VQC setting for 180 runs; parameters and circuit counts were identical, and test accuracies differed only by finite-shot evaluation noise because the original runs also evaluated intermediate checkpoints and so used a different part of the random stream. An independent verification script recomputes counts, time-model errors, paired tests, data splits and selection procedures from the raw files, and a further independently written recomputation of 196 registered result values (roughly three quarters of the numbers cited and every number in the abstract) found no discrepancy. This audit falls short of a complete independent reproduction of the study.
+
+\section{Supplementary tables}
+
+\input{sup_axes.tex}
+\input{sup_exps.tex}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Counts are exact except for COBYLA. Agreement between analytical and instrumented circuit counts. Rows 1--4: training circuits (Eq.~(1); for the QKM, $N(N-1)/2$). Row 5: kernel validation and test inference ($N(N_{\mathrm{val}}+N_{\mathrm{test}})$). Row 6: kernel check of E1, where training and test inference were counted together. ``A priori'' uses the nominal iterations or evaluation budget; ``executed $I$'' uses the iterations or evaluations performed. Shot counts agree identically since $N_{\mathrm{shot}}=SN_{\mathrm{circ}}$.}\label{stab:counts}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Workload (experiment) & Runs & Exact, & Exact, & MAPE a & Max.\\
+ & & a priori & executed $I$ & priori (\%) & error (\%)\\
+\midrule
+Parameter shift (E1) & 432 & 432 & 432 & 0.0 & 0\\
+SPSA (E1) & 432 & 432 & 432 & 0.0 & 0\\
+COBYLA (E1) & 432 & 351 & 432 & 10.2 & 80\\
+QKM training Gram (E3) & 420 & 420 & 420 & 0.0 & 0\\
+QKM validation + test inference (E3) & 420 & 420 & 420 & 0.0 & 0\\
+QKM training + test inference (E1) & 16 & 16 & 16 & 0.0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The cost definition sets $\RQC$. Distribution of $\log_{10}\RQC$ by quantum cost definition (96 cells each: 3 datasets $\times$ 4 quantum $\times$ 4 classical models $\times$ 2 classical cost definitions).}\label{stab:rqc}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Quantum cost $C_Q$ & Median & Range of & Median & Median\\
+ & $\log_{10}\RQC$ & $\log_{10}\RQC$ & $\log_{10}(C_Q/C_C)$ & $A_Q/A_C$\\
+\midrule
+QPU execution (simulated) & $-2.97$ & $-4.81$ to $-1.19$ & 2.94 & 0.954\\
+End-to-end, 10\,ms (modelled) & $-3.14$ & $-4.99$ to $-1.36$ & 3.11 & 0.954\\
+End-to-end, 100\,ms (modelled) & $-3.47$ & $-5.32$ to $-1.69$ & 3.44 & 0.954\\
+End-to-end, 1\,s (modelled) & $-4.27$ & $-6.12$ to $-2.49$ & 4.24 & 0.954\\
+Host simulation time (measured) & $-2.03$ & $-3.90$ to $-0.23$ & 2.00 & 0.954\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Most elasticities are not resolved. Scaling-elasticity estimates by path, pooled over 3 datasets and 4 quantum models (10 seeds; training shots as cost). ``Meet (a)--(c)'': reporting conditions of Section~3.3; CI: paired bootstrap 95\% interval; $\sigma_{\mathrm{cov}}$: covariance-aware uncertainty; ``Resolved'': CI excludes 0 and $|\PsiR|>2\sigma_{\mathrm{cov}}$.}\label{stab:elasticity}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Scaling path & Pairs & Undefined & Meet (a)--(c) & CI excl.\ 0 & $|\PsiR|>2\sigma_{\mathrm{cov}}$ & Resolved & Range of $\PsiR$\\
+\midrule
+Shots $S$ (128$\to$1024) & 36 & 0 & 36 & 7 & 5 & 5 & $-0.32$ to 0.85\\
+Depth $L$ (1$\to$3) & 18 & 9 & 9 & 7 & 7 & 7 & $-0.09$ to 5.34\\
+Training length & 39 & 0 & 39 & 17 & 16 & 16 & $-0.96$ to 1.08\\
+All & 93 & 9 & 84 & 31 & 28 & 28 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small
+\begin{longtable}{@{}p{2.4cm}p{6.0cm}p{6.4cm}@{}}
+\caption{What could be wrong. Threats to validity and how they were addressed.}\label{stab:threats}\\
+\toprule
+Type & Threat & Mitigation or status\\
+\midrule
+\endfirsthead
+\toprule
+Type & Threat & Mitigation or status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Construct & No QPU execution; every quantum execution time is modelled & Each time is labelled with its provenance; only relative effects are interpreted\\
+Construct & Timings are assumed ($t_{1q}$, reset, readout, $\tload$, $\tcl$); only $t_{2q}$ comes from a device snapshot & Main Table~2; sensitivity analysis over $\tload$, latency and queueing shows the batching and session conclusions are stable, while the preferred SPSA strategy and closed-form errors are not\\
+Construct & Simple noise model: local two-qubit depolarising noise and symmetric readout error; no coherent, single-qubit, crosstalk or drift errors & Stated; noise sweeps interpreted only for this model\\
+Construct & Kernel Gram diagonal fixed to 1 under noise; kernel training limited to 120 stratified points & Stated as approximations (Section~3.1)\\
+Construct & Matched-budget curves count training cost only & Inference counted separately and reported\\
+Internal & Asymmetric tuning in the main runs (quantum settings fixed in a pilot on one dataset; classical models tuned per seed and dataset) & Symmetric-tuning rerun (4 candidates per optimiser, per-seed validation selection, SPSA grid extended past the pilot edge); candidate grids remain the authors' choice\\
+Internal & Kernel trained on at most 120 points while classical baselines use the full training split & Favours the classical model on WBCD and Digits (equal on Wine); stated\\
+Internal & Evaluation noise: a VQC's test accuracy is itself estimated with finite shots & Quantified (mean $|\Delta|=0.015$ between two evaluations of identical parameters); comparisons use 10--20 seeds\\
+Internal & Code, experiments and analysis written with AI assistance & Unit tests, independent verification script, sample-based and partial full re-execution; all scripts and raw outputs released\\
+Internal & COBYLA trains on a fixed mini-batch, whereas the other optimisers resample at every step & Stated; consistent with common practice for derivative-free optimisers\\
+Internal & Extended time models (Eqs.~(3)--(4)) checked against a DES built on the same event assumptions & Reported only as a consistency check; validation against measured cloud or HPC traces left for future work\\
+Internal & Custom NumPy simulator and DES & 44 unit tests; agreement with an independent full-unitary reference to $10^{-15}$; DES reproduces Eq.~(2) exactly within its regime\\
+Internal & DES idealisations: exogenous queueing (no other tenants), a session provides all $W$ workers after one queueing delay, one trace per workflow, inference not simulated & Stated (Section~4); tenant contention and provider-specific session semantics not captured\\
+Internal & COBYLA checkpoints are trial points rather than the best point so far; some configurations have incomplete seeds & Stated; incomplete configurations excluded from E4\\
+Internal & SPSA and COBYLA traces are identical & Stated; their DES results coincide by construction\\
+Statistical & 10 seeds per one-factor condition; Wilcoxon floor of 0.002 & Paired $t$-test as sensitivity analysis; 20 seeds for key comparisons; seed-subsampling analysis\\
+Statistical & Correlated (paired) measurements in $\RQC$ and $\PsiR$ & Covariance-aware delta method and paired bootstrap reported\\
+Statistical & Bootstrap intervals over 10--20 seeds may under-cover & BCa intervals; percentile and $t$-intervals retained for comparison\\
+Statistical & The multiple-testing family changes the kernel conclusion on two datasets & Primary family fixed by RQ3 (12 tests); larger family also reported; kernel difference described as borderline\\
+Statistical & Validation-based selection over many configurations in E4 & Test data never used for selection; reported accuracy is the test accuracy of the selected configuration\\
+External & Three small binary tasks; four-qubit noisy simulation; width sweep with readout noise only & No generalisation to large datasets, larger widths or hardware is claimed\\
+External & Host-measured classical times versus modelled QPU times & Kept on separate axes and never combined in one curve\\
+External & No validation against real quantum infrastructure & Absolute modelled times, closed-form errors and the SPSA strategy preference must be confirmed on real services\\
+Reproducibility & Re-execution audit was sample-based for VQC, DES and classical cases; only kernel runs and E4--E5 were re-executed in full & Independent recomputation from raw outputs reproduced every checked number; full code and raw data released\\
+\end{longtable}
+}
+
+\clearpage
+\section{Supplementary figures}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.85\textwidth]{fig1.pdf}
+\caption{Five design choices shape one workload. The five design axes of an HQCML system and the workload properties each controls (Table~\ref{stab:axes}); arrows mark the main dependencies.}\label{sfig:taxonomy}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{The batched model underestimates time. Eq.~(2) against the mean modelled DES time (10 seeds) for every point of E1; dashed: equality (points above it are underestimates). Blocking submission, one worker, $b=32$; modelled under assumed timings.}\label{sfig:eq3}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig5.pdf}
+\caption{Load time accounts for the gap. MAPE of Eq.~(2) against the DES with effects removed one at a time (parameter shift and SPSA, $I=25$, 10 seeds). For the fully deterministic DES (not plotted), MAPE $<10^{-12}\%$.}\label{sfig:ablation}\end{minipage}
+\end{figure}
+
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.9\textwidth]{fig10.pdf}
+\caption{Noise at four qubits barely moves accuracy. Test accuracy against two-qubit depolarising noise $p_2$ (top) and readout error $r$ (bottom) at $n=4$, $L=2$, $S=512$; mean and 95\% BCa interval over 10 seeds (20 at $p_2=0.001$, $r=0.01$).}\label{sfig:noise}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.9\textwidth]{fig11.pdf}
+\caption{Depth and width matter more than shots. Test accuracy against shots per circuit, ansatz layers and qubits (mean and 95\% BCa interval, 10 seeds). Rows 1--2: $p_2=0.001$, $r=0.01$, $n=4$. Row 3: readout noise only ($p_2=0$, $r=0.01$), state-vector simulation. The kernel has no layer sweep.}\label{sfig:sweeps}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{fig14.pdf}
+\caption{Elasticity depends on the path taken. $\PsiR$ with paired bootstrap 95\% intervals for every defined pair, by dataset. S: shots path; L: depth path; it: training-length path; b: baseline ($L=2$, $S=512$). Blue: resolved (interval excludes zero and $|\PsiR|>2\sigma_{\mathrm{cov}}$); orange: interval excludes zero only; grey: interval includes zero.}\label{sfig:elasticity}
+\end{figure}
+
+\end{document}

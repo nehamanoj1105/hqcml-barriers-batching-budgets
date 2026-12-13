@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Design axes and the workload property each controls.}\label{stab:axes}
+\begin{tabularx}{\textwidth}{@{}lp{3.4cm}L@{}}
+\toprule
+Axis & Category & Workload property and main execution constraint\\
+\midrule
+A1 Role & VQA / QKM & $I$ barriers, latency paid every step / one barrier of $N(N-1)/2$ circuits, throughput-bound\\
+A2 Optimiser & Parameter shift & $BM(2P+N_{\mathrm{fwd}})$ circuits per barrier; easily batched and parallelised\\
+ & SPSA & $2BM$ circuits per barrier, independent of $P$; latency-bound\\
+ & COBYLA & $BM$ circuits per sequential evaluation; count not known in advance\\
+A3 Encoding & Angle, re-uploading, amplitude & State-preparation depth, hence shot time\\
+A4 Architecture & Layers $L$, entangler & $P$ and two-qubit gate count; error per circuit, gradient concentration\\
+A5 Coupling & Remote, session, co-located & Latency and queueing per job; per-job and per-session overhead\\
+\bottomrule
+\end{tabularx}
+\end{table}

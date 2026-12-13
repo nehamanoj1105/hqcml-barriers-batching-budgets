@@ -1,0 +1,3 @@
+/home/claude/work/hqcml_revision/experiment_code/experiments/../results/processed/exp2_key_comparison_summary_v2.csv
+/home/claude/work/hqcml_revision/experiment_code/experiments/../results/raw/exp2_des.csv
+/home/claude/work/hqcml_revision/experiment_code/experiments/../results/raw/exp2_des_parallel_session_v2.csv

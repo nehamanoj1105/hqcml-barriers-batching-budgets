@@ -1,0 +1,9 @@
+# Environment used for the v3 runs and v4 analyses (2-core cloud Linux host, no GPU, no quantum SDK, no QPU). Package versions of the earlier v1/v2 runs were not recorded separately.
+# python 3.13.18
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.0.5
+matplotlib==3.11.2
+pytest   # 55 unit tests pass (44 original + 11 added in v4)
+# Manuscript preview: pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023) with a STUB elsarticle.cls

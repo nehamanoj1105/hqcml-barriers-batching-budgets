@@ -1,0 +1,122 @@
+%======================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Answers to the research questions}
+\paragraph{RQ1: analytical resource models.} Circuit and shot counts are predicted exactly for workflows whose per-iteration work is fixed by the algorithm (parameter shift, SPSA, kernel estimation), and they can be computed before execution. For derivative-free optimisers they cannot: the evaluation count depends on the implementation and on convergence, so resource reports for such optimisers must use executed counts. The batched time model of Eq.~\eqref{eq:tbatch} is exact in its stated regime but omits per-circuit costs inside a job. Because the simulated pipeline differs from it only by such a cost and by zero-mean noise, its error against the DES measures the share of the omitted cost, which is largest when per-job overheads are small. Adding the per-circuit term (Eq.~\eqref{eq:tbatchext}) removes that share by construction; the agreement that remains is a consistency check, and whether real services have additional per-circuit costs must be established by measurement. The general lesson for resource models of hybrid workloads is that every cost that scales with circuits, not with jobs, must appear explicitly; otherwise improvements in submission latency make the model less accurate.
+
+\paragraph{RQ2: execution strategies.} The response to each systems mechanism is set by the shape of the workload, that is, by the number of circuits per barrier and the number of barriers. Batching amortises the per-job latency over the circuits of one job, so its gain is bounded by the number of circuits in a barrier: 528 for parameter shift and 7140 for the kernel, but only 32 for SPSA and one mini-batch for COBYLA. This is why batching benefits optimisers so differently. Parallel devices help only when a barrier contains more jobs than devices, which is true for parameter shift and kernel estimation but not for SPSA or COBYLA; for sequential optimisers the synchronisation barrier, not device capacity, limits throughput, so adding workers does not help. Sessions help whenever queueing is paid per job, and they are the only mechanism of the four that substantially helps sequential, low-concurrency optimisers. Asynchronous submission without a session can be worse than a session, because it multiplies queueing delays (Table~\ref{tab:deskey}). These effects are large: under the assumed parameters, modelled training time for one workload varied by up to three orders of magnitude across strategies, far more than the differences between models in accuracy. Across the sensitivity grid of assumed load time (0--2\,ms), latency (10\,ms--1\,s) and queueing delay (0 and 0.5\,s), most of these conclusions held: batching beat individual submission in \NSensCone{} cells, a session beat plain batching in \NSensCtwo{} cells with queueing, and the worker-scaling order (kernel and parameter shift above SPSA) held in \NSensworkerorderholds{} cells. Asynchronous submission with a session was strictly fastest in only \NSensCthree{} cells, fastest or tied in \NSensCthreeTie{} and within 1\% of the fastest in \NSensCthreeb; it should not be read as universally best. One conclusion of the baseline did not hold everywhere: for SPSA with queueing, asynchronous submission without a session was slower than a synchronous session in only \NSensCfour{} cells; at 1\,s latency the overlap of latency between workers outweighed the repeated queueing delay. The choice between parallelism and a session for a narrow-barrier optimiser therefore depends on the latency regime. Absolute times and the size of the analytical-model error do depend on the assumed values; for example, the error of Eq.~\eqref{eq:tbatch} at 10\,ms latency grows from \NSensEqThreeZero\% without load time to \NSensEqThreeTwo\% with 2\,ms per circuit, while Eq.~\eqref{eq:tbatchext} stays within \NSensEqFourMax\%. A scheduler that knows the optimiser's barrier structure could choose $b$, $W$ and the use of a session per workload; Eqs.~\eqref{eq:tbatchext} and~\eqref{eq:tasync} provide first-order estimates for that choice, with Eq.~\eqref{eq:tasync} as an optimistic bound when latency varies.
+
+\paragraph{RQ3: quantum versus classical.} Under controlled conditions (shared splits, training-only preprocessing, the same features, repeated seeds and tuned baselines) no simulated variational or kernel model exceeded the validation-selected classical model. Variational models were significantly worse on all three tasks. The kernel was closest: its accuracy was 0.9--1.5 percentage points below the RBF-SVM, a difference that was significant in the primary test family on all three tasks but borderline on two of them and unstable under seed subsampling. Its improvement at larger width was matched by the classical model given the same additional features. These results are consistent with the large-scale benchmark of~\cite{Bowles2024}. The kernel's closeness to the RBF-SVM is also unsurprising: both are kernel machines on the same low-dimensional features, and kernels of this form on small data need not contain information that a classical kernel lacks~\cite{Huang2021}. Giving the VQC optimisers the same four-candidate, per-seed tuning as the classical models changed their accuracy only slightly and did not close the gap (Section~\ref{sec:res-class}), so the result is not an artefact of unequal tuning effort. It remains a statement about the models, sizes and noise levels simulated here, not about quantum models in general.
+
+\paragraph{RQ4: matched budgets and resource-normalised metrics.} Matched-budget curves changed the interpretation of the optimiser comparison, because optimisers differ in their cost per iteration by a factor of 16.5 (528 circuits for parameter shift against 32 for SPSA at $P=16$, $B=16$): at a default operating point each optimiser consumes a different budget, so a comparison of default points compares different amounts of quantum work. At default operating points, parameter shift and SPSA rank above COBYLA. At matched shot budgets, which optimiser is preferred depends on the budget: parameter shift is unavailable below about $3.4\times10^5$ shots, SPSA is preferred at small budgets, and the kernel at large ones. No pairwise difference between optimisers was significant at matched budgets. A matched-budget curve also forces a choice of cost measure. Shots, modelled QPU time and host CPU time are different measures, and placing classical host times on a QPU time axis would compare measured CPU time with an assumption-laden model of a device. The cost-normalised ratio $\RQC$ did not add information: across 480 cells it was determined almost entirely by the cost ratio, a change of cost definition moved it by about two orders of magnitude, and it never ranked the most accurate model first. This follows from its construction: costs of quantum and classical models differ by several orders of magnitude while accuracies differ by a few per cent, so the logarithm of the ratio is almost entirely the logarithm of the cost ratio. The scaling elasticity was path-dependent and mostly unresolved at 10 seeds, because it divides a small difference of error rates, each estimated from a few hundred test points with shot noise, by a fixed change of log cost; once accuracy saturates the numerator is dominated by evaluation noise, and the proposed reporting conditions did not filter out unresolved estimates when cost is counted exactly. We therefore recommend matched-budget curves with an explicit cost measure as the primary resource-aware evaluation. $\RQC$ should not be used to rank models. $\hat\Psi_R$ should be reported only with its uncertainty and only when $|\hat\Psi_R|$ exceeds about twice that uncertainty, which is a stricter condition than (b).
+
+\subsection{Implications for quantum execution systems}
+The experiments support the following implications for systems that host HQCML training; each is tied to the workload quantity that drives it, and each holds under the assumed parameters and should be confirmed on real services.
+
+\emph{Expose the barrier structure.} The number of independent circuits per barrier and the number of barriers can be computed before execution for parameter shift, SPSA and the kernel (Section~\ref{sec:res-model}); for COBYLA they are known only during execution. A runtime that receives them from the optimiser can make the decisions below per workload instead of per job.
+
+\emph{Batch size.} Batching gains saturate once a barrier fits in one job, so the useful batch size is bounded by the circuits per barrier: increasing $b$ beyond 32 cannot help SPSA, whereas parameter shift continued to gain up to $b=64$ (Fig.~\ref{fig:batch}). For wide barriers, $b$ should be chosen with the number of workers, so that a barrier produces at least $W$ jobs.
+
+\emph{Session and worker allocation.} Sessions are the mechanism that helps narrow-barrier, many-iteration optimisers, because they remove per-job queueing that batching and parallelism cannot hide; parallel workers should go to wide-barrier workloads (parameter shift, kernel estimation), where eight workers reduced modelled time up to \NEtwoWQKMTen-fold, and not to SPSA, which gained at most \NSensSPSAWmax-fold anywhere on the grid. At high latency the preference for SPSA reverses towards asynchronous submission (Section~\ref{sec:res-exec}), so a scheduler should use measured latency, not a fixed rule.
+
+\emph{Co-location and overhead amortisation.} Co-location with HPC resources reduces latency, but the sensitivity analysis shows that per-circuit overheads then dominate the residual cost and the error of simple models. Runtime features that amortise them, such as parametric compilation~\cite{Karalekas2020}, are therefore worth as much as lower network latency, and capacity planning should model per-circuit and per-job costs separately.
+
+\emph{Account for inference and selection.} Training-only accounting misrepresents kernel-based models. For the kernel, validation and test inference made up \NAccInfQKMW\% of all circuits on WBCD, and each prediction costs one circuit per training point (\NAccPerPredQKMW{} circuits), whereas a VQC needs one. A training-only comparison therefore favours the kernel, while hyperparameter selection is cheap for the kernel and expensive for a VQC. Which model is cheaper depends on whether a system serves training, model selection or a stream of predictions, and a fair comparison must state which of these it measures.
+
+\subsection{What the results do not show}
+The study does not measure QPU execution; every execution time of a quantum workload is modelled, and its absolute values follow from assumed parameters. The relative effects (which mechanism helps which workload shape, and in which direction a model errs) follow from the event structure and are more robust than the absolute times, but they still need confirmation on real infrastructure. The classification results come from small, low-dimensional binary tasks and four-qubit noisy simulation; they do not extend to larger datasets, larger circuits or real hardware noise, and they do not establish or exclude a quantum advantage in any setting.
+
+%======================================================================
+\section{Limitations and threats to validity}\label{sec:threats}
+
+Table~\ref{tab:threats} summarises the threats to validity, grouped by type.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{@{}p{2.0cm}LL@{}}
+\caption{\textbf{What could be wrong.} Threats to validity and how they were addressed.}\label{tab:threats}\\
+\toprule
+Type & Threat & Mitigation or status \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:threats} continued}}\\
+\toprule
+Type & Threat & Mitigation or status \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Construct & No QPU execution; all quantum execution times are modelled & Every time is labelled by provenance; only relative effects are interpreted \\
+Construct & Assumed timings ($t_{1q}$, reset, readout, $t_{\mathrm{load}}$, $t_{\mathrm{cl}}$); only $t_{2q}$ is taken from a device snapshot & Table~\ref{tab:params}; sensitivity analysis over $t_{\mathrm{load}}$, latency and queueing: batching and session conclusions are stable, the preferred SPSA strategy and the closed-form model errors are not \\
+Construct & Simple noise model: local two-qubit depolarising and symmetric readout; no coherent, single-qubit, crosstalk or drift errors & Stated; noise sweeps interpreted only for this model \\
+Construct & Kernel Gram diagonal fixed to 1 under noise; kernel training capped at 120 stratified points & Stated as approximations (Section~\ref{sec:counts}) \\
+Construct & Training-only cost in matched-budget curves & Inference counted separately and reported \\
+Internal & Asymmetric tuning in the main runs: quantum optimiser hyperparameters fixed in a one-dataset pilot; classical models tuned per seed and dataset & Addressed by a symmetric-tuning rerun (4 candidates per optimiser, per-seed validation selection, SPSA grid extended beyond the pilot edge); candidate grids remain the authors' choice \\
+Internal & Evaluation noise: test accuracy of a VQC is itself estimated with finite shots & Quantified (mean $|\Delta|=\NEvalNoise$ between two evaluations of identical parameters); comparisons use 10--20 seeds \\
+Internal & Code, experiments and analysis implemented with AI assistance & Unit tests, independent verification script, sample-based and partial full re-execution; all scripts and raw outputs released for inspection \\
+Internal & COBYLA trains on a fixed mini-batch, the other optimisers resample each step & Stated; matches common usage of derivative-free optimisers \\
+Internal & Extended time models (Eqs.~\eqref{eq:tbatchext}, \eqref{eq:tasync}) are checked against a DES built on the same event assumptions & Reported as a consistency check only; validation against measured cloud or HPC traces is future work \\
+Internal & Custom NumPy simulator and DES & 55 unit tests, including checks added after an independent audit (optimiser counting, leakage-free preprocessing, selection without test data, bounded intervals, DES load-time term); the simulator matches an independent full-unitary reference to $10^{-15}$; DES reproduces Eq.~\eqref{eq:tbatch} exactly in its regime \\
+Internal & DES idealisations: queueing delay exogenous (no other tenants), a session gives all $W$ workers after one queueing delay, one executed trace per workflow, inference not simulated & Stated in Section~\ref{sec:des}; multi-tenant contention and provider-specific session semantics are not captured \\
+Internal & COBYLA checkpoints are trial points, not the best point so far; configurations with incomplete seeds & Stated; incomplete configurations excluded from Experiment~4 \\
+Internal & Identical SPSA and COBYLA traces & Stated; their DES results coincide by construction \\
+Statistical & 10 seeds per one-factor condition; Wilcoxon floor of 0.002 & Paired $t$ sensitivity analysis; 20 seeds for key comparisons; seed-subsampling analysis of the main conclusions \\
+Statistical & Correlated (paired) measurements in $\RQC$ and $\hat\Psi_R$ & Covariance-aware delta method and paired bootstrap reported \\
+Statistical & Bootstrap intervals over 10--20 seeds may under-cover & BCa intervals; percentile and $t$-intervals retained for comparison \\
+Statistical & Choice of multiple-testing family changes the kernel conclusion on two datasets & Primary family fixed by RQ3 (12 tests); larger family reported; kernel difference described as borderline \\
+Statistical & Validation-based selection over many configurations in Experiment~4 & Selection never uses test data; reported accuracy is test accuracy of the selected configuration \\
+External & Three small binary tasks; four-qubit noisy simulation; readout-only width sweep; Fashion-MNIST not executed (Digits substitute) & No generalisation to large datasets, widths or hardware is claimed \\
+External & Host-measured classical times versus modelled QPU times & Kept on separate axes; not combined in curves \\
+Reproduci\-bility & Re-execution audit was sample-based for VQC, DES and classical cases; only the kernel runs and the Experiment~4--5 analyses were re-executed in full & An independent recomputation from raw outputs, written separately from the analysis code, reproduced all checked numbers in the paper (Section~\ref{sec:repro}); full code and raw data in the reproducibility package \\
+External & No validation against real quantum infrastructure & The absolute modelled times, the closed-form model errors and the SPSA strategy preference must be confirmed on real services \\
+\end{xltabular}}
+
+%======================================================================
+\section{Conclusion and future work}\label{sec:concl}
+
+This paper presented a workload-to-execution-to-resource-evaluation framework for hybrid quantum--classical machine learning and evaluated it with instrumented training runs on an exact circuit simulator and a discrete-event model of the execution pipeline. No QPU was used; all execution times are modelled under stated assumptions, and no quantum advantage is claimed.
+
+\emph{Optimiser-dependent workload structure.} The optimiser determines how many circuits arrive at each synchronisation barrier and how many barriers there are. Training-circuit counts can be computed in advance for parameter shift, SPSA and kernel estimation, and matched executed counts exactly; for COBYLA the executed count departed from the nominal budget by up to \NEoneCobMax\% in either direction, so resource reports for derivative-free optimisers must be a posteriori.
+
+\emph{Execution-system sensitivity.} Under the assumed parameters, execution strategy changed modelled training time by up to three orders of magnitude. The barrier structure explains which mechanism helps: batching is bounded by the circuits per barrier, parallel workers help only wide barriers, and sessions help narrow, many-iteration optimisers. Across 72 cells of assumed load time, latency and queueing, batching always helped and sessions always helped when queueing was present, but the best submission strategy for SPSA depended on latency.
+
+\emph{Analytical-model limitations.} A closed-form batched time model that omits per-circuit load time had a mean error of \NEoneMAPETen\% at 10\,ms latency against a simulator that includes it; the error is the share of the omitted, assumed cost, and adding the term restores consistency. Closed-form models are therefore only as good as the list of per-circuit and per-job costs they include.
+
+\emph{Training and inference accounting, and matched-budget comparison.} Validation and test inference made up \NAccInfQKMWi--\NAccInfQKMW\% of the kernel's circuits but at most \NAccInfVQCmax\% of a variational model's, so training-only accounting favours kernels. Under shared splits, equal tuning and paired statistics, no simulated model exceeded a validation-selected classical baseline on three small tasks; the kernel was significantly but only slightly less accurate. Matched-shot-budget curves changed the ranking of optimisers relative to default operating points.
+
+\emph{Limits of cost-normalised metrics.} A cost-normalised accuracy ratio was determined almost entirely by the cost definition and never identified the most accurate model, and scaling elasticities were mostly unresolved at 10 seeds. Matched-budget curves with an explicit cost measure are the more informative resource-aware evaluation.
+
+\emph{Future work.} The priorities are (i) validation of the time models and strategy conclusions on real QPUs and cloud services, including measured latency, queueing and per-circuit overheads; (ii) larger and more diverse datasets; (iii) wider and deeper circuits with gate noise at larger widths; (iv) realistic, device-calibrated noise models; and (v) adaptive, workload-aware orchestration that uses the barrier structure exposed by the optimiser to choose batch size, sessions and workers at run time.
+
+\section*{CRediT authorship contribution statement}
+\avr{Complete the table: mark each role that each author performed. No role has been pre-assigned, because contributions cannot be verified from the project files. Code implementation, experiment execution, figure generation and verification were carried out with an AI system under the authors' direction (Section~\ref{sec:method}); an AI system cannot be listed as an author or hold a CRediT role.}
+
+\noindent{\footnotesize\begin{tabular}{@{}lcc@{}}
+\toprule
+CRediT role & Neha Manoj & Thushara A \\
+\midrule
+Conceptualization & ? & ? \\
+Methodology & ? & ? \\
+Software & ? & ? \\
+Validation & ? & ? \\
+Formal analysis & ? & ? \\
+Investigation & ? & ? \\
+Data curation & ? & ? \\
+Writing -- original draft & ? & ? \\
+Writing -- review \& editing & ? & ? \\
+Visualization & ? & ? \\
+Supervision & ? & ? \\
+Project administration & ? & ? \\
+\bottomrule
+\end{tabular}}
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. \avr{Confirm this statement, and check that all author affiliations (including any industrial affiliation) are listed as the authors judge appropriate.}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic), under their direction, to implement the simulation and analysis code, to execute the experiments, to generate figures and tables from the recorded outputs, to perform an independent technical and statistical audit of the code and results, to search for and verify bibliographic references, and for drafting, language editing and consistency checking of the manuscript. After using this tool, the authors reviewed the code, the outputs and the text and take full responsibility for the content of the published article. \avr{Confirm that this statement accurately describes the use of AI assistance and that the authors have reviewed the code and outputs.}
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. \avr{Confirm.}
+
+\section*{Data availability}
+All source code, configuration files, raw experimental outputs, processed tables and figure-generation scripts will be deposited in a public repository with an archived DOI \avr{no repository or DOI has been created yet; create them, insert the URL and DOI, and change ``will be deposited'' to ``are available''}. The datasets are publicly available from the UCI Machine Learning Repository~\cite{UCIWBCD,UCIWine,UCIDigits} and through scikit-learn~\cite{Pedregosa2011}.

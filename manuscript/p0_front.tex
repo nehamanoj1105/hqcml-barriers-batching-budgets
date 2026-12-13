@@ -1,0 +1,60 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,multirow,makecell}
+\usepackage{xltabular}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,fit,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\Nshot}{N_{\mathrm{shot}}}
+\newcommand{\Ncirc}{N_{\mathrm{circ}}}
+\newcommand{\RQC}{R_{\mathrm{QC}}}
+% Items the authors must resolve before submission are rendered in red. Delete each \avr{...} once resolved.
+\newcommand{\avr}[1]{\textcolor{red}{[\textbf{AUTHOR ACTION REQUIRED:} #1]}}
+% All experimental numbers are macros generated from the result files (results_traceability.csv)
+\input{results_macros.tex}
+
+\setlength{\emergencystretch}{2em}
+\journal{Future Generation Computer Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Resource-aware execution and evaluation of hybrid quantum--classical machine learning: workload modelling, discrete-event simulation and matched-budget analysis}
+
+\author[amrita]{Neha Manoj}
+\author[tkm]{Thushara A\corref{cor1}}
+\ead{thushara@tkmce.ac.in}
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[amrita]{organization={Center for Cyber Security Systems and Networks, Amrita Vishwa Vidyapeetham},
+            city={Amritapuri},
+            state={Kerala},
+            country={India}}
+\affiliation[tkm]{organization={Department of Computer Science and Engineering, TKM College of Engineering},
+            city={Kollam},
+            state={Kerala},
+            country={India}}
+
+\begin{abstract}
+Hybrid quantum--classical machine learning runs as a distributed workload in which a classical optimiser repeatedly submits short circuits to a remote quantum processor. We present a workload-to-execution-to-resource-evaluation framework that links the circuit structure an optimiser generates (circuits per synchronisation barrier and number of barriers) to its behaviour under batching, queueing, sessions and parallel workers, and to training, validation and inference cost. The framework is evaluated with instrumented training runs on an exact circuit simulator and a discrete-event model of the execution pipeline. No quantum hardware is used; all execution times are modelled under stated assumptions. Analytical training-circuit counts matched executed counts exactly for parameter-shift, SPSA and kernel workloads, whereas COBYLA departed from its nominal budget by up to \NEoneCobMax\%. Omitting an assumed per-circuit load time from a closed-form time model produced a mean error of \NEoneMAPETen\% (single runs up to \NEoneMaxAPETen\%). Execution strategy changed modelled training time by up to three orders of magnitude. Across 72 cells of assumed load time, latency and queueing, batching always helped and sessions always helped when queueing was present, but the best submission strategy for SPSA depended on latency. Kernel inference accounted for \NAccInfQKMWi--\NAccInfQKMW\% of kernel circuits and at most \NAccInfVQCmax\% of variational circuits. On three small classification tasks, no simulated model exceeded a validation-selected classical baseline, including after equal tuning; the kernel was significantly but only slightly less accurate. Matched-budget curves changed optimiser rankings, while a cost-normalised accuracy ratio was dominated by the cost definition. No quantum advantage is claimed.
+\end{abstract}
+
+\begin{highlights}
+\item Framework links optimiser circuit structure to execution and resource cost
+\item Circuits per barrier decide when batching, sessions and parallel workers help
+\item Batching helped in all 72 grid cells; the best SPSA strategy depended on latency
+\item Omitting per-circuit load time biases closed-form time models (mean 26\%)
+\item Kernel inference dominates kernel cost; no simulated model beat classical
+\end{highlights}
+
+\begin{keyword}
+Hybrid quantum--classical machine learning \sep Quantum workload modelling \sep Discrete-event simulation \sep Quantum cloud execution \sep Resource-aware evaluation \sep Matched-budget benchmarking \sep Variational quantum algorithms \sep Quantum kernel methods
+\end{keyword}
+
+\end{frontmatter}

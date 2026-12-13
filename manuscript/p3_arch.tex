@@ -1,0 +1,92 @@
+%======================================================================
+\section{Execution architecture and simulation model}\label{sec:arch}
+
+Figure~\ref{fig:arch} shows the execution pipeline studied in this paper and marks, for each stage, which kind of evidence it produces. The pipeline is the generic structure of hybrid training on remote or co-located QPUs~\cite{Karalekas2020,Ravi2021,Shehata2026}; we do not propose a new orchestration system, and every component in the figure is implemented either in the instrumented training code or in the DES.
+
+\begin{figure}[!tbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+ box/.style={draw, rounded corners=2pt, minimum height=8mm, text width=2.55cm, align=center, font=\scriptsize},
+ ins/.style={box, fill=blue!8}, sim/.style={box, fill=green!10}, des/.style={box, fill=orange!12}, hst/.style={box, fill=gray!15},
+ arr/.style={-{Latex[length=1.6mm]}, thick}]
+\node[ins] (opt) at (0,0) {\textbf{1--3} Optimiser and workload generation (PS, SPSA, COBYLA, QKM)};
+\node[ins] (circ) at (3.3,0) {\textbf{2} Circuit generation; instrumented counting};
+\node[des] (bat) at (6.6,0) {\textbf{4--5} Batch formation ($b$ circuits per job); blocking or async submission};
+\node[des] (net) at (9.9,0) {Network latency (lognormal, mean $t_{\mathrm{lat}}$)};
+\node[des] (q) at (9.9,-1.8) {\textbf{6} Queue (exp., mean $q$; once per session) and FIFO allocation to $W$ workers};
+\node[sim] (qpu) at (6.6,-1.8) {\textbf{7} QPU execution: simulated circuits, $S$ shots; DES time $b(St_{\mathrm{shot}}+t_{\mathrm{load}})$};
+\node[des] (res) at (3.3,-1.8) {\textbf{8} Result collection; synchronisation barrier};
+\node[hst] (cl) at (0,-1.8) {\textbf{9} Classical update and post-processing ($t_{\mathrm{cl}}$; host-measured in E3)};
+\draw[arr] (opt) -- (circ); \draw[arr] (circ) -- (bat); \draw[arr] (bat) -- (net); \draw[arr] (net) -- (q);
+\draw[arr] (q) -- (qpu); \draw[arr] (qpu) -- (res); \draw[arr] (res) -- (cl); \draw[arr] (cl) -- (opt);
+\node[font=\scriptsize, align=left, anchor=north west] at (-1.3,-2.75) {%
+\tikz\node[fill=blue!8,draw,minimum size=2mm]{}; instrumented (executed code)\quad
+\tikz\node[fill=green!10,draw,minimum size=2mm]{}; simulated circuits\quad
+\tikz\node[fill=orange!12,draw,minimum size=2mm]{}; discrete-event model (assumed parameters)\quad
+\tikz\node[fill=gray!15,draw,minimum size=2mm]{}; host-measured\\ \textbf{10} End-to-end time: total of the DES run};
+\end{tikzpicture}}
+\caption{\textbf{One loop, four kinds of evidence.} Execution pipeline of hybrid training and the evidence each stage provides. Numbers refer to the stages listed in Section~\ref{sec:pipeline}. Optimisers and circuit counts are executed and instrumented; circuit outcomes are simulated; submission, latency, queueing, workers and timing are modelled by the DES under assumed parameters; classical computation times in Experiment~3 are measured on the host.}\label{fig:arch}
+\end{figure}
+
+\subsection{Pipeline stages}\label{sec:pipeline}
+\begin{enumerate}
+\item \emph{Workload generation.} The optimiser determines which circuits are needed at each step: $2P+1$ circuits per data point for parameter shift with a mean-squared-error loss, two perturbed evaluations per data point for SPSA, one evaluation on a fixed mini-batch for COBYLA, and all pairwise kernel circuits for the QKM (Table~\ref{tab:axes}).
+\item \emph{Circuit generation.} Circuits are generated for the current parameters and data points. Every execution passes through an instrumented executor that counts circuits and shots and records the number of circuits at each synchronisation barrier. This per-barrier record is the \emph{workload trace} consumed by the DES.
+\item \emph{Optimiser interaction.} The optimiser cannot take its next step until all circuits of the current barrier have returned, so dependent iterations never overlap.
+\item \emph{Circuit submission.} Jobs are submitted either one at a time, the next job only after the previous one has returned (\emph{blocking}), or all jobs of a barrier at once (\emph{asynchronous}).
+\item \emph{Batch formation.} The circuits of a barrier are split into jobs of at most $b$ circuits; batches never span barriers.
+\item \emph{Queue management.} Each job incurs a background queueing delay before it can start. With a reserved \emph{session}, the delay is incurred once per run. Jobs then wait first-in-first-out for one of $W$ identical workers.
+\item \emph{Quantum execution.} A job of $n_c$ circuits occupies a worker for $n_c(S\,t_{\mathrm{shot}}+t_{\mathrm{load}})$.
+\item \emph{Result collection.} Results return after the downlink half of the latency. The barrier completes when all its jobs have returned.
+\item \emph{Classical optimisation and post-processing.} The classical update takes $t_{\mathrm{cl}}$ per barrier before the next barrier starts.
+\item \emph{End-to-end measurement.} The DES reports total time and its decomposition into latency, queueing, execution and classical time.
+\end{enumerate}
+
+\subsection{Discrete-event model}\label{sec:des}
+The DES is a heap-ordered event list with events for barrier start, job submission, arrival at the device, start and end of execution, job return and classical completion. It never evaluates Eqs.~\eqref{eq:ttrain}--\eqref{eq:tasync}. Latency is lognormal with mean $t_{\mathrm{lat}}$ and coefficient of variation 0.25, split equally between uplink and downlink; the queueing delay is exponential with mean $q$; and classical time is Gaussian with mean $t_{\mathrm{cl}}$ and coefficient of variation 0.1, truncated at zero. Four execution strategies are compared: \emph{individual} ($b=1$, blocking), \emph{batched} ($b>1$, blocking), \emph{session} (batched with a reserved session) and \emph{parallel} (asynchronous submission to $W$ workers). For the key comparison we add \emph{parallel with session}. With all stochastic terms and $t_{\mathrm{load}}$ set to zero, the DES must reproduce Eq.~\eqref{eq:tbatch} exactly; we use this as a correctness test of both implementations, not as evidence for the model (Section~\ref{sec:res-model}). The two models are therefore \emph{not} independent in their assumptions: the DES contains exactly the terms of Eq.~\eqref{eq:tbatch} plus a per-circuit load time, stochastic latency and classical time, and a per-shot time averaged over the $M$ measurement settings (which differs from the analytical per-shot time by at most \NTshotMdiff\%). Agreement or disagreement between them is internal consistency under shared assumptions, not validation against real infrastructure, which this study does not perform.
+
+\paragraph{Modelling assumptions of the DES.} (i) With a session, the background queueing delay is paid once per run and then all $W$ workers are available to the run; this is an idealisation of reserved access, not a model of a specific provider's service, and it matters only for the \emph{parallel with session} strategy. (ii) Queueing delay is exogenous: other tenants are not simulated, so contention between several training jobs is not captured. (iii) Each workflow is driven by the trace of one executed training run (WBCD, seed~0); trace-to-trace variability is not modelled, although for parameter shift and SPSA the trace is deterministic by construction. (iv) Only training is simulated; validation and inference circuits are accounted separately (Table~\ref{tab:accounting}). (v) Compilation, parameter binding and data transfer per circuit are not modelled separately; they are represented collectively by $t_{\mathrm{load}}$.
+
+\subsection{Assumed execution parameters}
+Table~\ref{tab:params} lists the parameters. Only the two-qubit gate time is taken from a device characterisation: the median CZ gate time of IBM \texttt{ibm\_fez} as of 4 July 2024, as compiled from IBM calibration data in a secondary source~\cite{AbuGhanem2024}. It is a median over the device's qubit pairs on one date, not a measurement made for this study. All other device timings are assumptions of a plausible order of magnitude for superconducting devices, not measurements. Latency, queueing delay, batch size and worker count are experimental factors, not device claims. With these values, $t_{\mathrm{shot}}=\NTshotVQC$\,$\mu$s for the variational circuit with $n=4$, $L=2$ and $\NTshotQKM$\,$\mu$s for the kernel circuit, so one 512-shot circuit executes in about 1.7\,ms, while the assumed per-circuit load time adds 0.5\,ms and each job adds tens to hundreds of milliseconds of latency.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{\textbf{What is assumed.} Execution-model parameters. ``Assumed'' values are not measurements of any device.}\label{tab:params}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}p{3.4cm}L@{}}
+\toprule
+Parameter & Value & Provenance \\
+\midrule
+Two-qubit gate time $t_{2q}$ & 68\,ns & \texttt{ibm\_fez} median CZ gate time, 4 Jul 2024, as compiled in~\cite{AbuGhanem2024} (secondary source) \\
+Single-qubit gate time $t_{1q}$ & 36\,ns & Assumed \\
+Reset, readout per shot & 1\,$\mu$s each & Assumed \\
+Per-circuit load time $t_{\mathrm{load}}$ & 0.5\,ms (sensitivity: 0--2\,ms) & Assumed; stands for loading, compilation and parameter binding together \\
+Shots per circuit $S$ & 512 (E1: 128--1024) & Experimental factor \\
+Mean latency $t_{\mathrm{lat}}$ (E1: $t_{\mathrm{sub}}$) & 10\,ms -- 1\,s; lognormal, CV 0.25 & Experimental factor \\
+Mean queueing delay $q$ & 0 -- 1\,s; exponential & Experimental factor \\
+Batch size $b$ & 1 -- 64 & Experimental factor \\
+QPU workers $W$ & 1 -- 8 & Experimental factor \\
+Classical time per barrier $t_{\mathrm{cl}}$ & 5\,ms mean; Gaussian, CV 0.1 & Assumed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Workload traces}
+The DES is driven by the per-barrier traces of executed training runs (Table~\ref{tab:traces}). The configurations are the baseline training settings of Experiment~3 on the Wisconsin breast cancer data (Section~\ref{sec:method}). The traces have very different shapes: parameter shift produces few barriers with many independent circuits, SPSA and COBYLA many barriers with few circuits, and the kernel a single large barrier. SPSA and COBYLA happen to produce identical traces in these configurations (100 barriers of 32 circuits) although their per-barrier computations differ; the DES depends only on the trace, so their modelled times coincide.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{\textbf{Four workload shapes.} Executed workload traces used in Experiment~2 ($n=4$, $S=512$; VQC $L=2$, $P=16$). Training circuits only.}\label{tab:traces}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Workload & Configuration & Barriers & Circuits per barrier & Training circuits & Training shots \\
+\midrule
+Parameter shift & $I=50$, $B=16$, $N_{\mathrm{it}}=B(2P+1)$ & 50 & 528 & 26\,400 & $1.35\times10^7$ \\
+SPSA & $I=100$, $B=16$, $N_{\mathrm{it}}=2B$ & 100 & 32 & 3\,200 & $1.64\times10^6$ \\
+COBYLA & 100 evaluations, $B=32$ & 100 & 32 & 3\,200 & $1.64\times10^6$ \\
+QKM & $N=120$ & 1 & 7\,140 & 7\,140 & $3.66\times10^6$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

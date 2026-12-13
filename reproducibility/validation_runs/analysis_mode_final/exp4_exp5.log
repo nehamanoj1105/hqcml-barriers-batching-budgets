@@ -1,0 +1,136 @@
+     n  mean_diff     w_p     t_p      dz    r_rb dataset  budget_shots                     A                    B  A_mean  B_mean  w_p_holm
+0   10    -0.2368  0.0039  0.0011 -1.4808 -0.9636    wbcd      200000.0    vqc_cobyla|L3|it10   vqc_spsa|S128|it25  0.5746  0.8114    0.1094
+1   10     0.1000  0.0273  0.0118  0.9954  0.7818    wbcd     1000000.0  vqc_cobyla|base|it50     vqc_ps|S128|it10  0.7982  0.6982    0.6289
+2   10    -0.0632  0.0527  0.0866 -0.6081 -0.6909    wbcd     1000000.0  vqc_cobyla|base|it50   vqc_spsa|S256|it50  0.7982  0.8614    1.0000
+3   10    -0.1632  0.0039  0.0005 -1.6670 -0.9636    wbcd     1000000.0      vqc_ps|S128|it10   vqc_spsa|S256|it50  0.6982  0.8614    0.1094
+4   10    -0.0719  0.0195  0.0212 -0.8810 -0.8667    wbcd     5000000.0    vqc_cobyla|L3|it75     vqc_ps|S128|it50  0.8228  0.8947    0.5078
+5   10    -0.0605  0.0781  0.0692 -0.6523 -0.7222    wbcd     5000000.0    vqc_cobyla|L3|it75     vqc_spsa|L3|it75  0.8228  0.8833    1.0000
+6   10     0.0114  0.2891  0.3895  0.2859  0.4444    wbcd     5000000.0      vqc_ps|S128|it50     vqc_spsa|L3|it75  0.8947  0.8833    1.0000
+7   10    -0.0579  0.0254  0.0227 -0.8680 -0.7818    wbcd    15000000.0    vqc_cobyla|L3|it75     vqc_ps|base|it50  0.8228  0.8807    0.6094
+8   10    -0.0605  0.0781  0.0692 -0.6523 -0.7222    wbcd    15000000.0    vqc_cobyla|L3|it75     vqc_spsa|L3|it75  0.8228  0.8833    1.0000
+9   10    -0.0026  1.0000  0.8465 -0.0630  0.0000    wbcd    15000000.0      vqc_ps|base|it50     vqc_spsa|L3|it75  0.8807  0.8833    1.0000
+10  10    -0.0389  0.1250  0.0997 -0.5802 -0.6786    wine      200000.0  vqc_cobyla|S128|it25   vqc_spsa|base|it10  0.8472  0.8861    1.0000
+11  10     0.0139  0.5312  0.5571  0.1928  0.2778    wine     1000000.0  vqc_cobyla|base|it50      vqc_ps|S256|it5  0.9306  0.9167    1.0000
+12  10     0.0111  0.4375  0.5086  0.2176  0.3571    wine     1000000.0  vqc_cobyla|base|it50  vqc_spsa|S1024|it25  0.9306  0.9194    1.0000
+13  10    -0.0028  0.9922  0.8905 -0.0448 -0.0278    wine     1000000.0       vqc_ps|S256|it5  vqc_spsa|S1024|it25  0.9167  0.9194    1.0000
+14  10     0.0028  1.0000  0.8321  0.0690 -0.0357    wine     5000000.0  vqc_cobyla|base|it50     vqc_ps|S128|it50  0.9306  0.9278    1.0000
+15  10     0.0028  0.7578  0.8683  0.0540 -0.1389    wine     5000000.0  vqc_cobyla|base|it50  vqc_spsa|S1024|it75  0.9306  0.9278    1.0000
+16  10     0.0000  1.0000  1.0000  0.0000  0.0222    wine     5000000.0      vqc_ps|S128|it50  vqc_spsa|S1024|it75  0.9278  0.9278    1.0000
+17  10     0.0111  0.4844  0.4226  0.2657  0.3333    wine    15000000.0  vqc_cobyla|base|it50    vqc_ps|S1024|it10  0.9306  0.9194    1.0000
+18  10     0.0028  0.7578  0.8683  0.0540 -0.1389    wine    15000000.0  vqc_cobyla|base|it50  vqc_spsa|S1024|it75  0.9306  0.9278    1.0000
+19  10    -0.0083  0.5000  0.6557 -0.1458 -0.3810    wine    15000000.0     vqc_ps|S1024|it10  vqc_spsa|S1024|it75  0.9194  0.9278    1.0000
+20  10    -0.2000  0.0020  0.0013 -1.4593 -1.0000  digits      200000.0  vqc_cobyla|S128|it25   vqc_spsa|S128|it25  0.6667  0.8667    0.0586
+21  10     0.0639  0.1641  0.2481  0.3906  0.5556  digits     1000000.0  vqc_cobyla|S256|it75     vqc_ps|S128|it10  0.8653  0.8014    1.0000
+22  10    -0.0625  0.0234  0.0795 -0.6250 -0.8444  digits     1000000.0  vqc_cobyla|S256|it75   vqc_spsa|S256|it50  0.8653  0.9278    0.5859
+23  10    -0.1264  0.0020  0.0159 -0.9370 -1.0000  digits     1000000.0      vqc_ps|S128|it10   vqc_spsa|S256|it50  0.8014  0.9278    0.0586
+24  10    -0.0208  0.5703  0.4127 -0.2716 -0.2444  digits     5000000.0   vqc_cobyla|L3|it100     vqc_ps|S256|it30  0.8972  0.9181    1.0000
+25  10    -0.0375  0.1484  0.1327 -0.5227 -0.5556  digits     5000000.0   vqc_cobyla|L3|it100    vqc_spsa|L3|it100  0.8972  0.9347    1.0000
+26  10    -0.0167  0.1406  0.1261 -0.5331 -0.5778  digits     5000000.0      vqc_ps|S256|it30    vqc_spsa|L3|it100  0.9181  0.9347    1.0000
+27  10    -0.0333  0.3047  0.2070 -0.4300 -0.4222  digits    15000000.0   vqc_cobyla|L3|it100    vqc_ps|S1024|it20  0.8972  0.9306    1.0000
+28  10    -0.0375  0.1484  0.1327 -0.5227 -0.5556  digits    15000000.0   vqc_cobyla|L3|it100    vqc_spsa|L3|it100  0.8972  0.9347    1.0000
+29  10    -0.0042  0.6602  0.6783 -0.1355 -0.1818  digits    15000000.0     vqc_ps|S1024|it20    vqc_spsa|L3|it100  0.9306  0.9347    1.0000
+{
+ "var_logR": 8.037807232578695,
+ "var_log_cost_ratio": 8.036852984244783,
+ "var_log_acc_ratio": 0.002190809788814381,
+ "corr_logR_logcost": -0.9998637121133919,
+ "corr_logR_logacc": 0.011850251038168115,
+ "log10R_range": 5.890741207546842,
+ "mean_tau_R_vs_accuracy": -0.08888888888888892,
+ "mean_tau_R_vs_neg_cost": 0.7825741858350554,
+ "frac_best_differs": 1.0
+}
+   dataset       model        path from_pt  to_pt    psi  sigma_eq17  boot_lo  boot_hi  reportable
+0     wbcd    vqc_spsa     shots_S    S128   S256  0.109       0.237   -0.187    0.368        True
+1     wbcd    vqc_spsa     shots_S    S256   base  0.353       0.201    0.032    0.646        True
+2     wbcd    vqc_spsa     shots_S    base  S1024 -0.244       0.235   -0.574    0.146        True
+3     wbcd    vqc_spsa     depth_L      L1   base    NaN         NaN      NaN      NaN       False
+4     wbcd    vqc_spsa     depth_L    base     L3    NaN         NaN      NaN      NaN       False
+5     wbcd    vqc_spsa  iterations    it10   it25  0.402       0.169    0.222    0.590        True
+6     wbcd    vqc_spsa  iterations    it25   it50  0.461       0.287    0.151    0.772        True
+7     wbcd    vqc_spsa  iterations    it50   it75  0.538       0.567   -0.251    1.260        True
+8     wbcd    vqc_spsa  iterations    it75  it100  0.642       0.623   -0.369    1.528        True
+9     wbcd  vqc_cobyla     shots_S    S128   S256  0.637       0.285    0.296    1.039        True
+10    wbcd  vqc_cobyla     shots_S    S256   base  0.462       0.353    0.023    1.023        True
+11    wbcd  vqc_cobyla     shots_S    base  S1024 -0.315       0.406   -1.099    0.407        True
+12    wbcd  vqc_cobyla     depth_L      L1   base  3.246       0.863    1.707    5.305        True
+13    wbcd  vqc_cobyla     depth_L    base     L3    NaN         NaN      NaN      NaN       False
+14    wbcd  vqc_cobyla  iterations    it10   it25  0.461       0.145    0.271    0.676        True
+15    wbcd  vqc_cobyla  iterations    it25   it50  0.499       0.313    0.189    0.934        True
+16    wbcd  vqc_cobyla  iterations    it50   it75  0.022       0.600   -0.158    0.150        True
+17    wbcd  vqc_cobyla  iterations    it75  it100  0.046       0.810   -0.076    0.191        True
+18    wbcd      vqc_ps     shots_S    S128   S256 -0.252       0.144   -0.496   -0.022        True
+19    wbcd      vqc_ps     shots_S    S256   base  0.184       0.141   -0.115    0.463        True
+20    wbcd      vqc_ps     shots_S    base  S1024  0.022       0.147   -0.181    0.232        True
+21    wbcd      vqc_ps     depth_L      L1   base  1.610       0.129    1.309    1.892        True
+22    wbcd      vqc_ps     depth_L    base     L3 -0.094       0.303   -0.707    0.643        True
+23    wbcd      vqc_ps  iterations     it5   it10  0.431       0.309    0.134    0.850        True
+24    wbcd      vqc_ps  iterations    it10   it20  0.376       0.315   -0.231    0.910        True
+25    wbcd      vqc_ps  iterations    it20   it30  0.289       0.417   -0.460    1.049        True
+26    wbcd      vqc_ps  iterations    it30   it40  0.377       0.595   -0.809    1.370        True
+27    wbcd      vqc_ps  iterations    it40   it50  0.893       0.643   -0.163    2.058        True
+28    wbcd         qkm     shots_S    S128   S256 -0.073       0.177   -0.317    0.166        True
+29    wbcd         qkm     shots_S    S256   base  0.036       0.179   -0.117    0.252        True
+30    wbcd         qkm     shots_S    base  S1024  0.114       0.182   -0.117    0.317        True
+31    wine    vqc_spsa     shots_S    S128   S256  0.047       0.427   -0.608    0.771        True
+32    wine    vqc_spsa     shots_S    S256   base  0.322       0.404   -0.453    0.918        True
+33    wine    vqc_spsa     shots_S    base  S1024 -0.115       0.346   -0.545    0.363        True
+34    wine    vqc_spsa     depth_L      L1   base    NaN         NaN      NaN      NaN       False
+35    wine    vqc_spsa     depth_L    base     L3    NaN         NaN      NaN      NaN       False
+36    wine    vqc_spsa  iterations    it10   it25  0.378       0.284    0.000    0.646        True
+37    wine    vqc_spsa  iterations    it25   it50  0.399       0.374    0.054    0.848        True
+38    wine    vqc_spsa  iterations    it50   it75  0.115       0.771   -0.260    0.550        True
+39    wine    vqc_spsa  iterations    it75  it100  0.170       1.083   -0.954    1.240        True
+40    wine  vqc_cobyla     shots_S    S128   S256  0.257       0.432   -0.118    0.697        True
+41    wine  vqc_cobyla     shots_S    S256   base  0.500       0.421    0.000    1.034        True
+42    wine  vqc_cobyla     shots_S    base  S1024  0.273       0.466   -0.156    0.893        True
+43    wine  vqc_cobyla     depth_L      L1   base  5.336       0.939    4.165    7.031        True
+44    wine  vqc_cobyla     depth_L    base     L3    NaN         NaN      NaN      NaN       False
+45    wine  vqc_cobyla  iterations    it10   it25  1.000       0.266    0.530    1.522        True
+46    wine  vqc_cobyla  iterations    it25   it50  0.748       0.398    0.263    1.367        True
+47    wine  vqc_cobyla  iterations    it50   it75  0.101       0.710   -0.550    0.710        True
+48    wine  vqc_cobyla  iterations    it75  it100 -0.278       0.873   -1.078    0.331        True
+49    wine      vqc_ps     shots_S    S128   S256  0.237       0.312   -0.312    0.748        True
+50    wine      vqc_ps     shots_S    S256   base  0.222       0.282   -0.131    0.562        True
+51    wine      vqc_ps     shots_S    base  S1024 -0.322       0.274   -0.628    0.057        True
+52    wine      vqc_ps     depth_L      L1   base  2.322       0.312    1.914    2.648        True
+53    wine      vqc_ps     depth_L    base     L3  0.000       0.507   -0.817    0.699        True
+54    wine      vqc_ps  iterations     it5   it10  0.505       0.404   -0.103    1.170        True
+55    wine      vqc_ps  iterations    it10   it20  0.147       0.413   -0.404    0.678        True
+56    wine      vqc_ps  iterations    it20   it30  0.595       0.735   -0.467    1.711        True
+57    wine      vqc_ps  iterations    it30   it40  0.162       1.026   -1.222    1.261        True
+58    wine      vqc_ps  iterations    it40   it50 -0.957       1.138   -2.817    0.619        True
+59    wine         qkm     shots_S    S128   S256  0.193       0.465   -0.000    0.531        True
+60    wine         qkm     shots_S    S256   base  0.348       0.575   -0.000    1.138        True
+61    wine         qkm     shots_S    base  S1024  0.000       0.583   -0.678    0.459        True
+62  digits    vqc_spsa     shots_S    S128   S256  0.344       0.175    0.093    0.566        True
+63  digits    vqc_spsa     shots_S    S256   base -0.081       0.173   -0.316    0.166        True
+64  digits    vqc_spsa     shots_S    base  S1024  0.081       0.209   -0.186    0.316        True
+65  digits    vqc_spsa     depth_L      L1   base    NaN         NaN      NaN      NaN       False
+66  digits    vqc_spsa     depth_L    base     L3    NaN         NaN      NaN      NaN       False
+67  digits    vqc_spsa  iterations    it10   it25  0.348       0.349    0.030    0.669        True
+68  digits    vqc_spsa  iterations    it25   it50  0.770       0.356    0.175    1.246        True
+69  digits    vqc_spsa  iterations    it50   it75  0.255       0.254   -0.085    0.615        True
+70  digits    vqc_spsa  iterations    it75  it100  0.000       0.447   -0.409    0.447        True
+71  digits  vqc_cobyla     shots_S    S128   S256  0.853       0.578   -0.220    1.752        True
+72  digits  vqc_cobyla     shots_S    S256   base  0.349       0.489   -0.173    0.979        True
+73  digits  vqc_cobyla     shots_S    base  S1024 -0.253       0.510   -0.580    0.245        True
+74  digits  vqc_cobyla     depth_L      L1   base  4.163       0.680    2.961    5.374        True
+75  digits  vqc_cobyla     depth_L    base     L3    NaN         NaN      NaN      NaN       False
+76  digits  vqc_cobyla  iterations    it10   it25  0.788       0.338    0.449    1.283        True
+77  digits  vqc_cobyla  iterations    it25   it50  0.454       0.517    0.090    0.778        True
+78  digits  vqc_cobyla  iterations    it50   it75  0.915       0.829    0.116    1.974        True
+79  digits  vqc_cobyla  iterations    it75  it100 -0.514       1.076   -0.874   -0.245        True
+80  digits      vqc_ps     shots_S    S128   S256  0.081       0.243   -0.272    0.456        True
+81  digits      vqc_ps     shots_S    S256   base -0.182       0.252   -0.519    0.177        True
+82  digits      vqc_ps     shots_S    base  S1024  0.182       0.207    0.025    0.327        True
+83  digits      vqc_ps     depth_L      L1   base  2.401       0.184    2.193    2.665        True
+84  digits      vqc_ps     depth_L    base     L3  0.419       0.364    0.095    0.775        True
+85  digits      vqc_ps  iterations     it5   it10  0.557       0.493    0.284    0.957        True
+86  digits      vqc_ps  iterations    it10   it20  0.451       0.585    0.225    0.795        True
+87  digits      vqc_ps  iterations    it20   it30  1.084       0.771   -0.464    2.483        True
+88  digits      vqc_ps  iterations    it30   it40  0.000       0.576   -0.634    0.691        True
+89  digits      vqc_ps  iterations    it40   it50  0.404       0.827   -0.860    1.845        True
+90  digits         qkm     shots_S    S128   S256 -0.000       0.314   -0.209    0.188        True
+91  digits         qkm     shots_S    S256   base  0.209       0.295   -0.052    0.492        True
+92  digits         qkm     shots_S    base  S1024 -0.087       0.291   -0.313    0.142        True

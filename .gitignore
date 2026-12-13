@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+# Environments
+.venv/
+venv/
+env/
+.conda/
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# LaTeX build products (sources and the final PDF are tracked)
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.blg
+manuscript/*.bbl
+manuscript/*.toc
+# Reproduction scratch space and run logs (never part of the supplied results)
+reproduction_workspace/
+reproducibility/logs/
+results/raw/smoke/
+results/raw/exp3_smoke_*.jsonl
+# Secrets (none are used by this project; listed defensively)
+.env
+*.key
+*.pem

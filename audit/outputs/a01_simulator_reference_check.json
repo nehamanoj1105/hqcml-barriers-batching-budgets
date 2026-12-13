@@ -1,0 +1,11 @@
+{
+ "vqc_expectation_max_abs_err": 8.881784197001252e-16,
+ "vqc_cases": 36,
+ "kernel_fidelity_max_abs_err": 4.440892098500626e-16,
+ "dm_trace": 1.0,
+ "dm_hermitian_err": 5.551115123125783e-17,
+ "dm_min_eig": -1.0731275468071378e-16,
+ "shot_mean": 0.30014990234375,
+ "shot_var": 0.001771617925405502,
+ "shot_var_expected": 0.00177734375
+}

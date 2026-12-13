@@ -1,0 +1,7 @@
+{
+  "_source": "Selected by Stage-4 pilot (experiments/pilot.py, results/raw/pilot_hparams.csv) on validation accuracy, pilot seeds 900-902 only (WBCD, n=4, L=2, S=512, p2=0.001, r=0.01). Note: SPSA best value a=1.5 lies at the edge of the pilot grid.",
+  "ps":     {"lr": 0.1, "I": 50, "B": 16},
+  "spsa":   {"spsa_a": 1.5, "spsa_c": 0.1, "I": 100, "B": 16},
+  "cobyla": {"cobyla_rhobeg": 0.3, "I": 100, "B": 32},
+  "init_scale": 0.1
+}

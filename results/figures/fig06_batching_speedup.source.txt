@@ -1,0 +1,2 @@
+results/processed/exp2_batching_speedup_q0.csv
+results/raw/exp2_des.csv

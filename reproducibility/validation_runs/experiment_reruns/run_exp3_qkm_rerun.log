@@ -1,0 +1,8 @@
+mode=step:exp3_qkm_rerun in_place=0 workspace=<REPO>/reproduction_workspace/20261211T101300Z
+start_utc=2026-12-11T10:13:00Z
+Python 3.13.18
+numpy 2.5.3 scipy 1.18.1 sklearn 1.9.1 pandas 3.0.5 matplotlib 3.11.2
+Linux vm 6.18.44-fc-v1523 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+=== 10:13:01 RUN experiments/exp3_qkm_rerun.py
+    ok
+logs: <REPO>/reproduction_workspace/20261211T101300Z/reproducibility/logs/run_20261211T101300Z

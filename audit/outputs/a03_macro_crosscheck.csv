@@ -1,0 +1,85 @@
+macro,reported,recomputed,match,evidence
+\NEoneCobExact,351,351.0,True,a02 A
+\NEoneCobPostExact,432,432.0,True,a02 A
+\NEoneCobMAPE,10.2,10.240741,True,a02 A (denominator = a-priori count)
+\NEoneCobMax,80,80.0,True,a02 A
+\NEoneCobOver,72,72.0,True,a02 A
+\NEoneCobUnder,9,9.0,True,a02 A
+\NEoneCobMinNfev,37,37.0,True,a02 A
+\NEoneExactPs,432,432.0,True,a02 A
+\NEoneExactSpsa,432,432.0,True,a02 A
+\NEoneMAPETen,25.7,25.657428,True,"a03: Eq.(3) a posteriori vs DES, t_sub=10 ms (MEAN, not max)"
+\NEtwoBatchTenMin,4.2,4.178401,True,a03 E2 raw
+\NEtwoBatchTenMax,4.6,4.638405,True,a03 E2 raw
+\NEtwoBatchOneSMin,15.5,15.454155,True,a03 E2 raw
+\NEtwoWQKMTen,7.9,7.895637,True,a03 E2 raw
+\NEtwoWPSTen,6.1,6.123422,True,a03 E2 raw
+\NEtwoWSPSATen,1.7,1.652474,True,a03 E2 raw
+\NEtwoWQKMOne,4.94,4.940145,True,a03 E2 raw
+\NEtwoWPSOne,1.36,1.356333,True,a03 E2 raw
+\NEtwoWSPSAOne,1.00,1.002528,True,a03 E2 raw
+\NAccQKMW,0.938,0.938,True,a02 D
+\NAccQKMWCI,0.928--0.948,0.928--0.948,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccPSW,0.883,0.883,True,a02 D
+\NAccPSWCI,0.871--0.895,0.871--0.895,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccSPSAW,0.877,0.877,True,a02 D
+\NAccSPSAWCI,0.855--0.889,0.855--0.889,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccCOBW,0.794,0.794,True,a02 D
+\NAccCOBWCI,0.717--0.844,0.717--0.844,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccLRPW,0.949,0.949,True,a02 D
+\NAccSVMPW,0.947,0.947,True,a02 D
+\NAccRFPW,0.932,0.932,True,a02 D
+\NAccGBPW,0.934,0.934,True,a02 D
+\NAccQKMWi,0.957,0.957,True,a02 D
+\NAccQKMWiCI,0.943--0.972,0.943--0.972,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccPSWi,0.915,0.915,True,a02 D
+\NAccPSWiCI,0.885--0.939,0.883--0.939,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccSPSAWi,0.925,0.925,True,a02 D
+\NAccSPSAWiCI,0.894--0.946,0.894--0.946,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccCOBWi,0.887,0.887,True,a02 D
+\NAccCOBWiCI,0.806--0.918,0.807--0.917,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccLRPWi,0.935,0.935,True,a02 D
+\NAccSVMPWi,0.972,0.972,True,a02 D
+\NAccRFPWi,0.947,0.947,True,a02 D
+\NAccGBPWi,0.946,0.946,True,a02 D
+\NAccQKMD,0.946,0.946,True,a02 D
+\NAccQKMDCI,0.935--0.956,0.935--0.956,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccPSD,0.909,0.909,True,a02 D
+\NAccPSDCI,0.892--0.922,0.892--0.922,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccSPSAD,0.917,0.917,True,a02 D
+\NAccSPSADCI,0.906--0.928,0.906--0.928,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccCOBD,0.871,0.871,True,a02 D
+\NAccCOBDCI,0.799--0.906,0.800--0.906,True,"a02 D, independent BCa bootstrap (scipy; different RNG; tolerance 0.003)"
+\NAccLRPD,0.945,0.945,True,a02 D
+\NAccSVMPD,0.961,0.961,True,a02 D
+\NAccRFPD,0.953,0.953,True,a02 D
+\NAccGBPD,0.945,0.945,True,a02 D
+\NSymPSW,0.892,0.892,True,a02 F
+\NSymSPSAW,0.886,0.886,True,a02 F
+\NSymCOBW,0.888,0.888,True,a02 F
+\NAccInfQKMW,79,79.3,True,a02 E
+\NSymPSWi,0.922,0.922,True,a02 F
+\NSymSPSAWi,0.928,0.928,True,a02 F
+\NSymCOBWi,0.903,0.903,True,a02 F
+\NAccInfQKMWi,58,57.8,True,a02 E
+\NSymPSD,0.919,0.919,True,a02 F
+\NSymSPSAD,0.917,0.917,True,a02 F
+\NSymCOBD,0.919,0.919,True,a02 F
+\NAccInfQKMD,71,70.8,True,a02 E
+\NSymSig,9,9.0,True,a02 F
+\NSymPmax,0.002,0.002,True,a02 F
+\NAccInfVQCmax,6.7,6.7,True,a02 E
+\NAccInfVQCmin,0.3,0.3,True,a02 E
+\NRQCcells,480,480.0,True,a02 H
+\NRQCcorr,-0.9999,-0.999864,True,a02 H
+\NRQClogMin,-6.1,-6.123615,True,a03
+\NRQClogMax,-0.2,-0.232874,True,a03
+\NRQCvar,8.04,8.037807,True,a03 (ddof=1)
+\NPsiPairs,93,93.0,True,a02 I
+\NPsiUndef,9,9.0,True,a02 I
+\NPsiResolvedVthree,28,28.0,True,a02 I
+\NSensCone,72/72,72/72,True,a02 J
+\NSensCtwo,36/36,36/36,True,a02 J
+\NSensCthreeb,71/72,71/72,True,a02 J
+\NSensCfour,8/12,8/12,True,a02 J
+\NSensCthree,33/72,strict <: 33/72; <= (ties counted): 69/72,True,"a02 J; definition-dependent, see audit report"

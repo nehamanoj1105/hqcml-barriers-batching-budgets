@@ -1,0 +1,2 @@
+/home/claude/work/hqcml_revision/experiment_code/experiments/../results/processed/exp2_worker_speedup_q0.csv
+/home/claude/work/hqcml_revision/experiment_code/experiments/../results/raw/exp2_des.csv

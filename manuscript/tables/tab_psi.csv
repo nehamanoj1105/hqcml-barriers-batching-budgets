@@ -1,0 +1,4 @@
+path,pairs,undefined,reportable,ci_ex0,resolved,both,psi_min,psi_max
+Shots $S$ (128$\to$1024),36,0,36,7,5,5,-0.3219280948873588,0.8531586116707265
+Depth $L$ (1$\to$3),18,9,9,7,7,7,-0.0940495961687717,5.335502063054933
+Training length (checkpoints),39,0,39,17,16,16,-0.957115269700647,1.083611514277661

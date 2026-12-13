@@ -1,0 +1,49 @@
+E1_formula_matches_stored_apriori : True
+E1_ps_exact_apriori : 432
+E1_ps_exact_post : 432
+E1_ps_shots_equal_S_times_circ : True
+E1_spsa_exact_apriori : 432
+E1_spsa_exact_post : 432
+E1_spsa_shots_equal_S_times_circ : True
+E1_cobyla_exact_apriori : 351
+E1_cobyla_exact_post : 432
+E1_cobyla_shots_equal_S_times_circ : True
+E1_cobyla_MAPE_pct : 10.24
+E1_cobyla_max_pct : 80.0
+E1_cobyla_nfev_gt_I_cases : [[10.0, 12.0, 14.0], [10.0, 16.0, 18.0]]
+E1_kernel_counted_equals_train_plus_test_inference : True
+E1_kernel_inference_share_pct : [20.1, 33.6, 50.6, 67.8]
+E1_eq11_recomputed_max_rel_diff : 4.266542993383978e-16
+E1_MAPE_by_tsub : {0.01: 25.66, 0.05: 14.39, 0.1: 9.52, 0.5: 3.93}
+E1_ablation_deterministic_max_rel_diff : 2.592403114399899e-14
+DES_seeded_rng : True
+DES_session_queue_once : True
+DES_barrier_wait_all_jobs : True
+DES_load_time_in_exec : True
+E2_seed_formula_shared_across_strategies : True
+E2_paired_tests_n : 24
+E2_paired_sig_holm : 23
+E2_nonsig : [('kernel', 'parallel_session', 'parallel', np.float64(0.898))]
+E2_stored_matches_recomputed : True
+E3_split_sizes_and_range_ok : True
+E3_splits_stratified : True
+E3_preprocessing_fit_on_train_only : True
+E3_qkm_sampling_is_stratified_train_test_split : True
+E3_qkm_rows : 420
+E3_qkm_all_v2 : True
+E3_qkm_max_class_fraction_dev : 0.003403755868544578
+E3_qkm_train_circ_formula : True
+E3_qkm_v2_host_train_time_includes_validation_gram : True
+E3_classical_selected_has_max_val : True
+CI_t_intervals_above_1 : 5
+CI_reported_intervals_above_1 : 0
+CI_t_intervals_examples : [['wine', 'full', 4, 'svm_rbf', 0.9972, 0.9917, 1.0, 0.9932, 1.0012], ['wine', 'pca', 6, 'svm_rbf', 0.9917, 0.9833, 0.9972, 0.9821, 1.0013], ['wine', 'pca', 8, 'svm_rbf', 0.9944, 0.9861, 1.0, 0.9861, 1.0028]]
+E4_selection_sorts_by_val : True
+E4_independent_selection_mismatches : 0
+E4_optimism_if_test_selected_mean : 0.0016
+E5_iteration_path_uses_checkpoint_only : True
+E5_seed_alignment_asserted : True
+bootstrap_is_paired_single_index : True
+E5_consecutive_checkpoint_error_corr_median : 0.65
+E5_consecutive_checkpoint_error_corr_range : [-0.209, 0.994]
+E5_rqc_cells : 480
